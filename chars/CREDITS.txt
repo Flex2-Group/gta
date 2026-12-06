@@ -1,0 +1,2 @@
+Characters and animations: Microsoft Rocketbox Avatar Library (https://github.com/microsoft/Microsoft-Rocketbox), MIT License - see LICENSE.txt.
+Converted to glTF and downscaled for the browser.
