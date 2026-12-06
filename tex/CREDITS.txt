@@ -1,0 +1,5 @@
+Textures in this folder are from Poly Haven (https://polyhaven.com), released under CC0 (public domain).
+Resized and recompressed for the web.
+
+asphalt_02, concrete_tiles, grass_ground, coast_sand_01, aerial_rocks_02, herringbone_brick_02,
+white_stucco, cotton_jersey, denim_fabric, bark_brown_02
