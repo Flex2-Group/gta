@@ -1,0 +1,203 @@
+U N O F F I C I A L F A N - M A D E G A M E C O N C E P T
+THE CITY NEVER CLOCKS OUT. BRAND IDENTITY GUIDE / VERSION 1.0 / DECEMBER 20260 9 / P R O D U C T I O N N O T E S
+Keep the identity consistent.
+M A S T E R A S S E T
+P R O D U C T I O N C H E C K L I S T
++ Export
+logo.
+PNG for raster graphics; use 2x assets for high-density screens. Keep transparency when placing the
++ Background
+Best on Midnight Ink or Night Navy. On light layouts, place the mark on a dark panel rather than
+recolouring it.
+GTA_Pattaya_Logo.png
++ Consistency
+Use the same palette, type hierarchy, spacing and interface motifs across title screens, menus, maps
+and social assets.
+Supplied as a high-resolution transparent PNG. Use this master without stretching,
+cropping into the lettering, or applying new effects. For large-format print or
+animation, commission a true vector redraw from the approved artwork.
++ File naming
+Use clear names such as GTA_Pattaya_Logo_Primary.png, GTA_Pattaya_TitleScreen_16x9.png and
+GTA_Pattaya_MissionCard_01.png.
++ Small sizes
+When the full illustration becomes too detailed, use a separately designed text-only lockup or
+simplified icon - do not shrink the master until it becomes unreadable.
+Fan-project notice: GTA: Pattaya is an unofficial, non-commercial fan concept. It is not affiliated with, endorsed by, or approved by Rockstar Games or Take-Two Interactive. Grand Theft Auto and related marks remain the property of
+their respective owners. This identity is an original Pattaya-themed concept, not an official game logo.
+GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 10
+100 1 / B R A N D P L A T F O R M
+A city with its own gravity
+PATTAYA, AFTER DARK.
+A fictional open-world playground inspired by the contrasts of coastal
+Thailand: tropical daylight, neon nights, beachfront glamour, backstreet
+texture and the constant motion between them.
+C O R E L I N E
+THE CITY NEVER CLOCKS OUT.
+GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 01
+LARGER THAN LIFE
+Big silhouettes, high-contrast scenes
+and a sense that every street has a
+story.
+03
+STREET-LEVEL DETAIL
+Local transport, signage, food stalls,
+rooftops and the bay make the world
+feel lived in.
+02
+TROPICAL NOIR
+Warm sunsets collide with cold neon,
+rain-slick roads and deep midnight
+blues.
+04
+PLAYFUL EDGE
+Witty, irreverent and energetic -
+never a sterile tourism campaign.
+02
+020 2 / L O G O S Y S T E M
+One signature. Strong recognition.
+P R I M A R Y L O G O
+C L E A R S P A C E
+Use the full illustrated mark as the main identity on title
+screens, key art, posters and campaign headers. It is
+designed to sit on dark, high-contrast backgrounds.
+LOGO AREA
+Keep at least 1/10 of logo width clear on every side.
+GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 M I N I M U M S I Z E
+260 px
+Recommended minimum digital width
+55 mm
+Recommended minimum print width
+03
+030 3 / C O L O U R S Y S T E M
+Night colour. Sunset energy.
+The palette is built around a dark foundation. Neon is the signal; sunset amber is the warmth. Ivory keeps important information readable against the
+night.
+Midnight Ink
+#070812
+Primary canvas, menus, negative space
+Night Navy
+#0B1D35
+Panels, depth, city-night shadows
+Neon Magenta
+#FF2D8D
+Energy, emphasis, key action moments
+Electric Cyan
+#19D6F2
+Navigation, highlights, interface signals
+Sunset Amber
+#FFB347
+Sunset light, warmth, premium accents
+Warm Ivory
+#F5E9D0
+Headline text, contrast, hero lettering
+Suggested balance: 60% dark foundation / 20% deep panels / 8% ivory / 5% magenta / 5% cyan / 2% amber
+GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 04
+040 4 / T Y P O G R A P H Y
+Loud headlines. Clear information.
+D I S P L A Y T Y P E / R O B O T O C O N D E N S E D B O L D
+T Y P E H I E R A R C H Y
+PATTAYA
+HERO / ROBOTO CONDENSED BOLD
+THE CITY NEVER CLOCKS OUT.
+AFTER DARK
+SECTION / LATO BOLD
+DISTRICT 04 - BEACH ROAD
+BODY / LATO REGULAR
+Use for title cards, chapter names, mission names and short, high-impact
+phrases. Set in uppercase. Keep tracking tight; allow generous line spacing.
+Use Lato for descriptions, menus, labels and longer copy. Prioritise clear contrast and
+short line lengths. Avoid all-caps body paragraphs.
+THAI / NOTO SANS THAI
+พัทยา - เมืองที่ไม่เคยหลับ
+GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 05
+050 5 / G R A P H I C L A N G U A G E
+Give every screen a pulse.
+0 1 / S U N S E T G R A D I E N T
+0 2 / F R A M I N G D E V I C E S
+0 3 / M A P - R O U T E L I N E
+Use magenta-to-amber for heat and sky. Use cyan as a
+sharp edge or navigation cue, not as a full-page wash.
+Use stepped borders, offset strokes and clipped corners
+to frame menus, district cards and mission prompts.
+Route marks, waypoints and district geometry can inform HUD
+elements. Keep line weights consistent and labels legible.
+Contrast first
+Keep text and controls readable before adding texture.
+One hero accent
+Use either magenta or cyan to lead a composition; let the other support.
+Texture is seasoning
+Use grain, halftone and light leaks at low intensity. Never compromise legibility.
+Be consistent
+Repeat the same corner cuts, borders, glow strength and spacing across screens.
+GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 06
+060 6 / A R T D I R E C T I O N
+Pattaya should feel lived in.
+V I S U A L R E C I P E
+GOLDEN HOUR
+Amber horizon, long shadows, sea haze and sun-bleached concrete.
+BLUE HOUR
+Deep navy sky, cyan signage, first lights across the bay.
+AFTER MIDNIGHT
+Magenta accents, black asphalt, wet reflections and dense pools of light.
+GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 C O M P O S I T I O N R U L E S
+01 Place before postcard
+Show context: roads, signage, storefronts and street furniture. Avoid generic
+tropical stock imagery.
+02 Light tells the story
+Use neon spill, headlight streaks, humid haze and reflections to create
+atmosphere.
+03 Human scale matters
+Frame people and vehicles as part of the environment. Keep the city as the
+main character.
+04 Respect the real place
+Use recognisable local cues accurately. Fictionalise story details; do not
+present invented claims as documentary fact.
+07
+070 7 / V O I C E A N D C O P Y
+Streetwise, sharp, never generic.
+B R A N D V O I C E
+C O P Y E X A M P L E S
+BOLD. WITTY. RESTLESS.
+TITLE / TAGLINE
+THE CITY NEVER CLOCKS OUT.
+The voice sounds like a confident local guide who knows every
+shortcut and every consequence. It is energetic and knowing, with a
+sly sense of humour. Never corporate. Never over-explained.
+LOADING SCREEN
+The tide comes in. The trouble stays.
+DO
+Use short, punchy lines. Let place names carry character. Write with
+confidence and a wink.
+DON'T
+Use generic tourism slogans, forced slang, or jokes that punch down at real
+communities.
+PACE
+MISSION CARD
+ONE NIGHT. TOO MANY FAVOURS.
+Mix hard, short UI labels with more atmospheric loading-screen copy.
+DISTRICT INTRO
+Beach Road - where every plan changes.
+LOCALISE
+Keep Thai names and transliterations consistent. Use Noto Sans Thai for
+Thai copy.
+SYSTEM MESSAGE
+NEW DISTRICT UNLOCKED: PRATUMNAK
+GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 08
+080 8 / I N - U S E E X A M P L E S
+Make the world feel like one game.
+GTA: PATTAYA
+PRESS START
+I N - G A M E I N T E R F A C E / S A M P L E
+DISTRICT
+CENTRAL
+PATTAYA
+GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 GTA: PATTAYA / BRAND IDENTITY GUIDE / V1.0 M I S S I O N C A R D / S A M P L E
+01 NIGHT SHIFT
+A late call. A missing package. One route across town.
+START MISSION
+S O C I A L / C A M P A I G N T I L E
+PATTAYA
+AFTER DARK
+THE CITY NEVER CLOCKS OUT.
+09
+09
