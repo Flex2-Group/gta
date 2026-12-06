@@ -16,4 +16,7 @@ Tracks:
   "Kool Kats" Kevin MacLeod (incompetech.com)
   "Life of Riley" Kevin MacLeod (incompetech.com)
   "Lobby Time" Kevin MacLeod (incompetech.com)
+  "Overcast" Kevin MacLeod (incompetech.com)
+  "Realizer" Kevin MacLeod (incompetech.com)
+  "Shenyang" Kevin MacLeod (incompetech.com)
   "Zazie" Kevin MacLeod (incompetech.com)

@@ -60,8 +60,18 @@
    "artist": "Kevin MacLeod"
   },
   {
+   "file": "realizer.m4a",
+   "title": "Realizer",
+   "artist": "Kevin MacLeod"
+  },
+  {
    "file": "edm_detection_mode.m4a",
    "title": "EDM Detection Mode",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "file": "overcast.m4a",
+   "title": "Overcast",
    "artist": "Kevin MacLeod"
   },
   {
@@ -71,6 +81,11 @@
   }
  ],
  "95.0 FM": [
+  {
+   "file": "shenyang.m4a",
+   "title": "Shenyang",
+   "artist": "Kevin MacLeod"
+  },
   {
    "file": "cut_and_dry.m4a",
    "title": "Cut and Dry",
