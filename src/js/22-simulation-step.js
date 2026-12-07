@@ -5,7 +5,7 @@ function step(){frame++;clock+=.04;{const hr=clock/60|0;if(P.lastHr===undefined)
  if(P.inside){stepInside();return}
  if(CINE)cineStep();
  P.drunk=Math.max(0,(P.drunk||0)-.0006);
- const up=K.KeyW||K.ArrowUp,dn=K.KeyS||K.ArrowDown,lf=K.KeyA||K.ArrowLeft,rt=K.KeyD||K.ArrowRight;
+ const up=K.KeyW,dn=K.KeyS,lf=K.KeyA,rt=K.KeyD;
  if(P.cd>0)P.cd--;if(P.punch>0)P.punch--;
  if(P.inV){const v=P.inV;let thr=(up?1:0)-(dn?1:0),st=(rt?1:0)-(lf?1:0);if(J.on){thr=-J.y;st=J.x}{const dk=drunkK();if(dk){st=clamp(st+Math.sin(frame*.035)*dk*.55,-1,1);if(dk>.3&&frame%150===0&&nearCop(320)&&Math.random()<.4&&P.wanted<1){addWanted(1);toast('Drunk driving! The police spotted you.',150)}}}driveV(v,thr,st,K.Space);P.x=v.x;P.y=v.y;P.a=v.a;
   for(const p of peds)if(p.st!=='dead'&&Math.abs(v.sp)>1.4&&dist(p.x,p.y,v.x,v.y)<v.w/2){if(p===(M&&M.ped))continue;killPed(p,true)}

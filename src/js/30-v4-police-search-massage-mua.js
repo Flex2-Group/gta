@@ -59,7 +59,7 @@ function extPerson(v,s){const k=s[2];
  if(k===8)return makePerson(pick(SHIRT),pick(SKIN),pick(PANTS),Math.random()<.15,false,{});
  if(k===7)return makePerson('#1c1c1c','#b9825a','#2b3a55',false,true,{noDress:1,hair:0,shorts:false});
  return makeLady(v.type==='gogo'?pick(['bikini','sequin','sequin']):pick(['dress','top','dress']))}
-function guard(m,t,punch){const u=m.userData;u.aL.rotation.z=1.25;u.aR.rotation.z=1.25;u.eL.rotation.z=1.9;u.eR.rotation.z=1.9;u.aL.rotation.x=.25;u.aR.rotation.x=-.25;m.position.y+=Math.abs(Math.sin(t*.12))*.8;
+function guard(m,t,punch){const u=m.userData;if(u.real){m.position.y+=Math.abs(Math.sin(t*.12))*.8;return rPose(m,'guard',t,punch)}u.aL.rotation.z=1.25;u.aR.rotation.z=1.25;u.eL.rotation.z=1.9;u.eR.rotation.z=1.9;u.aL.rotation.x=.25;u.aR.rotation.x=-.25;m.position.y+=Math.abs(Math.sin(t*.12))*.8;
  if(punch>0){u.aR.rotation.z=1.55;u.eR.rotation.z=.15}else if(punch<0){u.aR.rotation.z=2.7;u.eR.rotation.z=1.6;u.aL.rotation.z=1.6}}
 function shopOpen(v){if(v.type==='weed')weedMenu(v);else if(v.type==='kratom')kratomMenu(v);else dealerMenu(v)}
 function weedMenu(v){openMenu(v.name,'“Sawasdee! Sativa, indica, pre-rolls. All legal, all local.”',[['Pre-roll joint · ฿150',()=>buyUse('weed',150)],['Space cookie · ฿250',()=>buyUse('cookie',250)],['Hash · ฿400',()=>buyUse('hash',400)],['Lottery ticket · ฿100',lottery],['Leave',closeMenu]])}
@@ -111,7 +111,7 @@ function fightMenu(){if(IN.bout){toast('Wait for this bout to finish.',90);retur
 function startFight(i){const R=IN.R,o=OPP[i],n=IN.npcs.find(x=>x.role==='fighterB'),r=IN.npcs.find(x=>x.role==='fighterR');r.m.visible=false;n.x=R.ox+45;n.z=R.oz;n.down=0;
  P.fight={o,n,hp:o.hp,t:90*60,cd:70,wind:0};P.x=R.ox-5;P.y=R.oz;P.fy=10.6;camYaw=0;msg('FIGHT!',90);tone(880,.6,'triangle',.05);toast(`vs ${o.n}. Space or click to strike. When he winds up, step away!`,220)}
 function stepFight(){const F=P.fight,R=IN.R,n=F.n,cx=R.ox+20,cz=R.oz,L=36;
- const up=K.KeyW||K.ArrowUp,dn=K.KeyS||K.ArrowDown,lf=K.KeyA||K.ArrowLeft,rt=K.KeyD||K.ArrowRight;let fw=(up?1:0)-(dn?1:0),sd=(rt?1:0)-(lf?1:0);if(J.on){fw=-J.y;sd=J.x;if(Math.hypot(fw,sd)<.2)fw=sd=0}
+ const up=K.KeyW,dn=K.KeyS,lf=K.KeyA,rt=K.KeyD;let fw=(up?1:0)-(dn?1:0),sd=(rt?1:0)-(lf?1:0);if(J.on){fw=-J.y;sd=J.x;if(Math.hypot(fw,sd)<.2)fw=sd=0}
  const cy=Math.cos(camYaw),sy=Math.sin(camYaw);let mx=cy*fw-sy*sd,my=sy*fw+cy*sd;const l=Math.hypot(mx,my);P.moving=l>0;if(l>0){mx/=l;my/=l;const sp=2.3*Math.min(1.25,spdK());P.x=clamp(P.x+mx*sp,cx-L,cx+L);P.y=clamp(P.y+my*sp,cz-L,cz+L);P.step+=sp*.16}
  const d=dist(P.x,P.y,n.x,n.z);P.a=Math.atan2(n.z-P.y,n.x-P.x);if(P.cd>0)P.cd--;if(P.punch>0)P.punch--;
  if((K.Space||K.Mouse)&&P.cd<=0){P.cd=20;P.punch=10;tone(140,.05,'triangle',.05);if(d<19){F.hp-=9+3*(P.str||0)+(P.fx.ice>0?4:0)+rnd(-2,2);tone(90,.08,'square',.05);for(const c of IN.npcs)if(c.role==='crowd')c.cheer=50;if(F.wind>0&&Math.random()<.4){F.wind=0;F.cd=55}}}

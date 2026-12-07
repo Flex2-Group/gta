@@ -1,6 +1,6 @@
 /* ================= player actions ================= */
 function exitPos(v){const s=Math.sin(v.a),c=Math.cos(v.a);for(const k of[1,-1]){const x=v.x+s*(v.h/2+12)*k,y=v.y-c*(v.h/2+12)*k;if(tileAt(x,y)!==BLD){P.x=x;P.y=y;return}}P.x=v.x;P.y=v.y}
-function toggleVeh(){if(!started||P.dead)return;if(P.inside){interact();return}if(!P.inV&&P.wanted>0&&Math.ceil(P.wanted)<=2&&cops.some(c=>dist(c.x,c.y,P.x,P.y)<50)){bribeMenu();return}if(!P.inV){const sp=nearSpot();if(sp){spotMenu(sp);return}const fr=nearFree();if(fr){freeMenu(fr);return}const vd=nearVenue();if(vd){enterVenue(vd);return}}
+function toggleVeh(){if(!started||P.dead)return;if(P.inside){interact();return}if(!P.inV&&P.wanted>0&&Math.ceil(P.wanted)<=2&&cops.some(c=>dist(c.x,c.y,P.x,P.y)<50)){bribeMenu();return}if(!P.inV){const sp=nearSpot();if(sp){spotMenu(sp);return}const vn=nearVendor();if(vn){vendorMenu(vn);return}const fr=nearFree();if(fr){freeMenu(fr);return}const vd=nearVenue();if(vd){enterVenue(vd);return}}
  if(P.inV){const v=P.inV;if(Math.abs(v.sp)>2.6&&!VT[v.type].boat){toast('Slow down to bail out',90);return}v.driver=null;exitPos(v);P.inV=null;if(M&&M.type==='fare')endMission('You left the vehicle. Fares over.');P.duty=false;return}
  let best=null,bd=46;for(const v of vehs){if(v.wreck)continue;const d=dist(v.x,v.y,P.x,P.y)-v.w/3;if(d<bd){bd=d;best=v}}
  if(!best){toast('No vehicle close enough',70);return}

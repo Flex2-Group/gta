@@ -69,7 +69,7 @@ if(abs(vWN.y)<.5){
  };
  const det={ledge:[],cap:[],tank:[],ac:[],house:[],awn:[],leg:[],balc:[],rail:[]};
  const im=new THREE.InstancedMesh(unitBox,bm,rects.length),M4=new THREE.Matrix4(),q=new THREE.Quaternion(),c=new THREE.Color();
- rects.forEach((r,i)=>{const cx=(r.x0+r.x1)/2*T,cy=(r.y0+r.y1)/2*T,w=(r.x1-r.x0)*T-2,d=(r.y1-r.y0)*T-2,h0=hash(r.x0*1.3+r.y0,r.y0*.7+r.x1);let h;
+ rects.forEach((r,i)=>{if(sdbrHit(r)){M4.makeScale(0,0,0);im.setMatrixAt(i,M4);return}const cx=(r.x0+r.x1)/2*T,cy=(r.y0+r.y1)/2*T,w=(r.x1-r.x0)*T-2,d=(r.y1-r.y0)*T-2,h0=hash(r.x0*1.3+r.y0,r.y0*.7+r.x1);let h;
   const fb=cx-beachX(cy);
   if(inIsl(cx,cy))h=38+h0*34;else if(cy>5050&&cy<5345&&cx<beachX(cy)+240)h=46+h0*46;else if(cy>5350&&cy<6350&&cx<3100)h=48+h0*60;else if(cx>SUK+200)h=34+h0*44;
   else if(fb>0&&fb<520&&h0<.34)h=210+hash(r.y0,r.x0)*470;else if(h0<.06)h=200+hash(r.x1,r.y1)*300;else h=56+h0*112;
@@ -97,6 +97,7 @@ if(abs(vWN.y)<.5){
   if(streety(tAt(mx,r.y0-1)))det.awn.push([cx,ay,r.y0*T+1,w-3,.5,7,Math.PI,.32,ac]);
   if(streety(tAt(r.x1,my)))det.awn.push([r.x1*T-1,ay,cy,d-3,.5,7,Math.PI/2,.32,ac]);
   if(streety(tAt(r.x0-1,my)))det.awn.push([r.x0*T+1,ay,cy,d-3,.5,7,-Math.PI/2,.32,ac]);
+  bx2(r,cx,cy,w,d,h,g0,top,tall,hh,streety,tAt,mx,my,wc);
  });
  im.castShadow=true;im.receiveShadow=true;im.instanceMatrix.needsUpdate=true;im.computeBoundingSphere();scene.add(im);
  const dm=new THREE.MeshStandardMaterial({roughness:.75});

@@ -105,7 +105,7 @@ const VGEO={};
 function vehGeo(type){if(VGEO[type])return VGEO[type];const d=VT[type],k=new Kit();
  ({car:()=>carKit(k,d.w,d.h,'car'),police:()=>carKit(k,d.w,d.h,'police'),pickup:()=>pickupKit(k,d.w,d.h),bus:()=>busKit(k,d.w,d.h),tuk:()=>tukKit(k,d.w,d.h),moto:()=>motoKit(k,d.w,d.h),boat:()=>boatKit(k,d.w,d.h),jetski:()=>jetKit(k,d.w,d.h),super:()=>{carKit(k,d.w,d.h,'car');k.add('trim',new THREE.BoxGeometry(4,.8,d.h*1.02),-d.w/2+2.5,15.5,0);for(const z of[-1,1])k.add('trim',new THREE.BoxGeometry(1.4,4,.8),-d.w/2+3,13,z*d.h*.3);k.add('trim',new THREE.BoxGeometry(2,1.2,d.h*.98),d.w/2+.8,2.6,0)},sbike:()=>motoKit(k,d.w,d.h),gtuk:()=>tukKit(k,d.w,d.h),cboat:()=>boatKit(k,d.w,d.h)})[type]();
  const out=k.out();if(type==='super')for(const key in out)out[key].scale(1,.86,1);return VGEO[type]=out}
-function buildVeh(v){if(v.type==='car'||v.type==='police'||v.type==='pickup'||v.type==='super')return cgBuild(v);const g=new THREE.Group(),geo=vehGeo(v.type);
+function buildVeh(v){if(v.type==='tuk'||v.type==='gtuk')return tukBuild(v);if(v.type==='side')return sideBuild(v);if(v.type==='car'||v.type==='police'||v.type==='pickup'||v.type==='super')return cgBuild(v);const g=new THREE.Group(),geo=vehGeo(v.type);
  for(const key in geo){const m=new THREE.Mesh(geo[key],key==='paint'?paint(v.col,v.type==='super'||v.type==='sbike',v.type==='pickup'||v.type==='tuk'||v.type==='bus'):VM[key]);m.castShadow=true;m.receiveShadow=key==='paint';g.add(m)}
  g.userData.body=paint(v.col,v.type==='super'||v.type==='sbike',v.type==='pickup'||v.type==='tuk'||v.type==='bus');
  if(v.type==='police'){const s=v.w/40;g.userData.lr=part(box(2.8,1.6,v.h*.32),redMat,-1.6*s,21.4,v.h*.18,g,false);g.userData.lb=part(box(2.8,1.6,v.h*.32),blueMat,-1.6*s,21.4,-v.h*.18,g,false)}
@@ -239,7 +239,7 @@ function buildBody(f,b){const key=f+'_'+b;if(BODY[key])return BODY[key];const D=
  const cav=new Float32Array(n);for(let v=0;v<n;v++){let ax=0,ay=0,az=0;for(let k=0;k<deg[v];k++){const q=nb[v*12+k];ax+=P[q*3];ay+=P[q*3+1];az+=P[q*3+2]}const d=deg[v]||1;cav[v]=(ax/d-P[v*3])*N[v*3]+(ay/d-P[v*3+1])*N[v*3+1]+(az/d-P[v*3+2])*N[v*3+2]}
  const surf=(y,ang)=>{const dx=Math.cos(ang),dz=Math.sin(ang);let r=3.6;sd(dx*r,y,dz*r);while(r>0&&o.t>0){r-=Math.max(.02,o.t*.9);sd(dx*r,y,dz*r)}return[dx*r,dz*r]};
  const B={D,n,P,N,reg,par,surf,deg,nb,cav,idx:new THREE.BufferAttribute(n<65535?new Uint16Array(idx):new Uint32Array(idx),1),nrm:new THREE.BufferAttribute(N,3),si:new THREE.BufferAttribute(SI,4),sw:new THREE.BufferAttribute(SW,4)};BODY[key]=B;return B}
-function makePerson(shirt,skin,pants,hat,cap,o={}){const R=Math.random,g=new THREE.Group(),of=o.outfit;
+function makePerson(shirt,skin,pants,hat,cap,o={}){if(RB.ok&&!LOW&&!o.proc)return personReal(shirt,skin,pants,hat,cap,o);const R=Math.random,g=new THREE.Group(),of=o.outfit;
  const cop=!!cap&&shirt==='#6b4a2e';let hair=o.hair!==undefined?o.hair:(R()*4|0);
  const female=!!of||o.female||hair===1||hair===3,dress=of==='dress'||(!of&&female&&!o.noDress&&R()<.35),bik=of==='bikini',seq=of==='sequin',top=of==='top';
  let shorts=o.shorts!==undefined?o.shorts:R()<.5;if(top||bik)shorts=true;if(top)pants=pick(['#2b4a7a','#111111','#e8e8e8','#3d5f8f']);
@@ -327,10 +327,10 @@ function makePerson(shirt,skin,pants,hat,cap,o={}){const R=Math.random,g=new THR
   pmesh(f2,el)}
  g.userData={lL:legs[0],lR:legs[1],kL:knees[0],kR:knees[1],aL:arms[0],aR:arms[1],eL:elbows[0],eR:elbows[1],female};g.scale.setScalar(.92);g.rotation.order='YXZ';return g}
 
-function rider(g,x,y,col,o){const p=makePerson(col,pick(['#d9a37a','#b9825a','#f1c9a5']),pick(PANTS),false,false,Object.assign({noDress:1,hair:pick([0,2])},o));p.position.set(x,y-1.45,0);const u=p.userData;
+function rider(g,x,y,col,o){if(RB.ok&&!LOW)return riderReal(g,x,y,col,o);const p=makePerson(col,pick(['#d9a37a','#b9825a','#f1c9a5']),pick(PANTS),false,false,Object.assign({noDress:1,hair:pick([0,2])},o));p.position.set(x,y-1.45,0);const u=p.userData;
  u.lL.rotation.z=u.lR.rotation.z=1.35;u.kL.rotation.z=u.kR.rotation.z=-1.25;u.aL.rotation.z=u.aR.rotation.z=1.0;u.eL.rotation.z=u.eR.rotation.z=.5;u.lL.rotation.x=.12;u.lR.rotation.x=-.12;g.add(p);return p}
 /* ---- realistic scanned characters (Microsoft Rocketbox, MIT) ---- */
-const RB={ok:0,ld:0,av:[],cl:{}},RBN=[['Male_Adult_01',0],['Male_Adult_08',0],['Male_Adult_09',0],['Male_Adult_11',0],['Male_Adult_16',0],['Female_Adult_01',1],['Female_Adult_03',1],['Female_Adult_08',1],['Female_Adult_12',1],['Female_Adult_17',1]];
+const RB={ok:0,ld:0,av:[],cl:{}},RBN=[['Male_Adult_01',0],['Male_Adult_08',0],['Male_Adult_09',0],['Male_Adult_11',0],['Male_Adult_16',0],['Female_Adult_01',1],['Female_Adult_03',1],['Female_Adult_08',1],['Female_Adult_12',1],['Female_Adult_17',1],['Female_Adult_04',1],['Female_Adult_05',1],['Female_Adult_11',1],['Female_Adult_13',1]];
 function rbLoad(){if(RB.ld)return;RB.ld=1;const L=new GLTFLoader();
  const pa=RBN.map(([n,f])=>L.loadAsync(`chars/${n}.glb`).then(g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;const m=o.material;m.roughness=/opacity/.test(m.name)?.8:.58;m.envMapIntensity=.7;if(m.map)m.map.anisotropy=4}});RB.av.push({n,f,s:g.scene})}).catch(e=>console.warn('char',n,e)));
  const pb=[];for(const k of'fm')for(const a of['walk_neutral_01','idle_neutral_01','run_neutral_01','wave_01'])pb.push(fetch(`chars/anim_${k}_${a}.json`).then(r=>r.json()).then(j=>{RB.cl[k+a.split('_')[0]]=THREE.AnimationClip.parse(j)}).catch(e=>console.warn('anim',a,e)));

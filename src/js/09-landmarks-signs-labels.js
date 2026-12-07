@@ -6,7 +6,7 @@ function buildSigns(){
  for(const s of signs){const tx=s.x/T|0,ty=s.y/T|0;let dir=null;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const t=map[(ty+dy)*MW+tx+dx];if(t!==BLD&&t!==undefined){dir=[dx,dy];break}}if(!dir)continue;
   const c=textCanvas(s.t,{size:34,color:s.c,glow:true}),tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
   const m=new THREE.MeshBasicMaterial({map:tex,toneMapped:false,transparent:true});signMats.push(m);const h=15,w=h*c.width/c.height;
-  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);const gx=tx*T+16+dir[0]*17.5,gz=ty*T+16+dir[1]*17.5;mesh.position.set(gx,hAt(gx,gz)+30+hash(tx,ty)*16,gz);mesh.rotation.y=Math.atan2(dir[0],dir[1]);scene.add(mesh)}
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);const gx=tx*T+16+dir[0]*17.5,gz=ty*T+16+dir[1]*17.5;mesh.position.set(gx,hAt(gx,gz)+30+hash(tx,ty)*16,gz);mesh.rotation.y=Math.atan2(dir[0],dir[1]);scene.add(mesh);signFrame(mesh,w,h,s.c)}
  // Walking Street entrance arch
  {const x=beachX(5005),y=5005,g=hAt(x,y),pm=new THREE.MeshStandardMaterial({color:'#2b2b33',metalness:.6,roughness:.4});for(const s of[-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(5,70,5),pm);p.position.set(x+s*62,g+35,y);p.castShadow=true;scene.add(p)}
   const c=textCanvas('WALKING STREET',{size:64,color:'#ff4fd8',glow:true}),t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.MeshBasicMaterial({map:t,toneMapped:false,side:THREE.DoubleSide});signMats.push(m);

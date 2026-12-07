@@ -17,7 +17,7 @@ function buildMarkers(){
  beamRing=new THREE.Mesh(new THREE.TorusGeometry(46,2.5,8,40).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({color:'#ff7a5c',toneMapped:false}));beamRing.visible=false;scene.add(beamRing);
  for(const[n,x,y]of[['Bali Hai Pier',BH.x+200,BH.y-46],['Na Ban Pier',KLP.x-90,KLP.y-40],['Police',LOC.police.x,LOC.police.y],['Hospital',LOC.hospital.x,LOC.hospital.y],['Big Buddha · peace zone',BUDDHA.x,BUDDHA.y+110],['Viewpoint',VIEW.x,VIEW.y]]){const l=label(n,'#10262a','rgba(255,255,255,.85)',.26);l.position.set(x,hAt(x,y)+56,y);scene.add(l)}
 }
-function animPerson(m,step,moving,st){const u=m.userData;if(st==='dead'){m.rotation.z=Math.PI/2;return}m.rotation.z=0;
+function animPerson(m,step,moving,st){const u=m.userData;if(u.real){realAnim(m,SDT,st==='dead'?'dead':st==='wave'?'wave':'idle');return}if(st==='dead'){m.rotation.z=Math.PI/2;return}m.rotation.z=0;
  const sn=moving?Math.sin(step):0,a=moving?.6:0;u.lL.rotation.z=sn*a;u.lR.rotation.z=-sn*a;
  u.kL.rotation.z=moving?-Math.max(0,Math.sin(step+1.7))*1.15:0;u.kR.rotation.z=moving?-Math.max(0,Math.sin(step+1.7+Math.PI))*1.15:0;
  u.aL.rotation.z=-sn*a*.75;u.aR.rotation.z=sn*a*.75;u.eL.rotation.z=.25+(moving?Math.max(0,-sn)*.5:0);u.eR.rotation.z=.25+(moving?Math.max(0,sn)*.5:0);
@@ -30,12 +30,12 @@ function sync(){const _n=performance.now();SDT=Math.min(.1,(_n-SDl)/1000);SDl=_n
  for(const v of vehs){let m=vehMesh.get(v);const far=Math.abs(v.x-cx)>3200||Math.abs(v.y-cz)>3200;if(!m){if(far)continue;m=buildVeh(v);vehMesh.set(v,m);scene.add(m)}
   m.visible=!far;if(far)continue;const boat=VT[v.type].boat;m.rotation.order='YZX';if(boat){m.position.set(v.x,-1+Math.sin(frame*.06+v.x)*1.2,v.y);m.rotation.set(Math.sin(frame*.05+v.y)*.04,-v.a,Math.min(.12,Math.abs(v.sp)*.02))}else{vPose(v);const bk=v.type==='moto'||v.type==='sbike';m.position.set(v.x,v._y,v.y);m.rotation.set(v._rl+(bk&&v.st?v.st*Math.min(.45,Math.abs(v.sp)*.08):0),-v.a,v._pt)}
   if(m.userData.rider)m.userData.rider.visible=!!v.driver;
-  if(m.userData.wh){const ud=m.userData,d=-(v.sp||0)/ud.wr,ax=ud.wax||'z';for(const w of ud.wh)w.rotation[ax]+=ax==='x'?-d:d;if(ud.fw)for(const f of ud.fw)f.rotation.y=-(v.st||0)*.5;const nr=Math.abs(v.x-cx)+Math.abs(v.y-cz)<900;if(ud.nr!==nr){ud.nr=nr;for(const o of ud.lod)o.visible=nr}}
+  if(m.userData.wh){const ud=m.userData,d=-(v.sp||0)/ud.wr,ax=ud.wax||'z';for(const w of ud.wh)w.rotation[ax]+=ax==='x'?-d:d;if(ud.fw)for(const f of ud.fw)f.rotation.y=-(v.st||0)*.5;const nr=Math.abs(v.x-cx)+Math.abs(v.y-cz)<900;if(ud.lod&&ud.nr!==nr){ud.nr=nr;for(const o of ud.lod)o.visible=nr}}
   if(m.userData.lr){const on=(v.driver==='cop'||(v===P.inV&&P.wanted>0)||v.driver==='cop')&&(frame>>3)%2;m.userData.lr.material=on||v.driver!=='cop'?redMat:offMat;m.userData.lb.material=!on||v.driver!=='cop'?blueMat:offMat}
   if(v.wreck&&!m.userData.wrecked){m.userData.wrecked=1;m.traverse(o=>{if(o.isMesh)o.material=charMat})}}
  for(const[v,m]of vehMesh)if(!live.has(v)){scene.remove(m);vehMesh.delete(v)}
  const ppl=[...peds,...cops],liveP=new Set(ppl);
- for(const p of ppl){let m=pedMesh.get(p);const far=Math.abs(p.x-cx)>1800||Math.abs(p.y-cz)>1800;if(!m){if(far)continue;const cop=cops.includes(p);m=cop?makePerson('#6b4a2e','#c69472','#3b2e22',false,true):RB.ok?(p.gang?gangMesh(p):makeReal()):makePerson(p.c,p.s,p.pa,p.hat,false);pedMesh.set(p,m);scene.add(m)}
+ for(const p of ppl){let m=pedMesh.get(p);const far=Math.abs(p.x-cx)>1800||Math.abs(p.y-cz)>1800;if(!m){if(far)continue;const cop=cops.includes(p);m=cop?makePerson('#6b4a2e','#c69472','#3b2e22',false,true):RB.ok?(p.gang?gangMesh(p):pedReal(p)):makePerson(p.c,p.s,p.pa,p.hat,false);pedMesh.set(p,m);scene.add(m)}
   m.visible=!far;if(far)continue;const g=hAt(p.x,p.y);m.position.set(p.x,p.st==='dead'?g+2:g,p.y);m.rotation.y=-p.a;if(m.userData.real){const d2=(p.x-cx)**2+(p.y-cz)**2;realAnim(m,SDT,p.st,d2>1e6&&(frame+(p.step*7|0))%3);if(p.punch>0)realPose(m,'punch',p.punch,0)}else animPerson(m,p.step,p.st!=='wave',p.st)}
  for(const[p,m]of pedMesh)if(!liveP.has(p)){scene.remove(m);disposePerson(m);pedMesh.delete(p)}
  if(RB.ok&&playerMesh&&!playerMesh.userData.real){scene.remove(playerMesh);disposePerson(playerMesh);playerMesh=null}

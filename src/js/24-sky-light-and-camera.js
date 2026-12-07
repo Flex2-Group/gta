@@ -31,7 +31,7 @@ function updateSky(){const h=clock/60%24,dk=darkness()/.64,day=1-dk,set=Math.max
 const camPos=new THREE.Vector3(P.x,60,P.y+120),look=new THREE.Vector3();
 function updateCam(){if(fpvCam())return;if(CINE&&cineCam())return;const tg=P.inV||P,g=P.inside?0:(P.inV&&P.inV._y!==undefined?P.inV._y:hAt(tg.x,tg.y)),boat=P.inV&&VT[P.inV.type].boat,sp=P.inV?Math.abs(P.inV.sp):0;
  if(P.inV&&frame-lastLook>80){camYaw+=angDiff(P.inV.a,camYaw)*(.035+sp*.008);camPitch+=(.26-camPitch)*.03}
- let d=P.inV?(boat?125:P.inV.type==='bus'?118:96)+sp*7:62;const hgt=P.inV?(P.inV.type==='bus'?30:22):17,base=(boat?-1:g)+hgt;
+ let d=(P.inV?(boat?125:P.inV.type==='bus'?118:96)+sp*7:62)*CAMZ;const hgt=P.inV?(P.inV.type==='bus'?30:22):17,base=(boat?-1:g)+hgt;
  const ox=-Math.cos(camYaw)*Math.cos(camPitch),oz=-Math.sin(camYaw)*Math.cos(camPitch),oy=Math.sin(camPitch);
  let lim=1;for(let k=1;k<=14;k++){const f=k/14,x=tg.x+ox*d*f,z=tg.y+oz*d*f,y=base+oy*d*f;if(x<0||z<0||x>=W||z>=H)break;const ti=(z/T|0)*MW+(x/T|0);if(map[ti]===BLD&&bTop[ti]>y){lim=Math.max(.18,(k-1.4)/14);break}}
  d*=lim;if(P.inside)d=44;const want=V3.set(tg.x+ox*d,base+oy*d,tg.y+oz*d);want.y=Math.max(want.y,P.inside?6:hAt(want.x,want.z)+6,2);if(P.inside){const R=ROOM[P.inside.type];want.x=clamp(want.x,R.ox-R.hw+6,R.ox+R.hw-6);want.z=clamp(want.z,R.oz-R.hd+6,R.oz+R.hd-6);want.y=Math.min(want.y,R.h-6)}

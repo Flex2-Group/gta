@@ -16,7 +16,7 @@ Browser game built with three.js r160. **Edit `src/`, never `index.html` directl
 - No plans or decks. Build directly and keep replies short.
 - Don't re-read files you just edited. Don't take screenshots to "confirm" non-visual changes.
 - Prefer one targeted grep over broad exploration. Batch independent edits.
-- Write new features as a new numbered file in `src/js/`, e.g. `33-feature.js`, placed before the loop file (now `33-loop.js`); rename the loop file to the next number if needed. Hooks into existing code should be small Edit calls.
+- Write new features as a new numbered file in `src/js/`, e.g. `33-feature.js`, placed before the loop file (now `36-loop.js`); rename the loop file to the next number if needed. Hooks into existing code should be small Edit calls.
 
 ## Layout
 - `src/index.tpl.html`: page markup (title screen, HUD, menus, map panel). `/*@CSS*/` and `//@JS` are build placeholders.
@@ -38,7 +38,9 @@ Browser game built with three.js r160. **Edit `src/`, never `index.html` directl
 | 26–30 | nightlife interiors, radio (`RTRK`), 7-Twelve, casino/clubs, police, massage, muay thai, weapons (`WPN`), shops |
 | 31 | XP/levels (`gainXP`), quests (`SQ`, `GSPOT`, `makeQuest`), gangs, minigames, clothes (`OUTFITS`, `ACCS`), black market, first-person driving (`fpvCam`) |
 | 32 | procedural cars (`cgBuild`, styles `CG_ST`, wheels `cgWheelGeo`, interiors `cgInt`) + hero GLB `cars/ferrari.glb` (`CG_GLB`); used by `buildVeh` for car/police/pickup/super |
-| 33 | main loop, `frameRender`, `window.__pattz` debug exports |
+| 34 | camera zoom `CAMZ` + arrow-key turn `camKeys`, saved extras `V23`, Rocketbox texture painting (`rbVariant`, outfits `FO`, tones `TONE`, `bald`/`flat`/`sl` spec flags), `personReal`/`pedReal`, `rPose`, street girls (`GLINE`, `freeMenu2`, ladyboys), sex appeal (`APPEAL`), fitting room (`fitMenu`), properties (`PROPS`) |
+| 35 | GentsClubs venues (`gcPlace`, `buildGC`, `gcEnter`, BlackJack Jerky pouch + wall logos `bjjPanel`), building-front detail (`bx2`), shop sign atlas, SDBR HQ tower + office (Bert/Glenn/Alan, `GLENN_L`, `addCigar`, `addTie`, `chubby`), tuk-tuks (`tukBuild`), sidecar vendors (`VEND`) |
+| 36 | main loop, `frameRender`, `window.__pattz` debug exports |
 
 ## Assets and rules
 - `chars/`: Rocketbox GLBs (MIT) and animation JSONs.

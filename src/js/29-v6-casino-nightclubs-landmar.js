@@ -64,19 +64,19 @@ function pay(n){if(P.money<n){toast(`You need ฿${n.toLocaleString()}. You have
 const heartsOf=n=>'♥'.repeat(n.hearts)+'♡'.repeat(5-n.hearts);
 function drink(n){P.drunk=(P.drunk||0)+n;tone(523,.08,'triangle',.04);toast(P.drunk>6?'You are very drunk. Take a baht bus home, not the wheel.':P.drunk>3?'Everything is wonderful. Everyone is your friend.':'Chok dee! Cheers!',130)}
 function interact(){if(P.fight)return;const n=IN&&IN.near;if(!n){toast('Walk up to someone, the bar, or a game table.',90);return}
- ({exit:exitVenue,bar:barMenu,girl:()=>girlMenu(n.n),dancer:()=>dancerMenu(n.n),c4:()=>startC4(null),pool:startPool,massage:massageMenu,bet:betMenu,train:startTrain,fight:fightMenu,roul:roulMenu,bj:()=>bjStart(500),slots:()=>slotsMenu(100),cage:cageMenu,dj:clubDJ,vip:vipMenu,danceoff:danceOff,counter:sevenMenu,atm:atmMenu,slush:slushMenu,fridge:sevenMenu})[n.k]()}
+ ({fn:()=>n.fn(),exit:exitVenue,bar:barMenu,girl:()=>girlMenu(n.n),dancer:()=>dancerMenu(n.n),c4:()=>startC4(null),pool:startPool,massage:massageMenu,bet:betMenu,train:startTrain,fight:fightMenu,roul:roulMenu,bj:()=>bjStart(500),slots:()=>slotsMenu(100),cage:cageMenu,dj:clubDJ,vip:vipMenu,danceoff:danceOff,counter:sevenMenu,atm:atmMenu,slush:slushMenu,fridge:sevenMenu})[n.k]()}
 function barMenu(){const gogo=P.inside.type==='gogo',bell=gogo?1500:800;openMenu(`${P.inside.name} · bar`,pick(['“What you drink, sir?”','“Cold beer? Very cold!”','“Ice in your beer okay na?”']),[
- ['Beer · ฿90',()=>{if(pay(90)){drink(1);barMenu()}}],['Whisky soda · ฿150',()=>{if(pay(150)){drink(1.6);barMenu()}}],['Bottle of water · ฿20',()=>{if(pay(20)){P.drunk=Math.max(0,(P.drunk||0)-1.5);toast('Much better.',80);barMenu()}}],
+ ...(P.inside.gc?[jerkyOpt()]:[]), ['Beer · ฿90',()=>{if(pay(90)){drink(1);barMenu()}}],['Whisky soda · ฿150',()=>{if(pay(150)){drink(1.6);barMenu()}}],['Bottle of water · ฿20',()=>{if(pay(20)){P.drunk=Math.max(0,(P.drunk||0)-1.5);toast('Much better.',80);barMenu()}}],
  [`Ring the bell: drinks for the whole bar · ฿${bell.toLocaleString()}`,()=>{if(pay(bell)){closeMenu();ringBell()}}],['Lottery ticket · ฿100',lottery],bizOpt(P.inside),['Close',closeMenu]])}
 function ringBell(){for(let i=0;i<7;i++)setTimeout(()=>tone(1568,.25,'sine',.06),i*130);for(const n of IN.npcs){n.cheer=200;if(n.role==='hostess'||n.role==='dancer')n.hearts=Math.min(5,n.hearts+1)}P.drunk=(P.drunk||0)+1;msg('DING DING DING!',120);toast('The whole bar cheers. You are the big boss tonight!',220);const f=IN.npcs.find(n=>n.hearts>=5);if(f)checkAmulet(f)}
 function girlMenu(n){const beer=P.inside.type==='beer';openMenu(`${n.name}  ${heartsOf(n)}`,`“${n.line||(n.line=pick(LINES.greet))}”`,[
  ['Buy her a lady drink · ฿180',()=>{if(pay(180)){n.hearts=Math.min(5,n.hearts+1);n.line=pick(LINES.thanks);n.cheer=90;drink(.5);checkAmulet(n);girlMenu(n)}}],
  ['Chat',()=>{n.line=pick(LINES.chat);if(n.hearts<2&&Math.random()<.4)n.hearts++;girlMenu(n)}],
  beer?['Challenge her to Connect Four · ฿100 bet',()=>startC4(n)]:['Dance with her · ฿300',()=>{if(pay(300)){n.dance=700;n.hearts=Math.min(5,n.hearts+1);n.line='Ooh, you can dance! A little bit...';checkAmulet(n);closeMenu()}}],
- ['Say goodbye',()=>{n.line=null;closeMenu()}]])}
+ barFineOpt(n),['Say goodbye',()=>{n.line=null;closeMenu()}]])}
 function dancerMenu(n){openMenu(`#${n.num} ${n.name}  ${heartsOf(n)}`,`“${n.line||(n.line=pick(LINES.dancer))}”`,[
  ['Tip her · ฿100',()=>{if(pay(100)){n.hearts=Math.min(5,n.hearts+1);n.line=pick(LINES.tip);checkAmulet(n);dancerMenu(n)}}],
- ['Buy her a lady drink · ฿250',()=>{if(pay(250)){n.hearts=Math.min(5,n.hearts+2);n.line=pick(LINES.thanks);checkAmulet(n);dancerMenu(n)}}],['Close',closeMenu]])}
+ ['Buy her a lady drink · ฿250',()=>{if(pay(250)){n.hearts=Math.min(5,n.hearts+2);n.line=pick(LINES.thanks);checkAmulet(n);dancerMenu(n)}}],barFineOpt(n),['Close',closeMenu]])}
 function checkAmulet(n){if(P.amulet||!n||n.hearts<5)return;P.amulet=1;save();setTimeout(()=>{msg('LUCKY CHARM',150);toast(`${n.name} ties a lucky amulet on your wrist. Every job now pays 25% more.`,320);cash()},400)}
 function startC4(n){n=n||IN.npcs.find(x=>x.role==='hostess');if(!pay(100))return;const cv=document.createElement('canvas');cv.width=420;cv.height=360;cv.className='game';
  C4={n,b:Array.from({length:6},()=>Array(7).fill(0)),cv,turn:1,over:0};cv.onclick=e=>{const r=cv.getBoundingClientRect();c4Play(((e.clientX-r.left)/r.width*7)|0)};
