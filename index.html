@@ -3,69 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Pattz</title>
+<title>GTA: Pattaya · The City Never Clocks Out</title><link rel="icon" href="tex/logo_sm.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&family=Lato:wght@400;700;900&family=Noto+Sans+Thai:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}
-html,body{margin:0;height:100%;background:#071c22;overflow:hidden;font-family:Anuphan,system-ui,sans-serif;color:#f4efe2;touch-action:none;user-select:none;-webkit-user-select:none}
+:root{color-scheme:dark;--ink:#070812;--navy:#0B1D35;--mag:#FF2D8D;--cyan:#19D6F2;--amber:#FFB347;--ivory:#F5E9D0;--hd:'Roboto Condensed','Noto Sans Thai',sans-serif}
+.hd,#money,#msg,#where,.panel h1,.mp h2,.go,#bmbar b,#lvl{font-family:var(--hd)!important;letter-spacing:.5px}
+html,body{margin:0;height:100%;background:#070812;overflow:hidden;font-family:Lato,'Noto Sans Thai',system-ui,sans-serif;color:#F5E9D0;touch-action:none;user-select:none;-webkit-user-select:none}
 #g{display:block;width:100vw;height:100vh;cursor:crosshair}
 .hud{position:fixed;pointer-events:none;z-index:2}
 #tl{top:12px;left:12px;max-width:min(52vw,420px)}
-#money{font:700 30px/1 Anuphan,sans-serif;color:#8dffaa;text-shadow:0 2px 0 #000,0 0 10px #000}
+#money{font:800 32px/1 Lato,'Noto Sans Thai',sans-serif;color:#F5E9D0;text-shadow:0 2px 0 #000,0 0 10px #000}
 #stars{font-size:26px;letter-spacing:3px;color:#ffd166;text-shadow:0 2px 0 #000;margin-top:4px;min-height:30px}
-#obj{margin-top:8px;background:rgba(5,22,27,.8);border-left:4px solid #ff7a5c;padding:8px 12px;border-radius:6px;font-size:15px;line-height:1.35;display:none}
+#obj{margin-top:8px;background:rgba(11,29,53,.9);border-left:4px solid #FF2D8D;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);padding:8px 12px;border-radius:6px;font-size:15px;line-height:1.35;display:none}
 #tr{top:12px;right:12px;text-align:right}
-#mini{width:170px;height:170px;border-radius:50%;border:3px solid rgba(0,0,0,.55);display:block;margin-left:auto;background:#0b4a55}
-#where{font:700 18px Anuphan,sans-serif;text-shadow:0 2px 0 #000;margin-top:6px}
+#mini{width:170px;height:170px;border-radius:50%;border:3px solid #19D6F2;box-shadow:0 0 14px rgba(25,214,242,.45),0 0 0 5px rgba(7,8,18,.7);display:block;margin-left:auto;background:#0b4a55}
+#where{text-transform:uppercase;color:#F5E9D0;font:700 20px Lato,'Noto Sans Thai',sans-serif;text-shadow:0 2px 0 #000;margin-top:6px}
 #street,#clock{font-size:14px;text-shadow:0 1px 0 #000}
-#street{color:#d6e6e2}#clock{color:#ffd9a8}
+#street{color:#19D6F2}#clock{color:#FFB347}
 #bl{left:12px;bottom:12px}
 .bar{width:170px;height:10px;background:rgba(0,0,0,.55);border-radius:5px;overflow:hidden;margin-top:5px}
 .bar i{display:block;height:100%;width:100%}
-#hp i{background:#ff5c5c}#vhp i{background:#ffd166}
+#hp i{background:linear-gradient(90deg,#FF2D8D,#ff6aa9)}#vhp i{background:#FFB347}
 #weap,#hint{font-size:15px;margin-top:5px;text-shadow:0 1px 0 #000}
-#hint{color:#8dffaa}
-#msg{top:36%;left:0;right:0;text-align:center;font:700 clamp(44px,10vw,104px)/1 Anuphan,sans-serif;text-shadow:0 5px 0 #000;display:none;letter-spacing:2px}
-#toast{bottom:22%;left:50%;transform:translateX(-50%);background:rgba(5,22,27,.85);padding:9px 16px;border-radius:9px;font-size:16px;display:none;text-align:center;max-width:88vw}
+#hint{color:#19D6F2}
+#msg{top:36%;left:0;right:0;text-align:center;color:#F5E9D0;text-transform:uppercase;font:800 clamp(44px,10vw,104px)/1 Lato,'Noto Sans Thai',sans-serif;text-shadow:0 5px 0 #000;display:none;letter-spacing:2px}
+#toast{bottom:22%;left:50%;transform:translateX(-50%);background:rgba(11,29,53,.94);border:1px solid #19D6F2;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);padding:9px 16px;border-radius:9px;font-size:16px;display:none;text-align:center;max-width:88vw}
 #xh{left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.5);display:none}
 #title{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;
- background:radial-gradient(circle at 78% 58%,#ffb38f 0,#ff7a5c 9%,rgba(255,122,92,0) 10%),linear-gradient(#0b3f49 0,#17606b 58%,#072a32 58%,#05222a 100%)}
-.panel{max-width:640px;width:100%}
-.panel h1{font:700 clamp(64px,15vw,136px)/.9 Anuphan,sans-serif;margin:0;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.35)}
-.panel .sub{font-size:clamp(17px,2.4vw,21px);color:#d7e9e4;margin:10px 0 18px;max-width:34em}
-.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;background:rgba(3,25,30,.6);padding:14px 16px;border-radius:12px;margin-bottom:18px}
-.keys b{color:#ffd166;white-space:nowrap}
-.go{font:700 22px Anuphan,sans-serif;padding:14px 34px;border-radius:12px;background:#ff7a5c;color:#1c0d08;border:0;cursor:pointer;min-height:52px;box-shadow:0 5px 0 #a8382a}
+ background:radial-gradient(ellipse at 50% 120%,rgba(255,45,141,.35),rgba(7,8,18,0) 55%),radial-gradient(circle at 50% 8%,rgba(255,179,71,.18),rgba(7,8,18,0) 40%),#070812}
+.panel{max-width:720px;width:100%;text-align:left}
+.logo{display:block;width:min(560px,92%);margin:0 auto 4px;filter:drop-shadow(0 10px 30px rgba(255,45,141,.35))}
+.tag{font:800 clamp(18px,2.6vw,24px) var(--hd);letter-spacing:4px;color:#19D6F2;text-align:center;margin:0 0 14px}
+.notice{font-size:11.5px;color:#8f8aa3;margin-top:10px;line-height:1.4}
+.panel h1{font:700 clamp(64px,15vw,136px)/.9 Lato,'Noto Sans Thai',sans-serif;margin:0;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+.panel .sub{font-size:clamp(16px,2.2vw,19px);color:#e9dfca;margin:10px 0 18px;max-width:34em}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14.5px;background:rgba(11,29,53,.85);border:1px solid rgba(25,214,242,.35);padding:14px 16px;border-radius:4px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));margin-bottom:18px}
+.keys b{color:#FFB347;white-space:nowrap}
+.go{font:800 22px var(--hd);text-transform:uppercase;letter-spacing:2px;padding:14px 38px;border-radius:4px;background:#FF2D8D;color:#fff;border:0;cursor:pointer;min-height:52px;box-shadow:0 5px 0 #9c1050,0 0 24px rgba(255,45,141,.45)}
 .go:disabled{opacity:.6;cursor:wait}
-.go:active{transform:translateY(3px);box-shadow:0 2px 0 #a8382a}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #9c1050}
 .go:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.fine{font-size:13px;color:#a9c4be;margin-top:14px}
-#bigmap{position:fixed;left:12px;top:150px;width:min(48vw,680px);height:min(64vh,640px);z-index:5;display:none;background:rgba(3,18,22,.9);border:2px solid rgba(141,255,170,.45);border-radius:14px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.55);flex-direction:column;resize:both;min-width:280px;min-height:240px}
+.fine{font-size:13px;color:#a9a3bd;margin-top:14px}
+#bigmap{position:fixed;left:12px;top:150px;width:min(48vw,680px);height:min(64vh,640px);z-index:5;display:none;background:rgba(7,8,18,.92);border:2px solid #19D6F2;border-radius:4px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.55);flex-direction:column;resize:both;min-width:280px;min-height:240px}
 #bigmap.full{left:0;top:0;width:100vw;height:100vh;border-radius:0;resize:none}
 #bmbar{display:flex;gap:4px;align-items:center;padding:6px 8px;background:rgba(0,0,0,.45);cursor:move;flex:none;flex-wrap:wrap}
-#bmbar b{font:700 15px Anuphan,sans-serif;color:#8dffaa;margin-right:auto;letter-spacing:1px}
-#bmbar button,#mmc button,#bmleg button{background:rgba(10,40,48,.85);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:7px;font:700 12px Anuphan,sans-serif;padding:4px 8px;cursor:pointer;pointer-events:auto}
-#bmbar button.on,#bmleg button.on,#mmc button.on{background:#1f7a4d;border-color:#8dffaa}
+#bmbar b{font:800 16px Lato,'Noto Sans Thai',sans-serif;color:#F5E9D0;margin-right:auto;letter-spacing:1px}
+#bmbar button,#mmc button,#bmleg button{background:rgba(11,29,53,.92);color:#F5E9D0;border:1px solid rgba(25,214,242,.4);border-radius:3px;font:700 12px Lato,'Noto Sans Thai',sans-serif;padding:4px 8px;cursor:pointer;pointer-events:auto}
+#bmbar button.on,#bmleg button.on,#mmc button.on{background:#FF2D8D;border-color:#FF2D8D;color:#fff}
 #bigmap canvas{flex:1;width:100%;min-height:0;display:block;cursor:grab}
 #bmleg{position:absolute;left:8px;bottom:8px;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100% - 16px)}
 #bmleg button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid #000}
-#bminfo{position:absolute;right:8px;bottom:8px;font:12px Anuphan,sans-serif;color:#cfe0dc;background:rgba(0,0,0,.5);padding:4px 8px;border-radius:6px;pointer-events:none}
+#bminfo{position:absolute;right:8px;bottom:8px;font:12px Lato,'Noto Sans Thai',sans-serif;color:#cfe0dc;background:rgba(0,0,0,.5);padding:4px 8px;border-radius:6px;pointer-events:none}
+
+.qcard{display:flex;gap:14px;align-items:flex-start;background:#070812;border:1px solid #19D6F2;padding:12px 14px;margin:0 0 12px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}.qcard .qn{font:800 44px/1 var(--hd);color:#FF2D8D}.qcard .qt{font:800 22px var(--hd);color:#F5E9D0;letter-spacing:.5px}.qcard .qd{font-size:14px;color:#cfc6b0;margin:4px 0}.qcard .qr{font:700 13px Lato,sans-serif;color:#FFB347}
+.spin{font:800 28px var(--hd);text-align:center;padding:18px;background:#070812;border:1px solid #FFB347;margin-bottom:12px;color:#F5E9D0}
+.arm{background:#070812;border:1px solid #FF2D8D;padding:14px;margin-bottom:12px;cursor:pointer}.armbar{height:22px;background:#0B1D35;border:1px solid #19D6F2}.armbar i{display:block;height:100%;width:50%;background:linear-gradient(90deg,#FF2D8D,#FFB347)}.armt{font:800 18px var(--hd);text-align:center;margin-top:8px;color:#F5E9D0}
 #mmc{display:flex;gap:4px;justify-content:flex-end;margin-top:5px}
-#xpw{margin-top:6px;width:170px;margin-left:auto}#xpw .bar{width:170px;margin-top:2px}#xp i{background:linear-gradient(90deg,#4fd1ff,#b86bff)}#lvl{font:700 13px Anuphan,sans-serif;text-shadow:0 1px 0 #000;color:#cfe8ff}
+#xpw{margin-top:6px;width:170px;margin-left:auto}#xpw .bar{width:170px;margin-top:2px}#xp i{background:linear-gradient(90deg,#FF2D8D,#FFB347)}#lvl{font:700 14px Lato,'Noto Sans Thai',sans-serif;text-shadow:0 1px 0 #000;color:#F5E9D0}
 #touch{display:none;position:fixed;inset:0;z-index:3;pointer-events:none}
 #stick{position:absolute;left:18px;bottom:18px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);pointer-events:auto}
 #stick i{position:absolute;left:45px;top:45px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.4)}
 #btns{position:absolute;right:14px;bottom:18px;display:grid;grid-template-columns:repeat(2,72px);gap:10px;pointer-events:auto}
-#btns button{height:64px;border-radius:16px;border:2px solid rgba(255,255,255,.3);background:rgba(10,40,48,.7);color:#fff;font:700 13px Anuphan,sans-serif}
+#btns button{height:64px;border-radius:16px;border:2px solid rgba(255,255,255,.3);background:rgba(10,40,48,.7);color:#fff;font:700 13px Lato,'Noto Sans Thai',sans-serif}
 .touchmode #bl{bottom:170px}
 #menu{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:rgba(5,2,10,.45);padding:16px}
-.mp{background:rgba(20,8,28,.95);border:2px solid #ff4fd8;border-radius:16px;padding:18px 20px;max-width:480px;width:100%;box-shadow:0 0 40px rgba(255,79,216,.35)}
-.mp h2{margin:0 0 6px;font:700 24px Anuphan,sans-serif;color:#ffd1f3}
+.mp{background:rgba(11,29,53,.97);border:2px solid #FF2D8D;border-radius:4px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));padding:18px 20px;max-width:480px;width:100%;box-shadow:0 0 40px rgba(255,79,216,.35)}
+.mp h2{margin:0 0 6px;font:800 26px Lato,'Noto Sans Thai',sans-serif;color:#F5E9D0;text-transform:uppercase}
 .mp p{margin:0 0 12px;font-size:16px;line-height:1.4}
 #mb{display:grid;gap:8px}
-.opt{font:700 16px Anuphan,sans-serif;text-align:left;padding:11px 14px;border-radius:10px;border:0;background:#ff4fd8;color:#1a0614;cursor:pointer;min-height:44px}
-.opt:nth-child(n+2){background:#3a1f48;color:#fbe6ff}
+.opt{font:700 16px Lato,'Noto Sans Thai',sans-serif;text-align:left;padding:11px 14px;border-radius:3px;border:0;background:#FF2D8D;color:#fff;cursor:pointer;min-height:44px}
+.opt:nth-child(n+2){background:#132a4a;color:#F5E9D0;border-left:3px solid #19D6F2}
 .opt:hover{filter:brightness(1.12)}.opt:disabled{opacity:.45}
 .opt:focus-visible{outline:3px solid #fff}
 .game{display:block;width:100%;border-radius:10px;margin:0 0 12px;cursor:pointer}
@@ -86,8 +94,9 @@ html,body{margin:0;height:100%;background:#071c22;overflow:hidden;font-family:An
 <div id="menu"><div class="mp" role="dialog" aria-modal="true"><h2 id="mt"></h2><p id="ml"></p><div id="mc"></div><div id="mb"></div><p class="fine" style="margin:10px 0 0">Number keys or click · Esc to close</p></div></div>
 <div id="err"></div>
 <div id="title"><div class="panel">
- <h1>PATTZ</h1>
- <p class="sub">Open-world Pattaya in 3D. Real streets: Beach Road, Second Road, Walking Street, Sukhumvit, Pratumnak Hill, Jomtien and Koh Larn. Everyone and every business in it is made up.</p>
+ <img class="logo" src="tex/logo.png" alt="GTA: Pattaya">
+ <p class="tag">THE CITY NEVER CLOCKS OUT.</p>
+ <p class="sub">Pattaya, after dark. Open-world Pattaya in 3D. Real streets: Beach Road, Second Road, Walking Street, Sukhumvit, Pratumnak Hill, Jomtien and Koh Larn. Everyone and every business in it is made up.</p>
  <div class="keys">
   <b>Mouse</b><span>Look around (click the game to lock the mouse, Esc to free it)</span>
   <b>WASD / arrows</b><span>Walk, or drive (W gas, S brake, A/D steer)</span>
@@ -99,14 +108,19 @@ html,body{margin:0;height:100%;background:#071c22;overflow:hidden;font-family:An
   <b>H</b><span>Horn</span>
   <b>R</b><span>Radio: 91.75 FM Pattaya People Radio, 90.75 FM Rotary Club Radio, Beach FM, Molam Gold</span>
   <b>G</b><span>Graphics quality: Ultra, High or Low</span>
-  <b>M</b><span>Map · <b>P</b> pause</span>
+  <b>M</b><span>Live map (stays open, drag it around, click to set a waypoint) · <b>= / −</b> minimap zoom · <b>P</b> pause</span>
+  <b>V</b><span>First-person driving camera on/off</span>
+  <b>Jobs</b><span>Talk to people with a cyan ! for side jobs, magenta ! for crime jobs, ★ for minigames and prizes · <b>X</b> abandons a job</span>
+  <b>Level up</b><span>Earn XP from jobs, fares, fights and gangs. Levels unlock outfits, characters, black-market weapons, perks and free vehicles</span>
+  <b>Shopping</b><span>👕 clothes shops for outfits and accessories · ✖ black-market dealers for weapons (level 2+)</span>
   <b>Venues</b><span>7-Twelve stores everywhere, casinos, nightclubs, gogo bars, beer bars, massage parlours, Muay Thai stadiums, cannabis shops and kratom stalls: walk up and press E</span>
   <b>Safe houses</b><span>Stash cash and weapons at any safe house (or your condo). Getting busted or wasted costs you a cut of the cash you carry and all your weapons, but never your stash</span>
   <b>Police</b><span>Break line of sight and leave the red search circle and your stars fade. Hide in a massage parlour, respray your car, or pay tea money at 1–2 stars</span>
  </div>
  <p class="sub" style="font-size:16px;margin:0 0 18px">Make money: drive a blue baht bus for fares, run food deliveries from the som tam stall on Soi Buakhao, or take a speedboat “coconut” run to Koh Larn from Bali Hai Pier. Spend it in the gogo bars on Walking Street and Soi 6, or the beer bars on every soi. Save ฿25,000 for the beachfront condo in Jomtien.</p>
- <button class="go" id="go" type="button" disabled>Building Pattaya…</button>
+ <button class="go" id="go" type="button" disabled>The tide comes in. The trouble stays…</button>
  <p class="fine">Map is simplified from the real city. Progress saves in this browser. Best on a computer with a keyboard and mouse.</p>
+ <p class="notice">GTA: Pattaya is an unofficial, non-commercial fan project. It is not affiliated with, endorsed by, or approved by Rockstar Games or Take-Two Interactive. Grand Theft Auto and related marks are the property of their respective owners.</p>
  <p class="fine" style="opacity:.6">Music by Kevin MacLeod (incompetech.com), CC BY 4.0 · Characters: Microsoft Rocketbox (MIT) · Textures: Poly Haven &amp; ambientCG (CC0)</p>
 </div></div>
 <script type="module">
@@ -268,7 +282,7 @@ function hAt(x,y){const t=tileAt(x,y);if(t===PIER)return PIERH;const fx=clamp(x/
 
 /* ================= renderer & scene ================= */
 let renderer;
-try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!LOW,powerPreference:'high-performance'})}catch(e){$('err').style.display='flex';$('err').textContent='Pattz needs WebGL, which this browser or device has turned off.';throw e}
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!LOW,powerPreference:'high-performance'})}catch(e){$('err').style.display='flex';$('err').textContent='GTA: Pattaya needs WebGL, which this browser or device has turned off.';throw e}
 renderer.setPixelRatio(Math.min(LOW?1.2:1.6,window.devicePixelRatio||1));renderer.setSize(VW,VH);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
@@ -1093,14 +1107,15 @@ function realAnim(m,dt,st,frozen){const u=m.userData;m.rotation.z=st==='dead'?Ma
  for(const t in u.act){u.w[t]+=((t===tgt?1:0)-u.w[t])*kk;u.act[t].setEffectiveWeight(u.w[t])}
  if(u.act.walk)u.act.walk.timeScale=clamp(sp/15,.7,2.1);if(u.act.run)u.act.run.timeScale=clamp(sp/52,.85,1.9);u.mx.update(dt)}
 function jump(){if(!started||P.dead||P.inV||P.inside||menuOpen||P.jz>0||P.jv)return;if(P.swim){P.jv=1.25;P.jz=.01;return}P.jv=1.55;P.jz=.01;tone(180,.06,'sine',.02)}
-const _ax=new THREE.Vector3(),_q1=new THREE.Quaternion(),_q2=new THREE.Quaternion();
+const _ay=new THREE.Vector3(0,1,0),_ax=new THREE.Vector3(),_q1=new THREE.Quaternion(),_q2=new THREE.Quaternion();
 function boneRot(b,axisW,ang){if(!b)return;b.parent.getWorldQuaternion(_q2);_q1.setFromAxisAngle(axisW,ang);b.quaternion.premultiply(_q2.clone().invert().multiply(_q1).multiply(_q2));b.updateMatrixWorld(true)}
 function realPose(m,mode,t,k=1){const u=m.userData,s=m.children[0];if(!u.bn){u.bn={};for(const n of['L_UpperArm','R_UpperArm','L_Forearm','R_Forearm','L_Thigh','R_Thigh','L_Calf','R_Calf','Spine1','Head'])u.bn[n]=s.getObjectByName('Bip01_'+n)}
  m.updateMatrixWorld(true);const B=u.bn;_ax.set(0,0,1).applyQuaternion(m.getWorldQuaternion(_q1));const lat=_ax.clone();
  if(mode==='swim'){const a=t*.11;for(const[sd,off]of[['L',0],['R',Math.PI]]){const ph=(a+off)%(Math.PI*2);boneRot(B[sd+'_UpperArm'],lat,(ph)*-1);boneRot(B[sd+'_Forearm'],lat,-.5*Math.max(0,Math.sin(ph)))}
   for(const[sd,off]of[['L',0],['R',Math.PI]]){boneRot(B[sd+'_Thigh'],lat,Math.sin(t*.32+off)*.28);boneRot(B[sd+'_Calf'],lat,-.25-.2*Math.sin(t*.32+off+1))}
   boneRot(B.Head,lat,-.75)}
- else if(mode==='jump'){for(const sd of['L','R']){boneRot(B[sd+'_Thigh'],lat,(sd==='L'?1.05:.6)*k);boneRot(B[sd+'_Calf'],lat,(sd==='L'?-1.5:-.9)*k);boneRot(B[sd+'_UpperArm'],lat,.55*k)}}}
+ else if(mode==='punch'){const pr=1-t/10,k2=Math.sin(Math.min(1,pr*1.7)*Math.PI*.5)*(pr<.6?1:Math.max(0,1-(pr-.6)*2.5));const sd=k?'L':'R',o=k?'R':'L',up=_ay;boneRot(B[sd+'_UpperArm'],lat,.6+.9*k2);boneRot(B[sd+'_Forearm'],lat,1.9*(1-k2));boneRot(B[o+'_UpperArm'],lat,.6);boneRot(B[o+'_Forearm'],lat,2);boneRot(B.Spine1,up,(k?1:-1)*.4*k2)}
+  else if(mode==='jump'){for(const sd of['L','R']){boneRot(B[sd+'_Thigh'],lat,(sd==='L'?1.05:.6)*k);boneRot(B[sd+'_Calf'],lat,(sd==='L'?-1.5:-.9)*k);boneRot(B[sd+'_UpperArm'],lat,.55*k)}}}
 function disposeReal(m){m.userData.mx.stopAllAction();m.traverse(o=>{if(o.isSkinnedMesh&&o.skeleton)o.skeleton.dispose()})}
 function disposePerson(m){if(m.userData.real)return disposeReal(m);m.traverse(o=>{if(o.isMesh&&o.userData.own)o.geometry.dispose();if(o.isSkinnedMesh&&o.skeleton)o.skeleton.dispose()})}
 
@@ -1126,8 +1141,8 @@ let vehs=[],peds=[],cops=[],bullets=[],fx=[],picks=[],decals=[],skids=[];
 function makeVeh(type,x,y,a){const d=VT[type];const col=type==='bus'?(Math.random()<.75?'#2e7dd1':pick(['#d63b3b','#f2c12e','#3bb273'])):type==='police'?'#f2f2f2':type==='tuk'?pick(['#2a9d8f','#e9c46a','#e76f51']):type==='jetski'?pick(['#ffcc00','#ff5d73','#3fd0ff']):type==='boat'?'#f7f7f2':type==='super'?pick(['#c6ff00','#ff6a00','#e8c23a']):type==='sbike'?'#e10600':type==='gtuk'?'#d4af37':type==='cboat'?'#ff2d6f':pick(CARC);
  return{type,x,y,a,sp:0,vx:0,vy:0,w:d.w,h:d.h,hp:d.hp,max:d.max,col,rider:pick(SHIRT),driver:null,ai:null,wreck:0,stuck:0,rev:0,keep:0}}
 const P={x:LOC.start.x,y:LOC.start.y,a:0,hp:100,inV:null,money:200,wanted:0,cool:0,gun:0,ammo:0,hasGun:false,cd:0,bust:0,condo:false,swim:false,step:0,stash:{money:0,own:{},am:{}},wp:0,own:{fists:1},am:{},str:0,owned:[],found:[],fx:{}};
-try{const s=JSON.parse(localStorage.getItem('pattz-save')||'{}');if(typeof s.money==='number')P.money=s.money;if(s.amulet)P.amulet=1;if(s.condo){P.condo=true;P.x=LOC.condo.x;P.y=LOC.condo.y}if(s.gun){P.hasGun=true;P.ammo=s.ammo||24}if(s.own)P.own=s.own;if(s.am)P.am=s.am;if(s.str)P.str=s.str;if(s.owned)P.owned=s.owned;if(s.found)P.found=s.found;if(s.stash)P.stash=s.stash;if(s.bank)P.bank=s.bank;if(s.gun&&!P.own.pistol){P.own.pistol=1;P.am.pistol=s.ammo||24}}catch(e){}
-function save(){try{localStorage.setItem('pattz-save',JSON.stringify({money:P.money,condo:P.condo,gun:P.hasGun,ammo:P.ammo,amulet:P.amulet||0,own:P.own,am:P.am,str:P.str||0,owned:P.owned,found:P.found,stash:P.stash,bank:P.bank||0}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('pattz-save')||'{}');if(typeof s.money==='number')P.money=s.money;if(s.amulet)P.amulet=1;if(s.condo){P.condo=true;P.x=LOC.condo.x;P.y=LOC.condo.y}if(s.gun){P.hasGun=true;P.ammo=s.ammo||24}if(s.own)P.own=s.own;if(s.am)P.am=s.am;if(s.str)P.str=s.str;if(s.owned)P.owned=s.owned;if(s.found)P.found=s.found;if(s.stash)P.stash=s.stash;if(s.bank)P.bank=s.bank;P.xp=s.xp||0;P.lvl=s.lvl||1;P.look=s.look||'Male_Adult_01';P.looks=s.looks||['Male_Adult_01'];P.acc=s.acc||'none';P.accs=s.accs||['none'];P.qd=s.qd||0;P.gh=s.gh||{};try{P.fpv=!!localStorage.pattzFpv}catch(_){}if(s.gun&&!P.own.pistol){P.own.pistol=1;P.am.pistol=s.ammo||24}}catch(e){}
+function save(){try{localStorage.setItem('pattz-save',JSON.stringify({money:P.money,condo:P.condo,gun:P.hasGun,ammo:P.ammo,amulet:P.amulet||0,own:P.own,am:P.am,str:P.str||0,owned:P.owned,found:P.found,stash:P.stash,bank:P.bank||0,xp:P.xp||0,lvl:P.lvl||1,look:P.look,looks:P.looks,acc:P.acc,accs:P.accs,qd:P.qd||0,gh:P.gh}))}catch(e){}}
 for(const y of[2100,2600,3200,3800,4400])for(let k=0;k<2;k++){const v=makeVeh('jetski',coastX(y)-40-k*30,y+k*26,Math.PI);v.keep=1;vehs.push(v)}
 for(const dy of[-46,46]){const v=makeVeh('boat',BH.x-30,BH.y+dy,Math.PI);v.keep=1;vehs.push(v)}
 {const v=makeVeh('boat',KLP.x+50,KLP.y+44,0);v.keep=1;vehs.push(v)}
@@ -1136,8 +1151,8 @@ for(const dy of[-46,46]){const v=makeVeh('boat',BH.x-30,BH.y+dy,Math.PI);v.keep=
 /* ================= input ================= */
 const K={},J={x:0,y:0,on:false};
 let started=false,paused=false,mapOpen=false,camYaw=-Math.PI/2+.0001,camPitch=.3,lastLook=-999;
-addEventListener('keydown',e=>{if(!started)return;if(menuOpen){e.preventDefault();if(e.repeat)return;const d=/^Digit([1-9])$/.exec(e.code);if(d){const i=+d[1]-1;if(C4&&!C4.over)c4Play(i);else pickOpt(i)}else if(e.code==='Space'&&POOL)poolShoot();else if(e.code==='Space'&&TRAIN)trainHit();else if(DANCE&&/^Arrow/.test(e.code))danceKey(e.code);else if(e.code==='Space'&&CAS&&CAS.k==='slots')slotSpin();else if(e.code==='Escape'||e.code==='KeyE'||e.code==='KeyF'){if(C4&&!C4.over)return;closeMenu()}return}K[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.repeat)return;
- if(e.code==='KeyE'||e.code==='KeyF'||e.code==='Enter')toggleVeh();if(e.code==='KeyQ')swapGun();if(e.code==='KeyT')toggleDuty();if(e.code==='KeyM')toggleMap();if(e.code==='Equal')MM.R=Math.max(500,MM.R/1.35);if(e.code==='Minus')MM.R=Math.min(5000,MM.R*1.35);if(e.code==='KeyH')horn();if(e.code==='KeyG')cycleGfx();if(e.code==='KeyJ'||e.code==='KeyC')jump();if(e.code==='KeyR')radioNext();if(e.code==='KeyP'){paused=!paused;msg(paused?'PAUSED':'',paused?99999:0)}});
+addEventListener('keydown',e=>{if(!started)return;if(menuOpen){e.preventDefault();if(e.repeat)return;const d=/^Digit([1-9])$/.exec(e.code);if(d){const i=+d[1]-1;if(C4&&!C4.over)c4Play(i);else pickOpt(i)}else if(e.code==='Space'&&ARM)armHit();else if(e.code==='Space'&&POOL)poolShoot();else if(e.code==='Space'&&TRAIN)trainHit();else if(DANCE&&/^Arrow/.test(e.code))danceKey(e.code);else if(e.code==='Space'&&CAS&&CAS.k==='slots')slotSpin();else if(e.code==='Escape'||e.code==='KeyE'||e.code==='KeyF'){if(C4&&!C4.over)return;closeMenu()}return}K[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.repeat)return;
+ if(e.code==='KeyE'||e.code==='KeyF'||e.code==='Enter')toggleVeh();if(e.code==='KeyQ')swapGun();if(e.code==='KeyT')toggleDuty();if(e.code==='KeyM')toggleMap();if(e.code==='KeyV')fpvToggle();if(e.code==='KeyX'&&SQ)questFail('Job abandoned.');if(e.code==='Equal')MM.R=Math.max(500,MM.R/1.35);if(e.code==='Minus')MM.R=Math.min(5000,MM.R*1.35);if(e.code==='KeyH')horn();if(e.code==='KeyG')cycleGfx();if(e.code==='KeyJ'||e.code==='KeyC')jump();if(e.code==='KeyR')radioNext();if(e.code==='KeyP'){paused=!paused;msg(paused?'PAUSED':'',paused?99999:0)}});
 addEventListener('keyup',e=>{K[e.code]=false});
 addEventListener('blur',()=>{for(const k in K)K[k]=false});
 let dragging=false;
@@ -1167,7 +1182,7 @@ const cash=()=>{tone(988,.08,'triangle',.05);setTimeout(()=>tone(1319,.12,'trian
 let toastT=0,msgT=0;
 function toast(s,t=180){$('toast').textContent=s;$('toast').style.display='block';toastT=t}
 function msg(s,t=150){$('msg').textContent=s;$('msg').style.display=s?'block':'none';msgT=t}
-function addMoney(n,why){if(why&&/Fare/.test(why)&&P.fareBonus>0){n+=50;P.fareBonus--}if(n>0&&P.amulet&&why&&/Fare|Delivery|Coconuts/.test(why))n=Math.round(n*1.25);P.money=Math.max(0,P.money+n);if(n>0){cash();toast(`+฿${n.toLocaleString()}  ${why||''}`)}save()}
+function addMoney(n,why){if(why&&/Fare/.test(why)&&P.fareBonus>0){n+=50;P.fareBonus--}if(n>0&&P.amulet&&why&&/Fare|Delivery|Coconuts/.test(why))n=Math.round(n*1.25);if(n>0&&why&&/Fare|Delivery|Coconuts/.test(why))n=jobPay(n);if(n>0&&!addMoney.nx&&why&&!/Prize|wheel|Shell|Scratch|Arm|jackpot|Win|Bet|Roulette|Slot|Blackjack|Lottery|Cash|income|stash|Bonus|Jackpot|Withdraw/i.test(why))setTimeout(()=>gainXP(Math.max(3,n/25)),0);P.money=Math.max(0,P.money+n);if(n>0){cash();toast(`+฿${n.toLocaleString()}  ${why||''}`)}save()}
 function addWanted(n){const o=P.wanted;P.wanted=clamp(P.wanted+n,0,5);P.cool=0;P.ls={x:P.x,y:P.y};P.seen=true;if((P.wanted|0)>(o|0))tone(660,.15,'square',.03)}
 
 /* ================= vehicle physics ================= */
@@ -1238,7 +1253,7 @@ function spawnPed(x,y,st){const p={x,y,a:rnd(0,7),sp:rnd(.24,.4),c:pick(SHIRT),s
 function killPed(p,byPlayer){if(p.st==='dead')return;p.st='dead';p.t=0;decals.push({x:p.x,y:p.y,r:rnd(7,12),l:2400});
  for(let k=0;k<10;k++)fx.push({x:p.x,y:p.y,h:hAt(p.x,p.y)+8,vx:rnd(-2,2),vy:rnd(-2,2),vh:rnd(0,1.5),l:rnd(15,30),c:'#a3121b'});
  if(Math.random()<.6)picks.push({x:p.x+rnd(-8,8),y:p.y+rnd(-8,8),k:'cash',v:(rnd(2,12)|0)*10});
- if(byPlayer){addWanted(P.wanted<1?1:.5);scare(p.x,p.y,260)}}
+ if(byPlayer&&p.gang){gainXP(25,'Gang member');if(Math.random()<.4)addWanted(.3)}else if(byPlayer){addWanted(P.wanted<1?1:.5);scare(p.x,p.y,260)}}
 function scare(x,y,r){for(const q of peds)if(q.st==='walk'&&dist(q.x,q.y,x,y)<r){q.st='flee';q.t=180;q.fx=x;q.fy=y}}
 function spawnCop(x,y){const s=findWalk(x+rnd(-40,40),y+rnd(-40,40));cops.push({x:s.x,y:s.y,a:0,hp:3,cd:rnd(30,90),step:0})}
 function moveFoot(o,dx,dy,swimOk){const nx=o.x+dx,ny=o.y+dy;const ok=(x,y)=>{const t=tileAt(x,y);return t!==BLD&&(swimOk||t!==SEA)};
@@ -1246,7 +1261,7 @@ function moveFoot(o,dx,dy,swimOk){const nx=o.x+dx,ny=o.y+dy;const ok=(x,y)=>{con
 
 /* ================= player actions ================= */
 function exitPos(v){const s=Math.sin(v.a),c=Math.cos(v.a);for(const k of[1,-1]){const x=v.x+s*(v.h/2+12)*k,y=v.y-c*(v.h/2+12)*k;if(tileAt(x,y)!==BLD){P.x=x;P.y=y;return}}P.x=v.x;P.y=v.y}
-function toggleVeh(){if(!started||P.dead)return;if(P.inside){interact();return}if(!P.inV&&P.wanted>0&&Math.ceil(P.wanted)<=2&&cops.some(c=>dist(c.x,c.y,P.x,P.y)<50)){bribeMenu();return}if(!P.inV){const fr=nearFree();if(fr){freeMenu(fr);return}const vd=nearVenue();if(vd){enterVenue(vd);return}}
+function toggleVeh(){if(!started||P.dead)return;if(P.inside){interact();return}if(!P.inV&&P.wanted>0&&Math.ceil(P.wanted)<=2&&cops.some(c=>dist(c.x,c.y,P.x,P.y)<50)){bribeMenu();return}if(!P.inV){const sp=nearSpot();if(sp){spotMenu(sp);return}const fr=nearFree();if(fr){freeMenu(fr);return}const vd=nearVenue();if(vd){enterVenue(vd);return}}
  if(P.inV){const v=P.inV;if(Math.abs(v.sp)>2.6&&!VT[v.type].boat){toast('Slow down to bail out',90);return}v.driver=null;exitPos(v);P.inV=null;if(M&&M.type==='fare')endMission('You left the vehicle. Fares over.');P.duty=false;return}
  let best=null,bd=46;for(const v of vehs){if(v.wreck)continue;const d=dist(v.x,v.y,P.x,P.y)-v.w/3;if(d<bd){bd=d;best=v}}
  if(!best){toast('No vehicle close enough',70);return}
@@ -1254,7 +1269,7 @@ function toggleVeh(){if(!started||P.dead)return;if(P.inside){interact();return}i
  if(best.driver==='cop'){addWanted(2);best.driver=null}
  if(best.type==='police'&&P.wanted<2)addWanted(2-P.wanted);
  best.driver='player';best.ai=null;P.inV=best;camYaw=best.a;toast(VT[best.type].name+(best.type==='bus'?': pick up fares!':['tuk','moto','car'].includes(best.type)?' · T for taxi duty':''),100);if(VT[best.type].rare&&!P.found.includes(best.type)){P.found.push(best.type);save();msg('RARE RIDE',160);setTimeout(()=>toast(`${VT[best.type].name}! Rare rides found: ${P.found.length}/4`,260),10)}}
-function swapGun(){const have=WPN.filter(w=>P.own[w.id]);if(have.length<2){toast('No weapons yet. Find them around town, or visit the gun shop on Soi Buakhao.',170);return}const i=have.indexOf(WPN[P.wp]);P.wp=WPN.indexOf(have[(i+1)%have.length]);P.gun=P.wp>=2?1:0;const w=WPN[P.wp];toast(w.name+(w.cd?` · ${P.am[w.id]||0} rounds`:''),70)}
+function swapGun(){const have=WPN.filter(w=>P.own[w.id]);if(have.length<2){toast('No weapons yet. Find them around town, or visit the gun shop on Soi Buakhao.',170);return}const i=have.indexOf(WPN[P.wp]);P.wp=WPN.indexOf(have[(i+1)%have.length]);P.gun=WPN[P.wp].cd?1:0;const w=WPN[P.wp];toast(w.name+(w.cd?` · ${P.am[w.id]||0} rounds`:''),70)}
 const nearCop=r=>cops.some(c=>dist(c.x,c.y,P.x,P.y)<r)||vehs.some(v=>v.driver==='cop'&&dist(v.x,v.y,P.x,P.y)<r);
 const peaceZone=()=>dist(P.x,P.y,BUDDHA.x,BUDDHA.y)<270;
 function attack(){if(P.cd>0)return;P.a=camYaw;const w=WPN[P.wp]||WPN[0];
@@ -1263,8 +1278,8 @@ function attack(){if(P.cd>0)return;P.a=camYaw;const w=WPN[P.wp]||WPN[0];
   P.cd=w.cd;P.am[w.id]=am-1;tone(w.id==='shotgun'?90:w.id==='rifle'||w.id==='minigun'?150:180,.08,'square',.06);flash=3;if(w.id==='shotgun')shake=Math.max(shake,4);
   for(let i=0;i<w.n;i++){const a=P.a+rnd(-w.spread,w.spread),c=Math.cos(a),s=Math.sin(a);bullets.push({x:P.x+c*10,y:P.y+s*10,vx:c*w.sp,vy:s*w.sp,l:w.l,from:'p',dmg:w.dmg})}
   scare(P.x,P.y,380);if(nearCop(600)&&P.wanted<1)addWanted(1);return}
- const bat=w.id==='bat',dm=(bat?2:1)+(P.str||0)*.25+(P.fx.ice>0?1:0);P.cd=bat?30:22;P.punch=10;const c=Math.cos(P.a),s=Math.sin(P.a),hx=P.x+c*(bat?20:16),hy=P.y+s*(bat?20:16);tone(bat?110:140,.05,'triangle',.05);
- for(const p of peds)if(p.st!=='dead'&&dist(p.x,p.y,hx,hy)<16){if(peaceZone()){toast('Not here. Peace zone.',90);return}if((p.hp-=dm)<=0)killPed(p,true);else{p.st='flee';p.t=200;p.fx=P.x;p.fy=P.y;if(nearCop(400))addWanted(.5)}return}
+ const bat=w.id==='bat'||!!w.melee;P.ph=!P.ph;const dm=(bat?(w.md||2):1)+(P.str||0)*.25+(P.fx.ice>0?1:0);P.cd=bat?30:22;P.punch=10;const c=Math.cos(P.a),s=Math.sin(P.a),hx=P.x+c*(bat?20:16),hy=P.y+s*(bat?20:16);tone(bat?110:140,.05,'triangle',.05);
+ for(const p of peds)if(p.st!=='dead'&&dist(p.x,p.y,hx,hy)<16){if(peaceZone()){toast('Not here. Peace zone.',90);return}if(p.gang)gangHit(p);if((p.hp-=dm)<=0)killPed(p,true);else if(p.gang)p.st='hostile';else{p.st='flee';p.t=200;p.fx=P.x;p.fy=P.y;if(nearCop(400))addWanted(.5)}return}
  for(const o of cops)if(dist(o.x,o.y,hx,hy)<16){o.hp-=dm;addWanted(P.wanted<2?2-P.wanted:.3);if(o.hp<=0){cops.splice(cops.indexOf(o),1);killFx(o.x,o.y);addWanted(1)}return}}
 function killFx(x,y){decals.push({x,y,r:10,l:2400});for(let k=0;k<10;k++)fx.push({x,y,h:hAt(x,y)+8,vx:rnd(-2,2),vy:rnd(-2,2),vh:rnd(0,1.5),l:20,c:'#a3121b'})}
 
@@ -1350,7 +1365,7 @@ function spawnPedNear(r0=380){if(darkness()>.3&&dist(P.x,P.y,beachX(5170),5170)<
  for(let k=0;k<20;k++){const a=rnd(0,7),r=rnd(r0,1100),x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(pedOk(tileAt(x,y))){spawnPed(x,y);return}}}
 
 /* ================= respawn ================= */
-function down(kind){P.dead=1;P.deadT=170;msg(kind==='busted'?'BUSTED':'WASTED',170);tone(kind==='busted'?300:120,.7,'sawtooth',.05);P.kind=kind}
+function down(kind){if(SQ)questFail(kind==='busted'?'You got busted.':'You got wasted.');P.dead=1;P.deadT=170;msg(kind==='busted'?'BUSTED':'WASTED',170);tone(kind==='busted'?300:120,.7,'sawtooth',.05);P.kind=kind}
 function respawn(){const k=P.kind,fee=k==='busted'?Math.min(P.money,500+(P.wanted|0)*400+Math.round(P.money*.25)):Math.min(P.money,1000+Math.round(P.money*.25));P.money-=fee;const lostW=WPN.some(w=>w.id!=='fists'&&P.own[w.id]);P.own={fists:1};P.am={};P.wp=0;P.gun=0;
  const s=k==='busted'?LOC.police:LOC.hospital;if(P.inV){P.inV.driver=null;P.inV=null}P.x=s.x;P.y=s.y;P.hp=100;P.wanted=0;P.ls=null;P.fx={};P.dead=0;P.bust=0;P.fight=null;if(k==='busted'){P.gun=0;P.wp=0}
  cops=[];vehs=vehs.filter(v=>v.driver!=='cop');endMission();toast((k==='busted'?`Released from the police station. Fine: ฿${fee.toLocaleString()}`:`Patched up at the hospital. Bill: ฿${fee.toLocaleString()}`)+(lostW?(k==='busted'?'. Your weapons were confiscated.':'. Your weapons are gone.'):'')+(P.stash.money||Object.keys(P.stash.own).length?' Your stash is safe.':' Tip: stash cash and weapons at a safe house.'),320);save()}
@@ -1396,7 +1411,7 @@ function step(){frame++;clock+=.04;{const hr=clock/60|0;if(P.lastHr===undefined)
   const pl=a===P.inV?a:b===P.inV?b:null,ot=pl===a?b:a;if(pl){if(ot.ai)ot.ai.bump=70;if(ot.type==='police'&&rv>2&&P.wanted<1)addWanted(1)}
   a.sp*=.7;b.sp*=.7}
  if(!P.inV)for(const v of vs){if(Math.abs(v.sp)>2&&dist(v.x,v.y,P.x,P.y)<v.w/2+4){P.hp-=Math.abs(v.sp)*4;const a=Math.atan2(P.y-v.y,P.x-v.x);moveFoot(P,Math.cos(a)*14,Math.sin(a)*14,true);v.sp*=.3}}
- for(const p of peds){if(p.st==='dead'){if(++p.t>2400)p.gone=1;continue}if(p.st==='wave'){p.a=Math.atan2(P.y-p.y,P.x-p.x);continue}
+ for(const p of peds){if(p.st==='dead'){if(++p.t>2400)p.gone=1;continue}if(p.gang){gangStep(p);continue}if(p.st==='wave'){p.a=Math.atan2(P.y-p.y,P.x-p.x);continue}
   if(p.st==='flee'){const a=Math.atan2(p.y-p.fy,p.x-p.fx)+Math.sin(frame*.05+p.step)*.4;p.a=a;if(!moveFoot(p,Math.cos(a)*2.3,Math.sin(a)*2.3,false))p.a+=1;p.step+=.36;if(--p.t<=0)p.st='walk';continue}
   const nx=p.x+Math.cos(p.a)*(p.sp+6),ny=p.y+Math.sin(p.a)*(p.sp+6);if(!pedOk(tileAt(nx,ny))){p.a+=(Math.random()<.5?1:-1)*Math.PI/2*(1+Math.random()*.5)}else{p.x+=Math.cos(p.a)*p.sp;p.y+=Math.sin(p.a)*p.sp;p.step+=p.sp*.16}if(Math.random()<.005)p.a+=rnd(-.9,.9)}
  peds=peds.filter(p=>!p.gone);
@@ -1422,7 +1437,7 @@ function step(){frame++;clock+=.04;{const hr=clock/60|0;if(P.lastHr===undefined)
  if(hot&&P.inV&&Math.abs(P.inV.sp)<.4&&vehs.some(v=>v.driver==='cop'&&dist(v.x,v.y,P.x,P.y)<50))busting=true;
  if(busting){if(++P.bust>180){down('busted');return}}else P.bust=Math.max(0,P.bust-3);
  for(const b of bullets){b.x+=b.vx;b.y+=b.vy;b.l--;if(tileAt(b.x,b.y)===BLD){b.l=0;continue}
-  if(b.from==='p'){for(const p of peds)if(p.st!=='dead'&&dist(p.x,p.y,b.x,b.y)<9){killPed(p,true);b.l=0;break}
+  if(b.from==='p'){for(const p of peds)if(p.st!=='dead'&&dist(p.x,p.y,b.x,b.y)<9){if(p.gang){gangHit(p);if((p.hp-=(b.dmg||2)*1.5)>0){b.l=0;break}}killPed(p,true);b.l=0;break}
    for(const o of cops)if(b.l&&dist(o.x,o.y,b.x,b.y)<10){o.hp-=(b.dmg||2);b.l=0;addWanted(P.wanted<2?2-P.wanted:.3);if(o.hp<=0){cops.splice(cops.indexOf(o),1);killFx(o.x,o.y);addWanted(1)}break}
    for(const v of vs)if(b.l&&v!==P.inV&&dist(v.x,v.y,b.x,b.y)<v.w/2){damageV(v,4.5*(b.dmg||2));b.l=0;if(v.type==='police')addWanted(.5)}}
   else if(dist(P.x,P.y,b.x,b.y)<(P.inV?16:10)){if(P.inV)damageV(P.inV,8);else P.hp-=7;b.l=0}}
@@ -1435,7 +1450,7 @@ function step(){frame++;clock+=.04;{const hr=clock/60|0;if(P.lastHr===undefined)
   k.gone=1;if(k.keep)k.respawn=1800}
  for(const k of picks)if(k.respawn&&--k.respawn<=0){k.gone=0;k.respawn=0}
  picks=picks.filter(k=>!k.gone||k.respawn);
- updateMission();
+ updateMission();questTick();
  if(frame%20===0)findStreet();if(frame%600===0)save();
 }
 
@@ -1475,12 +1490,12 @@ function sync(){const _n=performance.now();SDT=Math.min(.1,(_n-SDl)/1000);SDl=_n
   if(v.wreck&&!m.userData.wrecked){m.userData.wrecked=1;m.traverse(o=>{if(o.isMesh)o.material=charMat})}}
  for(const[v,m]of vehMesh)if(!live.has(v)){scene.remove(m);vehMesh.delete(v)}
  const ppl=[...peds,...cops],liveP=new Set(ppl);
- for(const p of ppl){let m=pedMesh.get(p);const far=Math.abs(p.x-cx)>1800||Math.abs(p.y-cz)>1800;if(!m){if(far)continue;const cop=cops.includes(p);m=cop?makePerson('#6b4a2e','#c69472','#3b2e22',false,true):RB.ok?makeReal():makePerson(p.c,p.s,p.pa,p.hat,false);pedMesh.set(p,m);scene.add(m)}
-  m.visible=!far;if(far)continue;const g=hAt(p.x,p.y);m.position.set(p.x,p.st==='dead'?g+2:g,p.y);m.rotation.y=-p.a;if(m.userData.real){const d2=(p.x-cx)**2+(p.y-cz)**2;realAnim(m,SDT,p.st,d2>1e6&&(frame+(p.step*7|0))%3)}else animPerson(m,p.step,p.st!=='wave',p.st)}
+ for(const p of ppl){let m=pedMesh.get(p);const far=Math.abs(p.x-cx)>1800||Math.abs(p.y-cz)>1800;if(!m){if(far)continue;const cop=cops.includes(p);m=cop?makePerson('#6b4a2e','#c69472','#3b2e22',false,true):RB.ok?(p.gang?gangMesh(p):makeReal()):makePerson(p.c,p.s,p.pa,p.hat,false);pedMesh.set(p,m);scene.add(m)}
+  m.visible=!far;if(far)continue;const g=hAt(p.x,p.y);m.position.set(p.x,p.st==='dead'?g+2:g,p.y);m.rotation.y=-p.a;if(m.userData.real){const d2=(p.x-cx)**2+(p.y-cz)**2;realAnim(m,SDT,p.st,d2>1e6&&(frame+(p.step*7|0))%3);if(p.punch>0)realPose(m,'punch',p.punch,0)}else animPerson(m,p.step,p.st!=='wave',p.st)}
  for(const[p,m]of pedMesh)if(!liveP.has(p)){scene.remove(m);disposePerson(m);pedMesh.delete(p)}
  if(RB.ok&&playerMesh&&!playerMesh.userData.real){scene.remove(playerMesh);disposePerson(playerMesh);playerMesh=null}
- if(!playerMesh){const rl=RB.ok;playerMesh=rl?makeReal({n:'Male_Adult_01'}):makePerson('#ff7a5c','#d9a37a','#22324a',false,false,{shorts:true,hair:0,noDress:1});const gun=new THREE.Mesh(box(5,1.6,1),mat('#151515'));if(rl){const h=playerMesh.userData.hand,ws=h.getWorldScale(new THREE.Vector3()).x;gun.scale.setScalar(1/ws);gun.userData.k=1/ws;gun.position.set(6,0,0);h.add(gun)}else{gun.position.set(.6,-3.9,0);gun.rotation.z=-Math.PI/2;playerMesh.userData.eR.add(gun)}playerMesh.userData.gun=gun;scene.add(playerMesh)}
- playerMesh.visible=!P.inV&&!P.dead&&!(CINE&&(CINE.hold||CINE.t<125));if(playerMesh.visible){const g=P.inside?(P.fy||0):hAt(P.x,P.y);playerMesh.position.set(P.x,P.swim?(playerMesh.userData.real?-4.2+Math.sin(frame*.1)*.3:-9):g+(P.jz||0),P.y);playerMesh.rotation.y=-P.a;const PU=playerMesh.userData;if(PU.real){realAnim(playerMesh,SDT,P.swim?'swimA':'walk');playerMesh.rotation.z=P.swim?-1.38:0;if(P.swim){PU.sw=(PU.sw||0)+(P.moving?1:.35)*SDT*60;realPose(playerMesh,'swim',PU.sw)}else if(P.jz>0)realPose(playerMesh,'jump',0,Math.min(1,P.jz/4))}else animPerson(playerMesh,P.step,P.moving,'walk');PU.gun.visible=P.wp>0;PU.gun.scale.x=([1,1.9,1,1.3,1.7,2,2.2][P.wp]||1)*(PU.gun.userData.k||1);if(!PU.real&&P.gun&&(K.Mouse||K.Space||P.cd>0)){playerMesh.userData.aR.rotation.z=1.5;playerMesh.userData.eR.rotation.z=0}else if(!PU.real&&P.punch>0){playerMesh.userData.aR.rotation.z=1.6*(P.punch/10);playerMesh.userData.eR.rotation.z=0}if(P.fight&&!PU.real)guard(playerMesh,frame,P.punch>0?1:0)}
+ if(!playerMesh){const rl=RB.ok;playerMesh=rl?makeReal({n:RB.av.some(a=>a.n===P.look)?P.look:'Male_Adult_01'}):makePerson('#ff7a5c','#d9a37a','#22324a',false,false,{shorts:true,hair:0,noDress:1});const gun=new THREE.Mesh(box(5,1.6,1),mat('#151515'));if(rl){const h=playerMesh.userData.hand,ws=h.getWorldScale(new THREE.Vector3()).x;gun.scale.setScalar(1/ws);gun.userData.k=1/ws;gun.position.set(6,0,0);h.add(gun)}else{gun.position.set(.6,-3.9,0);gun.rotation.z=-Math.PI/2;playerMesh.userData.eR.add(gun)}playerMesh.userData.gun=gun;if(rl)addAcc(playerMesh,P.acc);scene.add(playerMesh)}
+ playerMesh.visible=!P.inV&&!P.dead&&!(CINE&&(CINE.hold||CINE.t<125));if(playerMesh.visible){const g=P.inside?(P.fy||0):hAt(P.x,P.y);playerMesh.position.set(P.x,P.swim?(playerMesh.userData.real?-4.2+Math.sin(frame*.1)*.3:-9):g+(P.jz||0),P.y);playerMesh.rotation.y=-P.a;const PU=playerMesh.userData;if(PU.real){realAnim(playerMesh,SDT,P.swim?'swimA':'walk');playerMesh.rotation.z=P.swim?-1.38:0;if(P.swim){PU.sw=(PU.sw||0)+(P.moving?1:.35)*SDT*60;realPose(playerMesh,'swim',PU.sw)}else if(P.jz>0)realPose(playerMesh,'jump',0,Math.min(1,P.jz/4));if(!P.swim&&(P.punch>0||P.fight)&&!WPN[P.wp].cd)realPose(playerMesh,'punch',P.punch>0?P.punch:10,P.ph?1:0)}else animPerson(playerMesh,P.step,P.moving,'walk');PU.gun.visible=P.wp>0;PU.gun.scale.x=({bat:1.9,knife:.7,machete:1.7,pistol:1,revolver:1.15,smg:1.3,shotgun:1.7,rifle:2,sniper:2.5,lmg:2.2,minigun:2.2}[(WPN[P.wp]||{}).id]||1)*(PU.gun.userData.k||1);if(!PU.real&&P.gun&&(K.Mouse||K.Space||P.cd>0)){playerMesh.userData.aR.rotation.z=1.5;playerMesh.userData.eR.rotation.z=0}else if(!PU.real&&P.punch>0){playerMesh.userData.aR.rotation.z=1.6*(P.punch/10);playerMesh.userData.eR.rotation.z=0}if(P.fight&&!PU.real)guard(playerMesh,frame,P.punch>0?1:0)}
  // pickups
  const liveK=new Set(picks);for(const k of picks){let m=pickMesh.get(k);if(!m){const c=k.k==='cash'?'#3fd46a':k.k==='health'?'#ff4d4d':k.k==='gun'||k.k==='wpn'?(k.w==='minigun'?'#ffd700':'#2a2a2a'):'#c28b2c';m=new THREE.Mesh(k.k==='cash'?box(7,3.4,4.6):box(6,6,6),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.6,toneMapped:false}));pickMesh.set(k,m);scene.add(m)}
   m.visible=!k.gone;m.position.set(k.x,hAt(k.x,k.y)+7+Math.sin(frame*.08+k.x)*1.5,k.y);m.rotation.y=frame*.04}
@@ -1528,7 +1543,7 @@ function updateSky(){const h=clock/60%24,dk=darkness()/.64,day=1-dk,set=Math.max
  else{hemi.groundColor.set('#5b5040');headSpot.color.set('#fff1cf');headSpot.angle=.55;lightPool.forEach(l=>l.distance=200)}
 }
 const camPos=new THREE.Vector3(P.x,60,P.y+120),look=new THREE.Vector3();
-function updateCam(){if(CINE&&cineCam())return;const tg=P.inV||P,g=P.inside?0:(P.inV&&P.inV._y!==undefined?P.inV._y:hAt(tg.x,tg.y)),boat=P.inV&&VT[P.inV.type].boat,sp=P.inV?Math.abs(P.inV.sp):0;
+function updateCam(){if(fpvCam())return;if(CINE&&cineCam())return;const tg=P.inV||P,g=P.inside?0:(P.inV&&P.inV._y!==undefined?P.inV._y:hAt(tg.x,tg.y)),boat=P.inV&&VT[P.inV.type].boat,sp=P.inV?Math.abs(P.inV.sp):0;
  if(P.inV&&frame-lastLook>80){camYaw+=angDiff(P.inV.a,camYaw)*(.035+sp*.008);camPitch+=(.26-camPitch)*.03}
  let d=P.inV?(boat?125:P.inV.type==='bus'?118:96)+sp*7:62;const hgt=P.inV?(P.inV.type==='bus'?30:22):17,base=(boat?-1:g)+hgt;
  const ox=-Math.cos(camYaw)*Math.cos(camPitch),oz=-Math.sin(camYaw)*Math.cos(camPitch),oy=Math.sin(camPitch);
@@ -1544,13 +1559,13 @@ function updateCam(){if(CINE&&cineCam())return;const tg=P.inV||P,g=P.inside?0:(P
 /* ================= HUD ================= */
 const mini=$('mini'),mctx=mini.getContext('2d');let lastHud='';
 function hud(){const w=Math.ceil(P.wanted);tripFx();
- const s=`${P.obj||''}|${P.money}|${w}|${P.hp|0}|${P.inV?P.inV.hp|0:-1}|${M?M.text+(M.t!==undefined?(M.t/60|0):''):''}|${streetName}|${(clock/60%24)|0}${(clock%60)/10|0}`;
- if(s!==lastHud){lastHud=s;$('money').textContent=`฿${P.money.toLocaleString()}`;$('stars').textContent=w?'★'.repeat(w)+'☆'.repeat(5-w):'';
+ const s=`${SQ?SQ.title+SQ.i+(SQ.t/60|0)+(SQ.items?SQ.items.filter(i=>i.got).length:0):''}|${P.xp}|${P.obj||''}|${P.money}|${w}|${P.hp|0}|${P.inV?P.inV.hp|0:-1}|${M?M.text+(M.t!==undefined?(M.t/60|0):''):''}|${streetName}|${(clock/60%24)|0}${(clock%60)/10|0}`;
+ if(s!==lastHud){lastHud=s;$('money').textContent=`฿${P.money.toLocaleString()}`;{const L=P.lvl||1,e=$('lvl');if(!e.dataset.pop)e.textContent=`LEVEL ${L} · ${P.xp||0} / ${XPN(L)} XP`;$('xp').firstElementChild.style.width=Math.min(100,(P.xp||0)/XPN(L)*100)+'%'}$('stars').textContent=w?'★'.repeat(w)+'☆'.repeat(5-w):'';
   $('hp').firstElementChild.style.width=clamp(P.hp,0,100)+'%';const vh=$('vhp');if(P.inV){vh.style.display='block';vh.firstElementChild.style.width=clamp(P.inV.hp/VT[P.inV.type].hp*100,0,100)+'%'}else vh.style.display='none';
-  const o=$('obj');if(P.obj){o.style.display='block';o.textContent=P.obj}else if(M){o.style.display='block';o.textContent=M.text+(M.t!==undefined?`  ·  ${Math.max(0,M.t/60|0)}s`:'')}else o.style.display='none';
+  const o=$('obj');if(P.obj){o.style.display='block';o.textContent=P.obj}else if(M){o.style.display='block';o.textContent=M.text+(M.t!==undefined?`  ·  ${Math.max(0,M.t/60|0)}s`:'')}else if(SQ){o.style.display='block';const pr=SQ.type==='route'?`${SQ.lbl||'Stop'} ${SQ.i+1}/${SQ.pts.length}`:SQ.type==='collect'?`${SQ.items.filter(i=>i.got).length}/${SQ.items.length} collected`:SQ.type==='chase'?'Catch the runner!':SQ.type==='repo'?(P.inV===SQ.car?'Bring it to the garage':'Find the marked car'):SQ.type==='gang'?(SQ.spawned?`${SQ.peds.filter(p=>p.st==='dead').length}/${SQ.peds.length} down`:'Go to the hangout'):'';o.textContent=`${SQ.title.toUpperCase()}  ·  ${pr}  ·  ${Math.max(0,SQ.t/60|0)}s   (X to abandon)`}else o.style.display='none';
   $('street').textContent=streetName;const hh=(clock/60%24)|0,mm=(clock%60)|0;$('clock').textContent=`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`}
  $('where').textContent=P.inside?P.inside.name:district(P.x,P.y);if(P.inside)$('street').textContent=VLABEL[P.inside.type]||'';$('stars').style.opacity=P.wanted>0&&!P.seen?((frame>>4)%2?.3:1):1;
- let hint='';if(P.inside)hint=P.hint||'';else if(!P.inV&&!P.dead&&nearVenue()){const v=nearVenue();hint=v.type==='dealer'?`E: talk to ${v.name}`:SHOP[v.type]?`E: buy from ${v.name}`:`E: go into ${v.name}`}else if(!P.inV&&!P.dead){for(const v of vehs)if(!v.wreck&&dist(v.x,v.y,P.x,P.y)-v.w/3<46){hint=`E: ${v.driver==='ai'?'jack':'take'} the ${VT[v.type].name.toLowerCase()}`;break}}if(!P.inside&&!P.inV&&P.wanted>0&&Math.ceil(P.wanted)<=2&&cops.some(c=>dist(c.x,c.y,P.x,P.y)<50))hint='E: offer the officer some tea money';else if(!hint&&!P.inside&&P.wanted>0&&!P.seen)hint='Out of sight. Leave the red circle, hide in a massage parlour, or get a respray.';if(P.bust>20&&!P.inside)hint=`Cops are cuffing you! Move! ${'▮'.repeat(Math.ceil((180-P.bust)/30))}`;if(!P.inside&&!P.inV&&!P.dead&&P.bust<=20){const f=nearFree();if(f)hint=`E: talk to ${f.name}`}$('hint').textContent=hint;
+ let hint='';if(P.inside)hint=P.hint||'';else if(!P.inV&&!P.dead&&nearVenue()){const v=nearVenue();hint=v.type==='dealer'?`E: talk to ${v.name}`:SHOP[v.type]?`E: buy from ${v.name}`:`E: go into ${v.name}`}else if(!P.inV&&!P.dead){for(const v of vehs)if(!v.wreck&&dist(v.x,v.y,P.x,P.y)-v.w/3<46){hint=`E: ${v.driver==='ai'?'jack':'take'} the ${VT[v.type].name.toLowerCase()}`;break}}if(!P.inside&&!P.inV&&P.wanted>0&&Math.ceil(P.wanted)<=2&&cops.some(c=>dist(c.x,c.y,P.x,P.y)<50))hint='E: offer the officer some tea money';else if(!hint&&!P.inside&&P.wanted>0&&!P.seen)hint='Out of sight. Leave the red circle, hide in a massage parlour, or get a respray.';if(P.bust>20&&!P.inside)hint=`Cops are cuffing you! Move! ${'▮'.repeat(Math.ceil((180-P.bust)/30))}`;if(!P.inside&&!P.inV&&!P.dead&&P.bust<=20){const f=nearFree();if(f)hint=`E: talk to ${f.name}`;const sp=nearSpot();if(sp)hint=`E: ${sp.k==='quest'?'talk to '+sp.name:sp.k==='cloth'?'shop at '+sp.name:sp.k==='bm'?'deal with '+sp.name:'play · '+sp.name}`}$('hint').textContent=hint;
  $('weap').textContent=(P.inV?`${Math.abs(P.inV.sp*20)|0} km/h`:(WPN[P.wp]||WPN[0]).cd?`${WPN[P.wp].name} · ${P.am[WPN[P.wp].id]||0} rounds`:(WPN[P.wp]||WPN[0]).name)+((P.drunk||0)>1?` · ${P.drunk>6?'Very drunk':P.drunk>3?'Drunk':'Tipsy'}`:'')+(P.amulet?' · Lucky charm':'')+(P.duty?' · On taxi duty':'')+(fxName()?' · '+fxName():'');
  const _sx=P.x,_sy=P.y;if(P.inside){P.x=P.wx;P.y=P.wy}
  const R=MM.R,sc=340/R;mctx.setTransform(1,0,0,1,0,0);mctx.imageSmoothingEnabled=false;mctx.fillStyle='#0b4a55';mctx.fillRect(0,0,340,340);
@@ -1560,7 +1575,7 @@ function hud(){const w=Math.ceil(P.wanted);tripFx();
  const edgeBlip=(x,y,c,r)=>{let dx=x-P.x,dy=y-P.y;const l=Math.hypot(dx,dy),mx=160/sc;if(l>mx){dx*=mx/l;dy*=mx/l}blip(P.x+dx,P.y+dy,c,r)};
  if(P.wanted>0&&!P.seen&&P.ls){mctx.fillStyle='rgba(255,40,40,.16)';mctx.strokeStyle='rgba(255,70,70,.85)';mctx.lineWidth=2;mctx.beginPath();mctx.arc((P.ls.x-P.x)*sc+170,(P.ls.y-P.y)*sc+170,zoneR()*sc,0,7);mctx.fill();mctx.stroke()}
  if(GPS.path&&P.inV&&M){mctx.lineCap=mctx.lineJoin='round';for(const[w,c]of[[11,'rgba(0,0,0,.55)'],[7,'#ffb000']]){mctx.strokeStyle=c;mctx.lineWidth=w;mctx.beginPath();GPS.path.forEach(([x,y],i)=>{const bx=(x-P.x)*sc+170,by=(y-P.y)*sc+170;i?mctx.lineTo(bx,by):mctx.moveTo(bx,by)});mctx.stroke()}}
- for(const v of venues)if(VCOL[v.type]&&Math.abs(v.x-P.x)<R*.7&&Math.abs(v.y-P.y)<R*.7)blip(v.x,v.y,VCOL[v.type],v.type==='gogo'||v.type==='muay'||v.type==='club'||v.type==='casino'?5:v.type==='kratom'||v.type==='seven'?3:4);for(const m of markers)edgeBlip(m.x,m.y,m.c,9);if(M)edgeBlip(M.x,M.y,'#ff7a5c',11);if(WP.on){if(WP.path){mctx.lineCap=mctx.lineJoin='round';for(const[w,c]of[[9,'rgba(0,0,0,.5)'],[5,'#d96bff']]){mctx.strokeStyle=c;mctx.lineWidth=w;mctx.beginPath();WP.path.forEach(([x,y],i)=>{const bx=(x-P.x)*sc+170,by=(y-P.y)*sc+170;i?mctx.lineTo(bx,by):mctx.moveTo(bx,by)});mctx.stroke()}}edgeBlip(WP.x,WP.y,'#d96bff',10)}for(const b of MAPX)if(b.mini!==false)edgeBlip(b.x,b.y,b.c,b.r||7);
+ for(const v of venues)if(VCOL[v.type]&&Math.abs(v.x-P.x)<R*.7&&Math.abs(v.y-P.y)<R*.7)blip(v.x,v.y,VCOL[v.type],v.type==='gogo'||v.type==='muay'||v.type==='club'||v.type==='casino'?5:v.type==='kratom'||v.type==='seven'?3:4);for(const m of markers)edgeBlip(m.x,m.y,m.c,9);if(M)edgeBlip(M.x,M.y,'#ff7a5c',11);if(WP.on){if(WP.path){mctx.lineCap=mctx.lineJoin='round';for(const[w,c]of[[9,'rgba(0,0,0,.5)'],[5,'#d96bff']]){mctx.strokeStyle=c;mctx.lineWidth=w;mctx.beginPath();WP.path.forEach(([x,y],i)=>{const bx=(x-P.x)*sc+170,by=(y-P.y)*sc+170;i?mctx.lineTo(bx,by):mctx.moveTo(bx,by)});mctx.stroke()}}edgeBlip(WP.x,WP.y,'#d96bff',10)}for(const b of MAPX)if(Math.abs(b.x-P.x)<R*.62&&Math.abs(b.y-P.y)<R*.62)blip(b.x,b.y,b.c,(b.r||7)-1);
  for(const v of vehs)if(v.driver==='cop')blip(v.x,v.y,(frame>>3)%2?'#ff3b3b':'#3b6bff',6);for(const o of cops)blip(o.x,o.y,'#3b6bff',4);
  mctx.translate(170,170);mctx.rotate(P.a+(MM.rot?0:0));mctx.fillStyle='#fff';mctx.strokeStyle='#000';mctx.lineWidth=2;mctx.beginPath();mctx.moveTo(14,0);mctx.lineTo(-9,-9);mctx.lineTo(-4,0);mctx.lineTo(-9,9);mctx.closePath();mctx.fill();mctx.stroke();mctx.restore();P.x=_sx;P.y=_sy}
 const MM={R:1500,rot:true},WP={on:false,x:0,y:0,path:null,cool:0},MAPX=[],MHS=8;let _mapHi=null;
@@ -1590,24 +1605,24 @@ function bmHit(wx,wy){let best=null,bd=14/BM.z;for(const b of MAPX){const d=Math
 function bmZoom(f){BM.z=clamp(BM.z*f,.03,1.2)}
 function bmSync(){const b=$('bmbar');b.querySelector('[data-b=fol]').classList.toggle('on',BM.fol);b.querySelector('[data-b=pin]').classList.toggle('on',BM.pin);b.querySelector('[data-b=full]').classList.toggle('on',BM.full)}
 function setWP(p){if(!p){WP.on=false;WP.path=null;toast('Waypoint cleared');return}WP.on=true;WP.x=p.x;WP.y=p.y;WP.path=null;WP.cool=0;tone(880,.06,'triangle',.04);toast(`Waypoint set · ${district(p.x,p.y)}`)}
-function wpTick(){if(!WP.on)return;const px=P.inside?P.wx:P.x,py=P.inside?P.wy:P.y;if(dist(px,py,WP.x,WP.y)<60){WP.on=false;WP.path=null;toast('You have arrived');tone(660,.1,'triangle',.05);return}
+function wpTick(){if(!WP.on)return;const px=P.inside?P.wx:P.x,py=P.inside?P.wy:P.y;if(dist(px,py,WP.x,WP.y)<60){if(WP.q)return;WP.on=false;WP.path=null;toast('You have arrived');tone(660,.1,'triangle',.05);return}
  if(--WP.cool<=0){WP.cool=90;let near=1e9;if(WP.path)for(const[x,y]of WP.path)near=Math.min(near,dist(x,y,px,py));if(!WP.path||near>120)WP.path=gpsFind(px,py,WP.x,WP.y)}}
 function toggleMap(on){const want=on===undefined?!mapOpen:on;mapOpen=want;const el=$('bigmap');el.style.display=mapOpen?'flex':'none';if(mapOpen){if(TOUCH){BM.full=true;el.classList.add('full')}BM.fol=true;BM.cx=P.x;BM.cy=P.y;if(document.pointerLockElement)document.exitPointerLock();const cv=$('bm');cv.width=0;drawBig()}bmSync()}
 function drawBig(){const b=$('bm'),D=Math.min(2,devicePixelRatio||1),cw=b.clientWidth*D|0,chh=b.clientHeight*D|0;if(!cw||!chh)return;if(b.width!==cw||b.height!==chh){b.width=cw;b.height=chh}const g=b.getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle='#0b4a55';g.fillRect(0,0,cw,chh);
  const px=P.inside?P.wx:P.x,py=P.inside?P.wy:P.y;if(BM.fol){BM.cx+=(px-BM.cx)*.25;BM.cy+=(py-BM.cy)*.25}const z=BM.z*D,tx=x=>(x-BM.cx)*z+cw/2,ty=y=>(y-BM.cy)*z+chh/2;
  const mh=mapHi();g.imageSmoothingEnabled=true;g.drawImage(mh,tx(0),ty(0),W*z,H*z);
- const fs=Math.max(11,12*D);g.font=`700 ${fs}px Anuphan,sans-serif`;g.textAlign='center';
- if(BM.z>.16){g.font=`600 ${fs*.85}px Anuphan,sans-serif`;g.fillStyle='rgba(255,255,255,.75)';const seen=new Set();for(const r of rasters){if(r.t!==ROAD||!r.name||seen.has(r.name)||r.pts.length<2)continue;const m=r.pts[r.pts.length>>1],sx=tx(m[0]),sy=ty(m[1]);if(sx<0||sy<0||sx>cw||sy>chh)continue;seen.add(r.name);g.fillText(r.name,sx,sy+4)}g.font=`700 ${fs}px Anuphan,sans-serif`}
+ const fs=Math.max(11,12*D);g.font=`700 ${fs}px Lato,'Noto Sans Thai',sans-serif`;g.textAlign='center';
+ if(BM.z>.16){g.font=`600 ${fs*.85}px Lato,'Noto Sans Thai',sans-serif`;g.fillStyle='rgba(255,255,255,.75)';const seen=new Set();for(const r of rasters){if(r.t!==ROAD||!r.name||seen.has(r.name)||r.pts.length<2)continue;const m=r.pts[r.pts.length>>1],sx=tx(m[0]),sy=ty(m[1]);if(sx<0||sy<0||sx>cw||sy>chh)continue;seen.add(r.name);g.fillText(r.name,sx,sy+4)}g.font=`700 ${fs}px Lato,'Noto Sans Thai',sans-serif`}
  if(BM.z<.35)for(const[n,x,y]of[['Naklua',2700,650],['North Pattaya',3300,1850],['Central Pattaya',3100,3450],['South Pattaya',3050,4700],['Walking Street',1950,5100],['Pratumnak Hill',2500,5950],['Jomtien',3000,7900],['Koh Larn',600,4400],['Pattaya Bay',1300,2500],['East Pattaya',6500,4500],['Gulf of Thailand',900,7500],['Mabprachan Lake',LAKE.x,LAKE.y],['Siam Country Club',8800,5900],['Khao Talo Hills',8900,9300],['Na Jomtien',3600,10800],['Sanctuary of Truth',SANC.x+650,SANC.y+180],['Soi Khao Noi',6700,5900],['Soi Khao Talo',7300,6930],['The Stables',KNOI[2][0],KNOI[2][1]+120]]){g.fillStyle='rgba(0,0,0,.6)';g.fillText(n,tx(x)+1,ty(y)+1);g.fillStyle='#fff';g.fillText(n,tx(x),ty(y))}
  const dot=(x,y,c,r)=>{const sx=tx(x),sy=ty(y);if(sx<-20||sy<-20||sx>cw+20||sy>chh+20)return false;g.fillStyle=c;g.strokeStyle='#000';g.lineWidth=1.5*D;g.beginPath();g.arc(sx,sy,r*D,0,7);g.fill();g.stroke();return true};
- const vr=BM.z>.2?4:BM.z>.08?2.6:1.8;for(const v of venues){if(!VCOL[v.type]||BM.hide[bmCat(v)])continue;if(dot(v.x,v.y,VCOL[v.type],vr)&&BM.z>.3){g.fillStyle='#fff';g.font=`600 ${fs*.8}px Anuphan,sans-serif`;g.fillText(v.name,tx(v.x),ty(v.y)-8*D);g.font=`700 ${fs}px Anuphan,sans-serif`}}
+ const vr=BM.z>.2?4:BM.z>.08?2.6:1.8;for(const v of venues){if(!VCOL[v.type]||BM.hide[bmCat(v)])continue;if(dot(v.x,v.y,VCOL[v.type],vr)&&BM.z>.3){g.fillStyle='#fff';g.font=`600 ${fs*.8}px Lato,'Noto Sans Thai',sans-serif`;g.fillText(v.name,tx(v.x),ty(v.y)-8*D);g.font=`700 ${fs}px Lato,'Noto Sans Thai',sans-serif`}}
  for(const m of markers){dot(m.x,m.y,m.c,6);g.fillStyle=m.c;g.fillText(m.label,tx(m.x),ty(m.y)-10*D)}
- for(const q of MAPX){if(BM.hide[q.cat||'jobs'])continue;if(dot(q.x,q.y,q.c,q.r||6)&&q.ic){g.fillStyle='#000';g.font=`700 ${fs*.8}px Anuphan,sans-serif`;g.fillText(q.ic,tx(q.x),ty(q.y)+4*D);g.font=`700 ${fs}px Anuphan,sans-serif`}if(q.label&&BM.z>.12){g.fillStyle='#fff';g.fillText(q.label,tx(q.x),ty(q.y)-10*D)}}
+ for(const q of MAPX){if(BM.hide[q.cat||'jobs'])continue;if(dot(q.x,q.y,q.c,q.r||6)&&q.ic){g.fillStyle='#000';g.font=`700 ${fs*.8}px Lato,'Noto Sans Thai',sans-serif`;g.fillText(q.ic,tx(q.x),ty(q.y)+4*D);g.font=`700 ${fs}px Lato,'Noto Sans Thai',sans-serif`}if(q.label&&BM.z>.12){g.fillStyle='#fff';g.fillText(q.label,tx(q.x),ty(q.y)-10*D)}}
  const path=(pth,col)=>{if(!pth)return;g.lineCap=g.lineJoin='round';for(const[w,c]of[[7*D,'rgba(0,0,0,.5)'],[4*D,col]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();pth.forEach(([x,y],i)=>i?g.lineTo(tx(x),ty(y)):g.moveTo(tx(x),ty(y)));g.stroke()}};
  path(GPS.path,'#ffb000');if(WP.on){path(WP.path,'#d96bff');dot(WP.x,WP.y,'#d96bff',8);g.fillStyle='#d96bff';g.fillText('Waypoint',tx(WP.x),ty(WP.y)-12*D)}
  if(M){dot(M.x,M.y,'#ff7a5c',8)}for(const o of cops)dot(o.x,o.y,'#3b6bff',3);for(const v of vehs)if(v.driver==='cop')dot(v.x,v.y,(frame>>3)%2?'#ff3b3b':'#3b6bff',4);
  g.save();g.translate(tx(px),ty(py));g.rotate(P.inV?P.inV.a:P.a);g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=2*D;g.beginPath();g.moveTo(12*D,0);g.lineTo(-8*D,-8*D);g.lineTo(-3*D,0);g.lineTo(-8*D,8*D);g.closePath();g.fill();g.stroke();g.restore();
- const sb=200,len=sb*z;g.fillStyle='rgba(0,0,0,.5)';g.fillRect(cw-len-24*D,8*D,len+16*D,20*D);g.fillStyle='#fff';g.fillRect(cw-len-16*D,20*D,len,3*D);g.font=`600 ${fs*.8}px Anuphan,sans-serif`;g.fillText('~18 m',cw-len/2-16*D,18*D);g.textAlign='left'}
+ const sb=200,len=sb*z;g.fillStyle='rgba(0,0,0,.5)';g.fillRect(cw-len-24*D,8*D,len+16*D,20*D);g.fillStyle='#fff';g.fillRect(cw-len-16*D,20*D,len,3*D);g.font=`600 ${fs*.8}px Lato,'Noto Sans Thai',sans-serif`;g.fillText('~18 m',cw-len/2-16*D,18*D);g.textAlign='left'}
 /* ================= nightlife: gogo bars, beer bars and the people in them ================= */
 const GOGO_N=['Electric Orchid A Go Go','Starlight A Go Go','Neon Angels','Kitty Kat Club','Ruby Moon A Go Go','Sapphire A Go Go','Paradise Club','Lucky Star A Go Go','Diamond Dolls','Cherry Bomb A Go Go','Silk A Go Go','Purple Haze','Moonlight Lounge','Firefly A Go Go','Velvet Club','Champagne A Go Go','Honey Bee A Go Go','Lipstick Club','Tropical Heat A Go Go','Blue Lagoon Club','Lotus A Go Go','Spice Girls Club','Rainbow A Go Go','Midnight Club','Peppermint A Go Go','Wild Orchid','Glitter A Go Go','Angel Eyes','Crazy Horse A Go Go','Sugar Club','Venus A Go Go','Black Pearl','Flamingo A Go Go','Golden Kiss','Pink Panther Club','Starlite Lounge','Showgirls A Go Go','Temptations','Caramel A Go Go','Jade Club','Bangkok Dolls','Hollywood A Go Go','Sky Bar A Go Go','Mermaid Club'];
 const BEER_N=['Sunset Beer Bar','Happy Hour Bar','Lucky 7 Bar','Cheers Bar','Hangover Bar','Chok Dee Bar','Sabai Bar','Cowboy Corner','Smile Bar','Gecko Bar','Lonely Hearts Bar','Coconut Bar','Hello Bar','Bamboo Bar','Monkey Bar','Butterfly Bar','Lady Luck Bar','Big Buffalo Bar','Rock Bar','Paradise Beer','Tropicana Bar','Welcome Bar','Twilight Bar','Soi Cat Bar','Easy Bar','Sweet Heart Bar','Island Bar','Lemon Bar'];
@@ -2268,13 +2283,13 @@ function stashMenu(name){if(P.wanted>0&&P.seen){toast('Not with the police watch
 function fade(fn){let d=$('fade');if(!d){d=document.createElement('div');d.id='fade';d.style.cssText='position:fixed;inset:0;background:#000;opacity:0;transition:opacity .5s;pointer-events:none;z-index:60';document.body.appendChild(d)}d.style.opacity=1;setTimeout(()=>{fn();d.style.opacity=0},650)}
 
 /* ---------- weapons ---------- */
-const WPN=[{id:'fists',name:'Fists'},{id:'bat',name:'Baseball bat',price:800},
- {id:'pistol',name:'Pistol',cd:14,sp:15,l:40,spread:.02,n:1,dmg:2,pick:24,price:5000,ammoP:300},
- {id:'smg',name:'SMG',cd:5,sp:15,l:36,spread:.09,n:1,dmg:1,pick:60,price:12000,ammoP:500},
- {id:'shotgun',name:'Shotgun',cd:42,sp:14,l:20,spread:.22,n:6,dmg:2,pick:12,price:15000,ammoP:500},
- {id:'rifle',name:'Assault rifle',cd:8,sp:18,l:52,spread:.04,n:1,dmg:3,pick:45,price:30000,ammoP:800},
+const WPN=[{id:'fists',name:'Fists'},{id:'bat',name:'Baseball bat',price:800},{id:'knife',name:'Butterfly knife',melee:1,md:1.7,price:700,bm:1,lvl:2},{id:'machete',name:'Machete',melee:1,md:3.2,price:2600,bm:1,lvl:4},
+ {id:'pistol',name:'Pistol',cd:14,sp:15,l:40,spread:.02,n:1,dmg:2,pick:24,price:5000,ammoP:300,bm:1,lvl:2},{id:'revolver',name:'.357 Revolver',cd:30,sp:17,l:46,spread:.012,n:1,dmg:4,pick:18,price:7500,ammoP:450,bm:1,lvl:3},
+ {id:'smg',name:'SMG',cd:5,sp:15,l:36,spread:.09,n:1,dmg:1,pick:60,price:12000,ammoP:500,bm:1,lvl:6},
+ {id:'shotgun',name:'Shotgun',cd:42,sp:14,l:20,spread:.22,n:6,dmg:2,pick:12,price:15000,ammoP:500,bm:1,lvl:6},
+ {id:'rifle',name:'Assault rifle',cd:8,sp:18,l:52,spread:.04,n:1,dmg:3,pick:45,price:30000,ammoP:800,bm:1,lvl:10},{id:'sniper',name:'Sniper rifle',cd:70,sp:28,l:90,spread:.002,n:1,dmg:9,pick:10,price:45000,ammoP:1500,bm:1,lvl:14},{id:'lmg',name:'Light machine gun',cd:3,sp:17,l:48,spread:.08,n:1,dmg:2,pick:150,price:80000,ammoP:2500,bm:1,lvl:14},
  {id:'minigun',name:'Minigun',cd:2,sp:17,l:44,spread:.13,n:1,dmg:2,pick:400}];
-function giveWeapon(id,quiet){const w=WPN.find(x=>x.id===id);const had=P.own[id];P.own[id]=1;if(w.cd)P.am[id]=(P.am[id]||0)+w.pick;if(!had){P.wp=WPN.indexOf(w);P.gun=P.wp>=2?1:0}if(!quiet)toast(had?`+${w.pick} ${w.name} ammo`:`${w.name}! Q to switch weapons.`,had?80:200);save()}
+function giveWeapon(id,quiet){const w=WPN.find(x=>x.id===id);const had=P.own[id];P.own[id]=1;if(w.cd)P.am[id]=(P.am[id]||0)+w.pick;if(!had){P.wp=WPN.indexOf(w);P.gun=WPN[P.wp].cd?1:0}if(!quiet)toast(had?`+${w.pick} ${w.name} ammo`:`${w.name}! Q to switch weapons.`,had?80:200);save()}
 function gunShop(){if(P.wanted>0){toast('“Come back when the police are not after you.”',140);return}
  openMenu('Uncle Somchai’s Sporting Goods','“Hunting supplies. For hunting. Strictly for hunting.”',[...WPN.filter(w=>w.price).map(w=>[P.own[w.id]?(w.cd?`${w.name} ammo ×${w.pick} · ฿${w.ammoP}`:`${w.name} (owned)`):`${w.name} · ฿${w.price.toLocaleString()}`,()=>{if(P.own[w.id]){if(w.cd&&pay(w.ammoP)){P.am[w.id]+=w.pick;save();gunShop()}}else if(pay(w.price)){giveWeapon(w.id);gunShop()}},P.own[w.id]&&!w.cd]),['Leave',closeMenu]])}
 
@@ -2400,16 +2415,213 @@ function startMusic(type){stopMusic();if(venTrack(type))return;let s=0;const clu
  else{if(s%3===0)tone(nt[(Math.random()*6)|0]*2,.28,'triangle',.018);if(s%6===0)tone(98,.25,'sine',.05)}if(club&&s%4===0)tone(4200,.04,'square',.006);if(club&&IN&&IN.drop>0&&s%2===0)tone(41,.25,'sawtooth',.05);s++},club?195:gogo?240:210)}
 function stopMusic(){if(beatT)clearInterval(beatT);beatT=null;if(VEN.el)VEN.el.pause()}
 
+/* ================= v22: progression, side quests, gangs, minigames, clothes & black-market shops ================= */
+const XPN=l=>Math.round(250*Math.pow(l,1.45));
+const LV_GIFT={4:'moto',8:'car',12:'sbike',16:'super',20:'gtuk'};
+const LV_TXT={2:'Black-market dealers will now sell to you',3:'New quest givers around town',4:'Gift: a motorbike',5:'Perk: +1 strength',6:'Better gear at the black market',7:'Perk: slow health regeneration',8:'Gift: a car',9:'New outfits in the shops',10:'Perk: +1 strength, +10% job pay',12:'Gift: Raijin 1000 superbike',14:'Elite black-market weapons',15:'Perk: +1 strength',16:'Gift: Vayu GT supercar',18:'All characters unlocked',20:'Gift: Golden Tuk-tuk. You run this town.'};
+function gainXP(n,why){if(!(n>0))return;P.xp=(P.xp||0)+Math.round(n);P.lvl=P.lvl||1;let up=false;while(P.xp>=XPN(P.lvl)){P.xp-=XPN(P.lvl);P.lvl++;up=true;levelUp(P.lvl)}if(!up&&n>=15)xpPop(`+${Math.round(n)} XP${why?' · '+why:''}`);save()}
+function xpPop(t){const e=$('lvl');e.dataset.pop=t;e.textContent=t;clearTimeout(e._t);e._t=setTimeout(()=>{e.dataset.pop=''},1800)}
+function levelUp(l){msg(`LEVEL ${l}`,200);tone(523,.12,'triangle',.05);setTimeout(()=>tone(659,.12,'triangle',.05),120);setTimeout(()=>tone(784,.25,'triangle',.05),240);
+ const cash=l*400;P.money+=cash;if(l%5===0)P.str=(P.str||0)+1;const g=LV_GIFT[l];if(g){const r=roadNear(P.x,P.y,300,1)||{x:P.x+30,y:P.y};const v=makeVeh(g,r.x,r.y,P.a);v.keep=1;vehs.push(v)}
+ toast(`LEVEL ${l}! +฿${cash.toLocaleString()}${LV_TXT[l]?' · '+LV_TXT[l]:''}`,320);save()}
+const jobPay=n=>Math.round(n*(1+((P.lvl||1)>=10?.1:0)+Math.min(.15,(P.lvl||1)*.008)));
+
+/* ---- outfits (Rocketbox avatars) + accessories ---- */
+const OUTFITS=[
+ {n:'Male_Adult_01',name:'Beach Bum · striped polo & cargo shorts',p:0,l:1,shop:'any'},
+ {n:'Male_Adult_08',name:'Office Escape · sky-blue shirt & jeans',p:1800,l:1,shop:'mall'},
+ {n:'Male_Adult_09',name:'Night Owl · black tee & jeans',p:1500,l:1,shop:'market'},
+ {n:'Male_Adult_11',name:'Soi Regular · dark tee & jeans',p:1200,l:2,shop:'market'},
+ {n:'Male_Adult_16',name:'Weekend Casual · blue tee',p:1600,l:2,shop:'surf'},
+ {n:'Male_Adult_02',name:'Expat Classic · beige knit & chinos',p:3200,l:3,shop:'mall'},
+ {n:'Male_Adult_06',name:'Red Alert · red long-sleeve',p:2500,l:3,shop:'market'},
+ {n:'Male_Adult_10',name:'Street Racer · red bomber',p:4500,l:5,shop:'surf'},
+ {n:'Male_Adult_12',name:'Denim on Denim',p:5200,l:6,shop:'market'},
+ {n:'Male_Adult_17',name:'Tracksuit Boss · blue & white',p:6500,l:7,shop:'surf'},
+ {n:'Male_Adult_13',name:'Golf Club Argyle',p:7800,l:9,shop:'tailor'},
+ {n:'Male_Adult_18',name:'Low Profile · grey hoodie',p:6000,l:8,shop:'market'},
+ {n:'Male_Adult_14',name:'Property Tycoon · smart shirt & khakis',p:12000,l:10,shop:'tailor'},
+ {n:'Male_Adult_03',name:'The Godfather · blazer',p:25000,l:12,shop:'tailor'},
+ {n:'Female_Adult_01',name:'Character: Mali · pink blouse',p:8000,l:6,shop:'mall'},
+ {n:'Female_Adult_17',name:'Character: Nina · beach casual',p:8000,l:8,shop:'surf'},
+ {n:'Female_Adult_12',name:'Character: Kat · street style',p:10000,l:11,shop:'market'},
+ {n:'Female_Adult_03',name:'Character: Lada · night out',p:12000,l:14,shop:'mall'},
+ {n:'Female_Adult_08',name:'Character: Joy · relaxed',p:10000,l:18,shop:'tailor'}];
+const ACCS=[{id:'none',name:'No accessory',p:0,l:1},{id:'shades',name:'Aviator sunglasses',p:600,l:1},{id:'cap',name:'Baseball cap (magenta)',p:400,l:1},{id:'capc',name:'Baseball cap (cyan)',p:400,l:2},{id:'straw',name:'Straw beach hat',p:350,l:1},{id:'chain',name:'Gold chain',p:9000,l:6},{id:'bandana',name:'Red bandana',p:250,l:3},{id:'shadesc',name:'Sunglasses + gold chain',p:9500,l:10}];
+function outfitOK(o){return RB.av.some(a=>a.n===o.n)}
+function wearOutfit(n){P.look=n;if(playerMesh){scene.remove(playerMesh);disposePerson(playerMesh);playerMesh=null}save()}
+function addAcc(m,id){const u=m.userData;if(u.acc){u.acc.parent&&u.acc.parent.remove(u.acc);u.acc=null}if(!id||id==='none')return;const s=m.children[0],hd=s.getObjectByName('Bip01_Head');if(!hd)return;
+ const g=new THREE.Group(),ws=hd.getWorldScale(new THREE.Vector3()).x;g.scale.setScalar(1/ws);const blk=mat('#0c0c0e',{metalness:.6,roughness:.15}),gold=mat('#d4af37',{metalness:1,roughness:.25});
+ const shades=()=>{for(const z of[-.55,.55]){const l=new THREE.Mesh(box(.12,.42,.62),blk);l.position.set(.25,1.25,z);g.add(l)}const b=new THREE.Mesh(box(.08,.08,1.7),gold);b.position.set(.38,1.38,0);g.add(b)};
+ const cap=c=>{const cm=mat(c,{roughness:.8});const d=new THREE.Mesh(new THREE.SphereGeometry(1.32,14,8,0,Math.PI*2,0,Math.PI/2),cm);d.rotation.z=-Math.PI/2;d.position.set(1.55,.15,0);g.add(d);const br=new THREE.Mesh(new THREE.CylinderGeometry(.95,.95,.1,14,1,false,0,Math.PI),cm);br.rotation.z=Math.PI/2;br.rotation.x=Math.PI/2;br.position.set(1.7,.95,0);g.add(br)};
+ const chain=()=>{const t=new THREE.Mesh(new THREE.TorusGeometry(1.15,.09,6,22),gold);t.rotation.y=Math.PI/2;t.position.set(-1.25,.55,0);t.rotation.z=.35;g.add(t)};
+ if(id==='shades')shades();else if(id==='cap')cap('#FF2D8D');else if(id==='capc')cap('#19D6F2');else if(id==='chain')chain();else if(id==='shadesc'){shades();chain()}
+ else if(id==='straw'){const sm=mat('#d8b46a',{roughness:.9});const top=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.25,1.1,16),sm);top.rotation.z=-Math.PI/2;top.position.set(2,.1,0);g.add(top);const br=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.08,20),sm);br.rotation.z=-Math.PI/2;br.position.set(1.5,.1,0);g.add(br)}
+ else if(id==='bandana'){const d=new THREE.Mesh(new THREE.SphereGeometry(1.3,14,8,0,Math.PI*2,0,Math.PI/2),mat('#c0392b',{roughness:.85}));d.rotation.z=-Math.PI/2;d.position.set(1.45,.1,0);g.add(d)}
+ hd.add(g);u.acc=g}
+
+/* ---- places: quest givers, minigames, clothes shops, black markets ---- */
+const GSPOT=[];let SQ=null;const QMESH=new Map();
+function spot(o){const s=findWalk(o.x,o.y);Object.assign(o,{x:s.x,y:s.y});GSPOT.push(o);MAPX.push({x:o.x,y:o.y,c:o.c,ic:o.ic,label:o.label||o.name,cat:o.cat,r:7,go:()=>setWP({x:o.x,y:o.y}),sp:o});return o}
+function buildSpots(){const B=y=>beachX(y);
+ // quest givers
+ spot({k:'quest',q:'courier',name:'Auntie Lek',label:'Auntie Lek · deliveries',x:3230,y:3760,c:'#19D6F2',ic:'!',cat:'jobs',l:1,av:{f:1},line:'“Hungry farang everywhere and my nephew crashed the bike again. You deliver, I pay.”'});
+ spot({k:'quest',q:'flyers',name:'Jimmy the Promoter',label:'Jimmy · flyer run',x:B(5150)+120,y:5150,c:'#19D6F2',ic:'!',cat:'jobs',l:1,av:{n:'Male_Adult_09'},line:'“Flyers, my friend! Every corner, every bar, before the boss sees me napping.”'});
+ spot({k:'quest',q:'chase',name:'Mama Noi',label:'Mama Noi · tab runners',x:B(3600)+200,y:3600,c:'#19D6F2',ic:'!',cat:'jobs',l:1,av:{f:1},line:'“That one drank eleven beers and ran! Bring back my money, na!”'});
+ spot({k:'quest',q:'collect',name:'Coconut Joe',label:'Coconut Joe · beach clean-up',x:B(2300)+40,y:2300,c:'#19D6F2',ic:'!',cat:'jobs',l:1,av:{n:'Male_Adult_16'},line:'“Coconuts all over Beach Road. Tourists trip, I get blamed. Collect them, quick.”'});
+ spot({k:'quest',q:'photo',name:'Professor Ploy',label:'Prof. Ploy · photo hunt',x:B(1500)+180,y:1500,c:'#19D6F2',ic:'!',cat:'jobs',l:2,av:{f:1},line:'“My guidebook needs fresh photos. Get the shots, I pay per picture.”'});
+ spot({k:'quest',q:'race',name:'Wichai',label:'Wichai · time trials',x:SUK-80,y:2600,c:'#19D6F2',ic:'!',cat:'jobs',l:2,av:{n:'Male_Adult_11'},line:'“Motorbike taxi boss. You think you are fast? Beat my time across town.”'});
+ spot({k:'quest',q:'repo',name:'Khun Somsak',label:'Somsak · repo jobs',x:3200,y:4480,c:'#19D6F2',ic:'!',cat:'jobs',l:3,av:{n:'Male_Adult_08'},line:'“Pawn shop business. Customers forget to pay. Their cars do not forget the way to my garage.”'});
+ spot({k:'quest',q:'records',name:'DJ Tonn',label:'DJ Tonn · vinyl drops',x:B(5250)+80,y:5250,c:'#19D6F2',ic:'!',cat:'jobs',l:3,av:{n:'Male_Adult_09'},line:'“Three clubs, three crates of records, one hour to doors. Go go go.”'});
+ spot({k:'quest',q:'gang',name:'Officer Daeng (off duty)',label:'Off-duty Daeng · clean-up',x:B(3300)+260,y:3360,c:'#FF2D8D',ic:'!',cat:'crime',l:4,av:{n:'Male_Adult_11'},line:'“Off the record: a crew is shaking down shops. I cannot touch them. You can.”'});
+ spot({k:'quest',q:'escort',name:'Madam Orchid',label:'Madam Orchid · VIP rides',x:B(4300)+250,y:4300,c:'#19D6F2',ic:'!',cat:'jobs',l:5,av:{f:1},line:'“My VIP guests pay for a smooth ride. Scratch the car, you lose the tip.”'});
+ spot({k:'quest',q:'boat',name:'Captain Bird',label:'Captain Bird · sea runs',x:BH.x+120,y:BH.y-60,c:'#19D6F2',ic:'!',cat:'jobs',l:4,av:{n:'Male_Adult_16'},line:'“Tourists want the islands, fishermen want ice. Take the speedboat, hit the buoys.”'});
+ spot({k:'quest',q:'gang',name:'Uncle Chai',label:'Uncle Chai · Jomtien turf',x:B(8600)+300,y:8600,c:'#FF2D8D',ic:'!',cat:'crime',l:7,av:{n:'Male_Adult_08'},line:'“The Jomtien Jaguars think they own the beach road. Show them they do not.”'});
+ // minigames
+ spot({k:'wheel',name:'Lucky Tom’s Prize Wheel',x:B(5050)+150,y:5050,c:'#FFB347',ic:'★',cat:'fun',av:{n:'Male_Adult_16'},line:'“Spin to win! Cash, guns, wheels! Everybody wins something… almost.”'});
+ spot({k:'wheel',name:'Jomtien Prize Wheel',x:B(8000)+120,y:8000,c:'#FFB347',ic:'★',cat:'fun',av:{f:1},line:'“Spin, spin! Big prize today, I promise!”'});
+ spot({k:'shell',name:'Magic Kai · shell game',x:B(4800)+160,y:4800,c:'#FFB347',ic:'★',cat:'fun',av:{n:'Male_Adult_11'},line:'“Three cups, one ball. Keep your eye on it, boss.”'});
+ spot({k:'arm',name:'Big Bun · arm wrestling',x:B(3900)+140,y:3900,c:'#FFB347',ic:'★',cat:'fun',av:{n:'Male_Adult_09'},line:'“Nobody beats Big Bun. ฿500 says you cannot either.”'});
+ spot({k:'scratch',name:'Lottery & scratch cards',x:3200,y:3300,c:'#FFB347',ic:'★',cat:'fun',av:{f:1},line:'“Lucky numbers! Scratch cards! Today is your day!”'});
+ spot({k:'arm',name:'Muscle Beach arm wrestling',x:B(8300)+80,y:8300,c:'#FFB347',ic:'★',cat:'fun',av:{n:'Male_Adult_16'},line:'“Jomtien champion, three years running. You want to try?”'});
+ // clothes shops
+ spot({k:'cloth',shop:'mall',name:'Central Bay Mall · Fashion',x:B(3200)+330,y:3200,c:'#8dffaa',ic:'👕',cat:'shops',av:{f:1},line:'“Welcome ka! New season, air-con, fitting rooms.”'});
+ spot({k:'cloth',shop:'market',name:'Soi Buakhao Night Market',x:3200,y:4100,c:'#8dffaa',ic:'👕',cat:'shops',av:{f:1},line:'“Same same but different! Good price for you!”'});
+ spot({k:'cloth',shop:'surf',name:'Jomtien Surf Co.',x:B(7900)+180,y:7900,c:'#8dffaa',ic:'👕',cat:'shops',av:{n:'Male_Adult_16'},line:'“Board shorts, tees, beach life. Stay salty.”'});
+ spot({k:'cloth',shop:'tailor',name:'Royal Siam Tailors',x:secondX(2200)+60,y:2200,c:'#8dffaa',ic:'👕',cat:'shops',av:{n:'Male_Adult_08'},line:'“Custom suit, ready tomorrow. Very handsome, sir.”'});
+ spot({k:'cloth',shop:'market',name:'Naklua Street Threads',x:B(900)+200,y:900,c:'#8dffaa',ic:'👕',cat:'shops',av:{f:1},line:'“Local style, cheap cheap.”'});
+ // black markets
+ spot({k:'bm',name:'Back-alley dealer · Soi 13',x:secondX(4600)-60,y:4600,c:'#FF2D8D',ic:'✖',cat:'crime',l:2,av:{n:'Male_Adult_09'},line:'“You did not see me. I did not see you. What do you need?”'});
+ spot({k:'bm',name:'Container yard · Sukhumvit',x:SUK+90,y:5400,c:'#FF2D8D',ic:'✖',cat:'crime',l:2,av:{n:'Male_Adult_11'},line:'“Fell off a boat from Cambodia. Cash only.”'});
+ spot({k:'bm',name:'Night fisherman · Naklua',x:B(500)+80,y:500,c:'#FF2D8D',ic:'✖',cat:'crime',l:6,av:{n:'Male_Adult_08'},line:'“The fish bite at night. So do these.”'});
+ // gang turf
+ GANGS.forEach(g=>{MAPX.push({x:g.x,y:g.y,c:'#ff5c5c',ic:'☠',label:g.name+' turf',cat:'crime',r:8,go:()=>setWP({x:g.x,y:g.y})})})}
+const GANGS=[{name:'Soi Dogs',x:3350,y:4900,c:'#c0392b'},{name:'Jomtien Jaguars',x:0,y:8700,c:'#e8c23a'},{name:'Naklua Night Kings',x:0,y:1050,c:'#8e44ad'}];
+function nearSpot(){if(P.inV||P.inside)return null;let b=null,bd=28;for(const s of GSPOT){const d=dist(s.x,s.y,P.x,P.y);if(d<bd){bd=d;b=s}}return b}
+function spotMenu(s){if(s.k==='quest')return questMenu(s);if(s.k==='wheel')return wheelMenu(s);if(s.k==='shell')return shellMenu(s);if(s.k==='arm')return armMenu(s);if(s.k==='scratch')return scratchMenu(s);if(s.k==='cloth')return clothMenu(s);if(s.k==='bm')return bmMenu(s)}
+
+/* ---- quests ---- */
+const QN=(n)=>'#'+String(n).padStart(2,'0');
+function questMenu(s){const L=P.lvl||1;if(L<s.l){openMenu(s.name,`“Come back when people know your name.” (Needs level ${s.l})`,[['Leave',closeMenu]]);return}
+ if(SQ){openMenu(s.name,`You are already on a job: ${SQ.title}.`,[['Abandon current job',()=>{questFail('Job abandoned.');closeMenu()}],['Keep going',closeMenu]]);return}
+ const q=makeQuest(s);if(!q){openMenu(s.name,'“Nothing for you right now. Come back later.”',[['Leave',closeMenu]]);return}
+ const card=document.createElement('div');card.className='qcard';card.innerHTML=`<div class="qn">${QN((P.qd||0)+1)}</div><div><div class="qt">${q.title.toUpperCase()}</div><div class="qd">${q.desc}</div><div class="qr">Reward ฿${q.reward.toLocaleString()} · ${q.xp} XP${q.prize?' · Bonus prize':''}</div></div>`;
+ openMenu(s.name,s.line,[['Start job',()=>{closeMenu();startQuest(q)}],['Not now',closeMenu]],card)}
+function farPoint(min,max){for(let k=0;k<60;k++){const r=roadPoint(min,max);if(r&&tileAt(r.x,r.y)!==SEA)return r}return roadPoint(300,3000)}
+function walkNear(x,y,r){for(let k=0;k<40;k++){const a=rnd(0,7),d=rnd(0,r),p=findWalk(x+Math.cos(a)*d,y+Math.sin(a)*d);if(pedOk(tileAt(p.x,p.y))&&tileAt(p.x,p.y)!==SEA)return p}return findWalk(x,y)}
+function makeQuest(s){const L=P.lvl||1,sc=1+L*.08,o={giver:s.name,t:0};
+ switch(s.q){
+ case'courier':{const pts=[0,1,2].map(()=>farPoint(500,1800));const d=pts.reduce((a,p,i)=>a+dist(p.x,p.y,i?pts[i-1].x:P.x,i?pts[i-1].y:P.y),0);return Object.assign(o,{type:'route',title:'Lunch rush',desc:`Deliver three boxes of som tam before they go soggy. Any vehicle is fine.`,pts,t:(d/2.6+1500)|0,reward:Math.round((250+d/7)*sc),xp:60+L*6,lbl:'Drop-off'})}
+ case'flyers':{const pts=[];for(let i=0;i<5;i++)pts.push(walkNear(beachX(5170)+rnd(-60,600),rnd(4400,5300),120));return Object.assign(o,{type:'route',title:'Paper the town',desc:'Stick five flyers on the marked corners. On foot only, the boss is watching.',pts,foot:1,t:95*60,reward:Math.round(450*sc),xp:70+L*5,lbl:'Flyer spot'})}
+ case'chase':return Object.assign(o,{type:'chase',title:'Runner with a tab',desc:'A customer ran off without paying. Catch them and get Mama Noi’s money back.',t:75*60,reward:Math.round(600*sc),xp:90+L*6,s})
+ case'collect':{const items=[];for(let i=0;i<7;i++){const y=rnd(1300,4600);items.push({x:beachX(y)-rnd(20,110),y,got:0})}return Object.assign(o,{type:'collect',title:'Coconut sweep',desc:'Collect seven loose coconuts along the beach before the evening crowd.',items,t:120*60,reward:Math.round(500*sc),xp:70+L*5})}
+ case'photo':{const all=[{x:SANC.x,y:SANC.y+120,n:'Sanctuary of Truth'},{x:BUDDHA.x,y:BUDDHA.y+150,n:'Big Buddha Hill'},{x:VIEW.x,y:VIEW.y,n:'Pattaya Viewpoint'},{x:beachX(5170)+30,y:5000,n:'Walking Street sign'},{x:BH.x+60,y:BH.y,n:'Bali Hai Pier'},{x:LAKE.x-200,y:LAKE.y,n:'Mabprachan Lake'}];const pts=all.sort(()=>Math.random()-.5).slice(0,3).map(p=>Object.assign(findWalk(p.x,p.y),{n:p.n}));return Object.assign(o,{type:'route',title:'Postcard hunt',desc:`Photograph ${pts.map(p=>p.n).join(', ')}.`,pts,t:240*60,reward:Math.round(1200*sc),xp:120+L*6,lbl:'Photo spot',photo:1})}
+ case'race':{const pts=[];let px=P.x,py=P.y;for(let i=0;i<6;i++){let r=null;for(let k=0;k<30;k++){const c=roadPoint(350,900);if(c&&dist(c.x,c.y,px,py)>300){r=c;break}}r=r||roadPoint(300,1200);pts.push(r);px=r.x;py=r.y}const d=pts.reduce((a,p,i)=>a+dist(p.x,p.y,i?pts[i-1].x:P.x,i?pts[i-1].y:P.y),0);return Object.assign(o,{type:'route',title:'Wichai’s time trial',desc:'Six checkpoints, one clock. Car or bike, your choice.',pts,needV:1,t:(d/3.4+700)|0,reward:Math.round((800+d/5)*sc),xp:110+L*7,lbl:'Checkpoint',race:1,prize:Math.random()<.35})}
+ case'repo':{const r=farPoint(900,2200);return Object.assign(o,{type:'repo',title:'Repossession',desc:`A customer skipped payments. Take the marked car near ${r.name||'town'} and bring it to the garage, not a scratch.`,at:r,dest:findWalk(s.x+40,s.y),t:200*60,reward:Math.round(1500*sc),xp:130+L*7})}
+ case'records':{const cl=venues.filter(v=>v.type==='club'||v.type==='gogo').sort(()=>Math.random()-.5).slice(0,3).map(v=>({x:v.x,y:v.y,n:v.name}));if(cl.length<3)return null;return Object.assign(o,{type:'route',title:'Vinyl drop',desc:`Deliver record crates to ${cl.map(c=>c.n).join(', ')}.`,pts:cl,t:180*60,reward:Math.round(900*sc),xp:100+L*6,lbl:'Club'})}
+ case'gang':{const g=s.name.includes('Chai')?GANGS[1]:GANGS[0];return Object.assign(o,{type:'gang',title:`Clean-up: ${g.name}`,desc:`Break up the ${g.name} crew at their hangout. Expect fists, maybe worse.`,g,n:3+Math.min(5,L>>1),t:240*60,reward:Math.round(2000*sc),xp:180+L*8,prize:Math.random()<.5})}
+ case'escort':{const r=farPoint(1200,2600);return Object.assign(o,{type:'route',title:'VIP transfer',desc:`Drive Madam Orchid’s VIP to ${r.name||'the hotel'}. Keep the car above 70% health for the tip.`,pts:[r],needV:1,vip:1,t:((dist(r.x,r.y,P.x,P.y))/3.6+900)|0,reward:Math.round(1400*sc),xp:120+L*6,lbl:'Hotel'})}
+ case'boat':{const pts=[];for(let i=0;i<5;i++){const y=rnd(2400,6800);pts.push({x:coastX(y)-rnd(250,900),y})}return Object.assign(o,{type:'route',title:'Buoy run',desc:'Take a speedboat or jet ski from the pier and hit all five buoys.',pts,boat:1,t:200*60,reward:Math.round(1600*sc),xp:140+L*6,lbl:'Buoy',prize:Math.random()<.4})}}}
+function startQuest(q){SQ=q;SQ.i=0;SQ.t0=SQ.t;if(q.type==='chase'){const p=walkNear(P.x,P.y,260);const pd=spawnPed(p.x,p.y,'flee');pd.keep=1;pd.runner=1;pd.sp=.42;pd.fx=P.x;pd.fy=P.y;pd.t=9999;SQ.ped=pd}
+ if(q.type==='repo'){const v=makeVeh(pick(['car','pickup']),q.at.x,q.at.y,rnd(0,6));v.keep=1;v.repo=1;vehs.push(v);SQ.car=v}
+ if(q.type==='gang'){SQ.peds=[];SQ.spawned=0}
+ if(q.vip&&P.inV)SQ.vhp=P.inV.hp;
+ msg(q.title.toUpperCase(),140);tone(784,.15,'triangle',.05);toast(q.desc,260);qTarget()}
+function qTarget(){if(!SQ){WP.q=0;return}let t=null;if(SQ.type==='route')t=SQ.pts[SQ.i];else if(SQ.type==='collect'){let bd=1e9;for(const it of SQ.items)if(!it.got){const d=dist(it.x,it.y,P.x,P.y);if(d<bd){bd=d;t=it}}}else if(SQ.type==='chase')t=SQ.ped;else if(SQ.type==='repo')t=P.inV===SQ.car?SQ.dest:SQ.car;else if(SQ.type==='gang')t=SQ.g;
+ if(t){WP.on=true;WP.q=1;if(Math.abs(WP.x-t.x)+Math.abs(WP.y-t.y)>40){WP.x=t.x;WP.y=t.y;WP.path=null;WP.cool=0}}}
+function questDone(extra){const q=SQ;SQ=null;WP.on=false;WP.path=null;WP.q=0;let pay=jobPay(q.reward);if(extra)pay+=extra;P.qd=(P.qd||0)+1;msg('JOB DONE',160);tone(659,.12,'triangle',.05);setTimeout(()=>tone(988,.25,'triangle',.05),140);
+ addMoney.nx=1;addMoney(pay,q.title);addMoney.nx=0;gainXP(q.xp,q.title);if(q.prize)givePrize();save()}
+function questFail(t){if(!SQ)return;if(SQ.ped){SQ.ped.keep=0;SQ.ped.runner=0}if(SQ.car)SQ.car.repo=0;SQ=null;WP.on=false;WP.path=null;WP.q=0;msg('JOB FAILED',140);toast(t||'Out of time.',180);tone(200,.3,'sawtooth',.04)}
+function givePrize(){const r=Math.random(),L=P.lvl||1;
+ if(r<.3){const w=pick(WPN.filter(w=>w.price&&(w.lvl||1)<=L+2));if(w){giveWeapon(w.id,true);toast(`Bonus prize: ${w.name}!`,220)}}
+ else if(r<.55){const a=pick(ACCS.filter(a=>a.id!=='none'&&!(P.accs||[]).includes(a.id)));if(a){P.accs=[...(P.accs||[]),a.id];toast(`Bonus prize: ${a.name}! Wear it at any clothes shop.`,240)}else addMoney(1500,'Bonus prize')}
+ else if(r<.7){const o=pick(OUTFITS.filter(o=>outfitOK(o)&&!(P.looks||[]).includes(o.n)&&o.p>0));if(o){P.looks=[...(P.looks||[]),o.n];toast(`Bonus prize: ${o.name}! Wear it at any clothes shop.`,240)}else addMoney(2000,'Bonus prize')}
+ else if(r<.8){const t=pick(['moto','car','pickup','tuk']);const p=roadNear(P.x,P.y,300,1)||P;const v=makeVeh(t,p.x+20,p.y,P.a);v.keep=1;vehs.push(v);toast(`Bonus prize: a ${VT[t].name.toLowerCase()} parked nearby!`,240)}
+ else addMoney(1000+L*250,'Bonus prize');save()}
+function questTick(){if((P.lvl||1)>=7&&frame%150===0&&P.hp<100&&!P.dead)P.hp=Math.min(100,P.hp+1);
+ gangTick();if(!SQ)return;SQ.t--;if(SQ.t<=0){questFail('Out of time.');return}const here=P.inV||P;if(frame%20===0)qTarget();
+ if(SQ.type==='route'){const p=SQ.pts[SQ.i],r=SQ.boat?60:SQ.race?50:36;if(SQ.foot&&P.inV){if(frame%120===0)toast('On foot for this one.',90);return}if(SQ.needV&&!P.inV)return;if(SQ.boat&&!(P.inV&&VT[P.inV.type].boat))return;
+  if(dist(here.x,here.y,p.x,p.y)<r){SQ.i++;tone(880,.1,'square',.04);if(SQ.photo){flash=4;toast(`Snap! ${p.n}`,100)}if(SQ.i>=SQ.pts.length){let ex=0;if(SQ.vip&&P.inV&&P.inV.hp/VT[P.inV.type].hp>.7)ex=Math.round(SQ.reward*.5);if(SQ.race){const left=SQ.t/60|0;ex+=left*20}questDone(ex);return}toast(`${SQ.lbl||'Stop'} ${SQ.i} of ${SQ.pts.length}`,80)}}
+ else if(SQ.type==='collect'){for(const it of SQ.items)if(!it.got&&dist(it.x,it.y,here.x,here.y)<(P.inV?26:18)){it.got=1;tone(990,.08,'triangle',.04);const n=SQ.items.filter(i=>i.got).length;toast(`Coconut ${n} of ${SQ.items.length}`,70);if(n===SQ.items.length){questDone();return}}}
+ else if(SQ.type==='chase'){const p=SQ.ped;if(!p||p.gone||!peds.includes(p)){questFail('The runner got away.');return}p.st='flee';p.t=9999;p.fx=P.x;p.fy=P.y;const d=dist(p.x,p.y,P.x,P.y);if(d>1400){questFail('The runner got away.');return}
+  if(p.st==='dead'){questFail('That was a bit much. Mama Noi wanted the money, not a body.');return}if(d<20&&!P.inV){p.keep=0;p.runner=0;p.st='walk';questDone()}}
+ else if(SQ.type==='repo'){const v=SQ.car;if(!v||v.wreck){questFail('The car is wrecked.');return}if(P.inV===v&&dist(v.x,v.y,SQ.dest.x,SQ.dest.y)<60&&Math.abs(v.sp)<1.5){const ok=v.hp/VT[v.type].hp;v.repo=0;v.keep=0;questDone(ok>.85?Math.round(SQ.reward*.3):0)}}
+ else if(SQ.type==='gang'){if(!SQ.spawned&&dist(P.x,P.y,SQ.g.x,SQ.g.y)<500){SQ.spawned=1;for(let i=0;i<SQ.n;i++){const p=walkNear(SQ.g.x,SQ.g.y,90);SQ.peds.push(spawnGang(p.x,p.y,SQ.g,true))}toast(`The ${SQ.g.name} spot you. Here they come!`,150)}
+  if(SQ.spawned&&SQ.peds.every(p=>p.st==='dead'||p.gone)){questDone()}}}
+/* gangs: loiter on turf, attack when provoked or when you're a known enemy */
+function gangMesh(p){const m=makeReal({f:0});addAcc(m,'bandana');if(m.userData.acc)m.userData.acc.traverse(o=>{if(o.isMesh)o.material=mat(p.gang.c,{roughness:.85})});return m}
+function spawnGang(x,y,g,hot){const p=spawnPed(x,y,hot?'hostile':'loiter');p.gang=g;p.hp=3+((P.lvl||1)>>2);p.keep=1;p.cd=rnd(20,60);p.sp=.5;p.armed=Math.random()<Math.min(.5,.08*(P.lvl||1));return p}
+function gangTick(){if(frame%90!==0)return;for(const g of GANGS){if(!g.x)g.x=beachX(g.y)+(g.name.includes('Jaguar')?380:260);const d=dist(P.x,P.y,g.x,g.y);const here=peds.filter(p=>p.gang===g&&p.st!=='dead');
+  if(d<700&&here.length<4&&(P.lvl||1)>=3){const p=walkNear(g.x,g.y,120);spawnGang(p.x,p.y,g,(P.gh||{})[g.name]>0)}
+  if(d>1600)for(const p of here)if(!SQ||!SQ.peds||!SQ.peds.includes(p)){p.keep=0;p.gone=1}}}
+function gangStep(p){if(p.st==='loiter'){p.step+=.02;if(Math.random()<.01)p.a+=rnd(-1,1);if(dist(p.x,p.y,P.x,P.y)<70&&(P.gh||{})[p.gang.name]>0)p.st='hostile';return}
+ const d=dist(p.x,p.y,P.x,P.y),a=Math.atan2(P.y-p.y,P.x-p.x);p.a=a;if(P.dead||P.inside){p.st='loiter';return}if(d>900){p.st='loiter';return}
+ if(p.armed&&d<260&&d>40){if(--p.cd<=0){p.cd=rnd(50,90);const c=Math.cos(a+rnd(-.08,.08)),s=Math.sin(a+rnd(-.08,.08));bullets.push({x:p.x+c*10,y:p.y+s*10,vx:c*13,vy:s*13,l:40,from:'g'});tone(170,.06,'square',.04)}if(d>120){moveFoot(p,Math.cos(a)*1.4,Math.sin(a)*1.4,false);p.step+=.25}return}
+ if(d>15){moveFoot(p,Math.cos(a)*(P.inV?2.4:1.9),Math.sin(a)*(P.inV?2.4:1.9),false);p.step+=.3}else if(--p.cd<=0){p.cd=rnd(35,60);p.punch=10;if(!P.inV){P.hp-=5+((P.lvl||1)>>2);shake=3;tone(90,.08,'square',.05)}}if(p.punch>0)p.punch--}
+function gangHit(p){const g=p.gang;if(!g)return;P.gh=P.gh||{};P.gh[g.name]=(P.gh[g.name]||0)+1;for(const q of peds)if(q.gang===g&&q.st==='loiter'&&dist(q.x,q.y,p.x,p.y)<300)q.st='hostile'}
+
+/* ---- minigames ---- */
+const PWHEEL=[['฿100',.22,()=>addMoney(100,'Prize wheel')],['฿500',.16,()=>addMoney(500,'Prize wheel')],['Nothing! Next time.',.22,()=>toast('The wheel stops on a sad face. Next time!',140)],['฿2,000',.08,()=>addMoney(2000,'Prize wheel')],['Ammo crate',.08,()=>{const w=WPN.find(x=>x.cd&&P.own[x.id]);if(w){P.am[w.id]+=w.pick*2;toast(`Prize: ${w.pick*2} ${w.name} rounds`,150)}else giveWeapon('pistol')}],['Mystery prize',.1,givePrize],['+150 XP',.1,()=>gainXP(150,'Prize wheel')],['JACKPOT ฿20,000',.012,()=>{msg('JACKPOT',200);addMoney(20000,'Prize wheel jackpot')}],['Free motorbike',.028,()=>{const p=roadNear(P.x,P.y,300,1)||P;const v=makeVeh('moto',p.x+20,p.y,0);v.keep=1;vehs.push(v);toast('You won a motorbike! It is parked by the road.',200)}]];
+function wheelMenu(s){openMenu(s.name,s.line,[['Spin · ฿200',()=>{if(!pay(200))return;spinWheel(s)}],['Leave',closeMenu]])}
+function spinWheel(s){let r=Math.random()*PWHEEL.reduce((a,w)=>a+w[1],0),w=PWHEEL[0];for(const x of PWHEEL){r-=x[1];if(r<=0){w=x;break}}const el=document.createElement('div');el.className='spin';el.textContent='🎡  Spinning…';openMenu(s.name,'Round and round…',[],el);
+ let n=0;const iv=setInterval(()=>{el.textContent='🎡  '+pick(PWHEEL)[0];tone(400+n*25,.03,'square',.02);if(++n>22){clearInterval(iv);el.textContent='🎡  '+w[0];w[2]();gainXP(10);setTimeout(()=>wheelMenu(s),900)}},90)}
+function shellMenu(s){openMenu(s.name,s.line,[['Bet ฿300',()=>shellPlay(s,300)],['Bet ฿1,000',()=>shellPlay(s,1000)],['Leave',closeMenu]])}
+function shellPlay(s,b){if(!pay(b))return;const win=Math.floor(Math.random()*3),el=document.createElement('div');el.className='spin';el.textContent='🥥  🥥  🥥   Shuffling…';const pickC=i=>{const ok=i===win&&Math.random()<.85;el.textContent=[0,1,2].map(j=>j===(ok?i:win)?'⚪':'🥥').join('  ');if(ok){addMoney(b*2,'Shell game');gainXP(15)}else toast(`Wrong cup! The ball was under cup ${win+1}.`,140);setTimeout(()=>shellMenu(s),1100)};
+ openMenu(s.name,'“Where is the ball?”',[['Cup 1',()=>pickC(0)],['Cup 2',()=>pickC(1)],['Cup 3',()=>pickC(2)]],el)}
+let ARM=null;function armMenu(s){openMenu(s.name,s.line,[['Wrestle for ฿500',()=>armStart(s,500,1)],['Wrestle for ฿2,000 (pro)',()=>armStart(s,2000,1.6)],['Leave',closeMenu]])}
+function armStart(s,b,k){if(!pay(b))return;const el=document.createElement('div');el.className='arm';el.innerHTML='<div class="armbar"><i></i></div><div class="armt">MASH SPACE (or tap here)!</div>';el.onclick=armHit;openMenu(s.name,'3… 2… 1… PULL!',[],el);
+ ARM={v:.5,k,b,s,el,iv:setInterval(()=>{if(!ARM)return;ARM.v-=.0115*ARM.k*(1-(P.str||0)*.05);el.querySelector('i').style.width=(ARM.v*100)+'%';if(ARM.v<=0||ARM.v>=1){clearInterval(ARM.iv);const w=ARM.v>=1;const A=ARM;ARM=null;if(w){addMoney(A.b*2,'Arm wrestling');gainXP(40,'Arm wrestling')}else toast('Your arm hits the table. Ouch.',140);setTimeout(()=>armMenu(A.s),1000)}},50)}}
+function armHit(){if(!ARM)return;ARM.v=Math.min(1,ARM.v+.045);tone(220+ARM.v*300,.02,'square',.02)}
+function scratchMenu(s){openMenu(s.name,s.line,[['Scratch card · ฿100',()=>scratch(s,100)],['Gold card · ฿1,000',()=>scratch(s,1000)],['Leave',closeMenu]])}
+function scratch(s,c){if(!pay(c))return;const r=Math.random();let w=0;if(r<.01)w=c*100;else if(r<.06)w=c*10;else if(r<.2)w=c*3;else if(r<.4)w=c;const el=document.createElement('div');el.className='spin';el.textContent=w?`🎫  YOU WIN ฿${w.toLocaleString()}!`:'🎫  No luck this time.';if(w)addMoney(w,'Scratch card');openMenu(s.name,'Scratch scratch…',[['Another',()=>scratch(s,c)],['Leave',closeMenu]],el)}
+
+/* ---- clothes shops ---- */
+function clothMenu(s){const L=P.lvl||1,have=P.looks||['Male_Adult_01'];const list=OUTFITS.filter(o=>(o.shop===s.shop||o.shop==='any'||have.includes(o.n))&&outfitOK(o));
+ const opts=list.slice(0,7).map(o=>{const own=have.includes(o.n),cur=(P.look||'Male_Adult_01')===o.n;return[`${cur?'✓ ':''}${o.name} · ${own?(cur?'wearing':'owned, wear'):L<o.l?`level ${o.l}`:'฿'+o.p.toLocaleString()}`,()=>{if(cur)return;if(!own){if(L<o.l)return;if(!pay(o.p))return;P.looks=[...have,o.n];gainXP(20,'New look')}wearOutfit(o.n);toast(`Now wearing: ${o.name}`,150);clothMenu(s)},!own&&L<o.l]});
+ opts.push(['Accessories…',()=>accMenu(s)],['Leave',closeMenu]);openMenu(s.name,s.line,opts)}
+function accMenu(s){const L=P.lvl||1,have=P.accs||['none'];openMenu(s.name,'“Finish the look.”',[...ACCS.map(a=>{const own=a.id==='none'||have.includes(a.id),cur=(P.acc||'none')===a.id;return[`${cur?'✓ ':''}${a.name}${own?'':L<a.l?` · level ${a.l}`:` · ฿${a.p.toLocaleString()}`}`,()=>{if(!own){if(L<a.l)return;if(!pay(a.p))return;P.accs=[...have,a.id]}P.acc=a.id;if(playerMesh&&playerMesh.userData.real)addAcc(playerMesh,a.id);save();accMenu(s)},!own&&L<a.l]}).slice(0,8),['Back',()=>clothMenu(s)]])}
+
+/* ---- black market (illicit weapons) ---- */
+function bmMenu(s){const L=P.lvl||1;if(L<s.l){openMenu(s.name,'“Never seen you before. Get lost.” (Needs level '+s.l+')',[['Leave',closeMenu]]);return}if(P.wanted>0&&P.seen){toast('“Cops on you? Not here, not now.”',140);return}
+ const stock=WPN.filter(w=>w.bm);openMenu(s.name,s.line,[...stock.map(w=>{const lk=L<(w.lvl||1);const own=P.own[w.id];return[lk?`${w.name} · level ${w.lvl}`:own?(w.cd?`${w.name} ammo ×${w.pick} · ฿${w.ammoP}`:`${w.name} (owned)`):`${w.name} · ฿${w.price.toLocaleString()}`,()=>{if(own){if(w.cd&&pay(w.ammoP)){P.am[w.id]=(P.am[w.id]||0)+w.pick;toast(`+${w.pick} rounds`,80);save()}return}if(pay(w.price)){giveWeapon(w.id);gainXP(25,'Black market');bmMenu(s)}},lk||(own&&!w.cd)]}).slice(0,7),['Body armour · ฿2,500 (full health)',()=>{if(pay(2500)){P.hp=100;toast('Armour on. Feeling bulletproof (you are not).',150)}}],['Leave',closeMenu]])}
+
+/* ---- rendering for spots, quest items, quest targets ---- */
+function iconTex(ic,c){const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');g.fillStyle='rgba(7,8,18,.85)';g.strokeStyle=c;g.lineWidth=8;g.beginPath();g.moveTo(64,6);g.lineTo(120,50);g.lineTo(98,118);g.lineTo(30,118);g.lineTo(8,50);g.closePath();g.fill();g.stroke();g.fillStyle=c;g.font='900 64px Lato,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ic,64,70);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t}
+const ICONT={};function spotSync(){if(!RB.ok)return;const cx=camera.position.x,cz=camera.position.z;
+ for(const s of GSPOT){const near=Math.abs(s.x-cx)<1200&&Math.abs(s.y-cz)<1200;let m=QMESH.get(s);if(!m&&near){m=makeReal(s.av||{});const k=s.ic+s.c;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:ICONT[k]||(ICONT[k]=iconTex(s.ic,s.c)),depthTest:true,toneMapped:false}));sp.scale.set(9,9,1);sp.position.set(0,32,0);sp.userData.icon=1;m.add(sp);m.userData.icn=sp;QMESH.set(s,m);scene.add(m);s.a=Math.atan2(P.y-s.y,P.x-s.x)}
+  if(!m)continue;m.visible=near;if(!near)continue;const d=dist(s.x,s.y,P.x,P.y);if(d<120)s.a+=angDiff(Math.atan2(P.y-s.y,P.x-s.x),s.a)*.05;m.position.set(s.x,hAt(s.x,s.y),s.y);m.rotation.y=-s.a;realAnim(m,SDT,d<60&&s.k==='quest'?'wave':'idle');m.userData.icn.position.y=32+Math.sin(frame*.06)*1.2;m.userData.icn.visible=!(SQ&&s.k==='quest')}
+ // collectibles + quest beacon
+ if(!QMESH.coco){QMESH.coco=new THREE.InstancedMesh(new THREE.SphereGeometry(3,12,9),new THREE.MeshStandardMaterial({color:'#6b4a2a',roughness:.8,emissive:'#FFB347',emissiveIntensity:.25}),12);QMESH.coco.count=0;scene.add(QMESH.coco);
+  QMESH.beam=new THREE.Mesh(new THREE.CylinderGeometry(9,9,140,20,1,true),new THREE.MeshBasicMaterial({color:'#19D6F2',transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));QMESH.beam.visible=false;scene.add(QMESH.beam)}
+ const cm=QMESH.coco;cm.count=0;if(SQ&&SQ.type==='collect'){const M4=new THREE.Matrix4();for(const it of SQ.items)if(!it.got){M4.makeTranslation(it.x,hAt(it.x,it.y)+3+Math.sin(frame*.08+it.x)*1,it.y);cm.setMatrixAt(cm.count++,M4)}cm.instanceMatrix.needsUpdate=true}
+ const b=QMESH.beam;let t=null;if(SQ){if(SQ.type==='route')t=SQ.pts[SQ.i];else if(SQ.type==='repo')t=P.inV===SQ.car?SQ.dest:SQ.car;else if(SQ.type==='gang'&&!SQ.spawned)t=SQ.g}
+ b.visible=!!t;if(t){b.position.set(t.x,(VT[(P.inV||{}).type||'car']||{}).boat?60:hAt(t.x,t.y)+70,t.y);b.material.color.set(SQ.type==='gang'?'#FF2D8D':'#19D6F2');b.material.opacity=.16+.08*Math.sin(frame*.1)}}
+
+/* ---- first-person driving ---- */
+let FPV=null;function fpvToggle(){P.fpv=!P.fpv;try{localStorage.pattzFpv=P.fpv?1:''}catch(_){}toast(P.fpv?'First-person driving ON (V to switch)':'Third-person camera (V to switch)',90)}
+function fpvCam(){const v=P.inV;if(!v||!P.fpv||P.inside||CINE){if(FPV)FPV.visible=false;return false}const t=v.type,boat=VT[t].boat,bike=t==='moto'||t==='sbike'||t==='jetski';
+ const seat={car:[2,-4.2,12.2],police:[2,-4.2,12.4],pickup:[3,-4.4,14],bus:[14,-5.5,17],tuk:[1,0,13.5],gtuk:[1,0,13.5],super:[1,-4,10],moto:[-2,0,14],sbike:[-2,0,13.6],jetski:[-3,0,9],boat:[-3,-3,12],cboat:[-3,-3,12]}[t]||[2,-4,12];
+ const c=Math.cos(v.a),s=Math.sin(v.a),fx=seat[0],sd=seat[1],gy=boat?-1:(v._y!==undefined?v._y:hAt(v.x,v.y));const x=v.x+c*fx-s*sd,z=v.y+s*fx+c*sd,y=gy+seat[2];
+ camera.position.set(x,y,z);const yo=clamp(angDiff(camYaw,v.a),-1.7,1.7),a=v.a+yo,pt=(camPitch-.26)*.8-.06;camera.lookAt(x+Math.cos(a)*50,y-50*Math.sin(pt)-2,z+Math.sin(a)*50);
+ const m=vehMesh.get(v);if(m&&m.userData.rider)m.userData.rider.visible=false;
+ if(!FPV){FPV=new THREE.Group();const dm=new THREE.MeshStandardMaterial({color:'#15161a',roughness:.7}),gm=new THREE.MeshStandardMaterial({color:'#0c0c0e',roughness:.4,metalness:.3});
+  const dash=new THREE.Mesh(new THREE.BoxGeometry(14,1.6,4),dm);dash.position.set(0,-3.4,-5.5);FPV.add(dash);const wheel=new THREE.Mesh(new THREE.TorusGeometry(1.6,.22,8,24),gm);wheel.position.set(1.6,-2.6,-3.6);wheel.rotation.x=-.5;FPV.add(wheel);FPV.userData.wheel=wheel;
+  const sc=document.createElement('canvas');sc.width=256;sc.height=128;FPV.userData.sc=sc;const st=new THREE.CanvasTexture(sc);st.colorSpace=THREE.SRGBColorSpace;FPV.userData.st=st;const scr=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.2),new THREE.MeshBasicMaterial({map:st,toneMapped:false}));scr.position.set(-1.4,-2.45,-4.9);scr.rotation.x=-.35;FPV.add(scr);
+  const bars=new THREE.Mesh(new THREE.BoxGeometry(5.5,.35,.35),gm);bars.position.set(0,-2.2,-3);FPV.add(bars);FPV.userData.bars=bars;camera.add(FPV);if(!camera.parent)scene.add(camera)}
+ FPV.visible=true;const car=!bike&&t!=='tuk'&&t!=='gtuk';FPV.children[0].visible=car||boat;FPV.userData.wheel.visible=car||boat;FPV.userData.bars.visible=bike||t==='tuk'||t==='gtuk';FPV.userData.wheel.rotation.z=-(v.st||0)*1.2;
+ if(frame%6===0){const g=FPV.userData.sc.getContext('2d');g.fillStyle='#070812';g.fillRect(0,0,256,128);g.fillStyle='#19D6F2';g.font='800 64px Roboto Condensed,sans-serif';g.textAlign='center';g.fillText(`${Math.abs(v.sp*20)|0}`,128,78);g.fillStyle='#FF2D8D';g.font='700 22px Lato,sans-serif';g.fillText('KM/H',128,110);FPV.userData.st.needsUpdate=true}
+ camera.fov+=(72-camera.fov)*.1;camera.updateProjectionMatrix();return true}
+
 /* ================= loop ================= */
 let last=performance.now(),acc=0,built=false;
-function frameRender(){grassTick();wpTick();if(mapOpen&&(++BM.f%3===0))drawBig();radioTick();gpsTick();syncVenues();syncFree();animInside();sync();updateCam();updateSky();if(composer)composer.render();else renderer.render(scene,camera)}
+function frameRender(){grassTick();wpTick();if(mapOpen&&(++BM.f%3===0))drawBig();radioTick();gpsTick();syncVenues();syncFree();spotSync();animInside();sync();updateCam();updateSky();if(composer)composer.render();else renderer.render(scene,camera)}
 function loop(t){const dt=Math.min(100,t-last);last=t;perfWatch(dt);
  if(built){if(started&&!paused&&!menuOpen){acc+=dt;let n=0;while(acc>=16.67&&n<4){step();acc-=16.67;n++}if(n===4)acc=0}
   frameRender();if(started)hud()}
  requestAnimationFrame(loop)}
 function build(){buildGround();buildBuildings();buildProps();buildBuddha();buildMarkers();buildVenues();buildLandmarks();
  for(let k=0;k<45;k++)spawnPedNear(60);for(let k=0;k<26;k++)spawnTraffic(150);for(let k=0;k<8;k++)spawnParked();
- camYaw=-Math.PI/2;built=true;const go=$('go');go.disabled=false;go.textContent='Play'}
+ camYaw=-Math.PI/2;built=true;buildSpots();const go=$('go');go.disabled=false;go.textContent='Press Start'}
 requestAnimationFrame(loop);
 setTimeout(()=>{try{build()}catch(e){console.error(e);$('go').textContent='Could not build the city';}},50);
 $('go').addEventListener('click',()=>{if(!built)return;if(!window.__signs){window.__signs=1;buildSigns()}started=true;$('title').style.display='none';tone(523,.1,'triangle',.04);setTimeout(()=>tone(784,.15,'triangle',.04),90);toast(P.condo?'Welcome home to Jomtien.':TOUCH?'Welcome to Pattaya. Drag to look around. Grab a baht bus!':'Welcome to Pattaya. Click to lock the mouse, then grab a baht bus. M for the map.',300)});
@@ -2417,7 +2629,7 @@ async function radioTest(st,bars=8,start=12){const keep={AC,gain:RADIO.gain,mix:
  AC=oc;RADIO.gain=oc.createGain();RADIO.gain.connect(oc.destination);RADIO.mix=null;const b=oc.createBuffer(1,sr,sr),d=b.getChannelData(0);for(let i=0;i<sr;i++)d[i]=Math.random()*2-1;RADIO.noise=b;RADIO.song=newSong(st);RADIO.song.bars=start;RADIO.step=0;RADIO.duck=1;
  try{for(let i=0;i<bars*16;i++)radioStep(st,.05+i*sp)}finally{AC=keep.AC;Object.assign(RADIO,{gain:keep.gain,mix:keep.mix,verb:keep.verb,noise:keep.noise,song:keep.song,step:keep.step,duck:keep.duck})}
  const buf=await oc.startRendering(),x=buf.getChannelData(0);let pk=0,ss=0;for(let i=0;i<x.length;i++){const v=Math.abs(x[i]);if(v>pk)pk=v;ss+=v*v}return{peak:+pk.toFixed(3),rms:+Math.sqrt(ss/x.length).toFixed(4),buf}}
-window.__pattz={RB,makeReal,realAnim,get playerMesh(){return playerMesh},radioTest,FREE,freeMenu,get cops(){return cops},markers,WPN,giveWeapon,stepFight:()=>P.fight,addWanted,ROOM,tripFx,massageMenu,betMenu,fightMenu,startFight,shopOpen,map,MW,T,beachX,venues,enterVenue,exitVenue,interact,get IN(){return IN},startC4,c4Play,get C4(){return C4},P,K,vehs:()=>vehs,peds:()=>peds,step,frameRender,toggleVeh,get M(){return M},setClock:h=>{clock=h*60},cam:()=>({yaw:camYaw,pitch:camPitch}),setYaw:y=>{camYaw=y},renderer,slotsMenu,slotSpin,roulMenu,bjStart,danceOff,danceKey,clubDJ,vipMenu,cageMenu,get CAS(){return CAS},get DANCE(){return DANCE},cycleGfx,get GFX(){return GFX},radioSet,radioNext,RADIO,sevenMenu,atmMenu,counterMenu,makePerson,district,hAt,hud,NCLIP,nielsClip,GPS,gpsFind,startFare,toggleDuty,get Mis(){return M},edges,get composer(){return composer},scene,camera};
+window.__pattz={get SQ(){return SQ},GSPOT,makeQuest,startQuest,gainXP,spotMenu,fpvToggle,questTick,GANGS,OUTFITS,wearOutfit,addAcc,WPN,RB,makeReal,realAnim,get playerMesh(){return playerMesh},radioTest,FREE,freeMenu,get cops(){return cops},markers,WPN,giveWeapon,stepFight:()=>P.fight,addWanted,ROOM,tripFx,massageMenu,betMenu,fightMenu,startFight,shopOpen,map,MW,T,beachX,venues,enterVenue,exitVenue,interact,get IN(){return IN},startC4,c4Play,get C4(){return C4},P,K,vehs:()=>vehs,peds:()=>peds,step,frameRender,toggleVeh,get M(){return M},setClock:h=>{clock=h*60},cam:()=>({yaw:camYaw,pitch:camPitch}),setYaw:y=>{camYaw=y},renderer,slotsMenu,slotSpin,roulMenu,bjStart,danceOff,danceKey,clubDJ,vipMenu,cageMenu,get CAS(){return CAS},get DANCE(){return DANCE},cycleGfx,get GFX(){return GFX},radioSet,radioNext,RADIO,sevenMenu,atmMenu,counterMenu,makePerson,district,hAt,hud,NCLIP,nielsClip,GPS,gpsFind,startFare,toggleDuty,get Mis(){return M},edges,get composer(){return composer},scene,camera};
 </script>
 </body>
 </html>
