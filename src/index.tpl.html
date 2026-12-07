@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GTA: Pattaya · The City Never Clocks Out</title><link rel="icon" href="tex/logo_sm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&family=Lato:wght@400;700;900&family=Noto+Sans+Thai:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*@CSS*/
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="g"></canvas>
+<div class="hud" id="tl"><div id="money">฿0</div><div id="stars"></div><div id="obj"></div></div>
+<div class="hud" id="tr"><canvas id="mini" width="340" height="340"></canvas><div id="mmc"><button data-m="zi" title="Zoom in (=)">＋</button><button data-m="zo" title="Zoom out (-)">－</button><button data-m="rot" title="North up / rotate">N↑</button><button data-m="wp" title="Clear waypoint">✕WP</button><button data-m="map" title="Big map (M)">MAP</button></div><div id="xpw"><div id="lvl">Level 1</div><div class="bar" id="xp"><i style="width:0%"></i></div></div><div id="where"></div><div id="street"></div><div id="clock"></div></div>
+<div class="hud" id="bl"><div class="bar" id="hp"><i></i></div><div class="bar" id="vhp" style="display:none"><i></i></div><div id="weap"></div><div id="hint"></div></div>
+<div class="hud" id="xh"></div>
+<div class="hud" id="msg"></div>
+<div class="hud" id="toast"></div>
+<div id="bigmap"><div id="bmbar"><b>PATTAYA</b><button data-b="fol" class="on">◎ Follow</button><button data-b="zi">＋</button><button data-b="zo">－</button><button data-b="wp">✕ Waypoint</button><button data-b="pin">📌 Pin</button><button data-b="full">⤢</button><button data-b="x">✕</button></div><canvas id="bm"></canvas><div id="bmleg"></div><div id="bminfo">Click: set waypoint · Drag: pan · Wheel: zoom</div></div>
+<div id="touch"><div id="stick"><i></i></div><div id="btns"><button data-k="act">PUNCH<br>BRAKE</button><button data-k="enter">IN / OUT</button><button data-k="weap">GUN</button><button data-k="jump">JUMP</button><button data-k="map">MAP</button></div></div>
+<div id="menu"><div class="mp" role="dialog" aria-modal="true"><h2 id="mt"></h2><p id="ml"></p><div id="mc"></div><div id="mb"></div><p class="fine" style="margin:10px 0 0">Number keys or click · Esc to close</p></div></div>
+<div id="err"></div>
+<div id="title"><div class="panel">
+ <img class="logo" src="tex/logo.png" alt="GTA: Pattaya">
+ <p class="tag">THE CITY NEVER CLOCKS OUT.</p>
+ <p class="sub">Pattaya, after dark. Open-world Pattaya in 3D. Real streets: Beach Road, Second Road, Walking Street, Sukhumvit, Pratumnak Hill, Jomtien and Koh Larn. Everyone and every business in it is made up.</p>
+ <div class="keys">
+  <b>Mouse</b><span>Look around (click the game to lock the mouse, Esc to free it)</span>
+  <b>WASD / arrows</b><span>Walk, or drive (W gas, S brake, A/D steer)</span>
+  <b>E or F</b><span>Get in or out of a vehicle (jack one if you must)</span>
+  <b>Space / click</b><span>Punch or shoot · Space is the handbrake in a vehicle</span>
+  <b>Shift</b><span>Run</span><b>J / C</b><span>Jump</span>
+  <b>Q</b><span>Switch weapons</span>
+  <b>T</b><span>Taxi duty in a tuk-tuk, motorbike or car</span>
+  <b>H</b><span>Horn</span>
+  <b>R</b><span>Radio: 91.75 FM Pattaya People Radio, 90.75 FM Rotary Club Radio, Beach FM, Molam Gold</span>
+  <b>G</b><span>Graphics quality: Ultra, High or Low</span>
+  <b>M</b><span>Live map (stays open, drag it around, click to set a waypoint) · <b>= / −</b> minimap zoom · <b>P</b> pause</span>
+  <b>V</b><span>First-person driving camera on/off</span>
+  <b>Jobs</b><span>Talk to people with a cyan ! for side jobs, magenta ! for crime jobs, ★ for minigames and prizes · <b>X</b> abandons a job</span>
+  <b>Level up</b><span>Earn XP from jobs, fares, fights and gangs. Levels unlock outfits, characters, black-market weapons, perks and free vehicles</span>
+  <b>Shopping</b><span>👕 clothes shops for outfits and accessories · ✖ black-market dealers for weapons (level 2+)</span>
+  <b>Venues</b><span>7-Twelve stores everywhere, casinos, nightclubs, gogo bars, beer bars, massage parlours, Muay Thai stadiums, cannabis shops and kratom stalls: walk up and press E</span>
+  <b>Safe houses</b><span>Stash cash and weapons at any safe house (or your condo). Getting busted or wasted costs you a cut of the cash you carry and all your weapons, but never your stash</span>
+  <b>Police</b><span>Break line of sight and leave the red search circle and your stars fade. Hide in a massage parlour, respray your car, or pay tea money at 1–2 stars</span>
+ </div>
+ <p class="sub" style="font-size:16px;margin:0 0 18px">Make money: drive a blue baht bus for fares, run food deliveries from the som tam stall on Soi Buakhao, or take a speedboat “coconut” run to Koh Larn from Bali Hai Pier. Spend it in the gogo bars on Walking Street and Soi 6, or the beer bars on every soi. Save ฿25,000 for the beachfront condo in Jomtien.</p>
+ <button class="go" id="go" type="button" disabled>The tide comes in. The trouble stays…</button>
+ <p class="fine">Map is simplified from the real city. Progress saves in this browser. Best on a computer with a keyboard and mouse.</p>
+ <p class="notice">GTA: Pattaya is an unofficial, non-commercial fan project. It is not affiliated with, endorsed by, or approved by Rockstar Games or Take-Two Interactive. Grand Theft Auto and related marks are the property of their respective owners.</p>
+ <p class="fine" style="opacity:.6">Music by Kevin MacLeod (incompetech.com), CC BY 4.0 · Characters: Microsoft Rocketbox (MIT) · Textures: Poly Haven &amp; ambientCG (CC0)</p>
+</div></div>
+<script type="module">
+//@JS
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+// Optional visual check (costs tokens: only when a change is visual). Paste after smoke.js, then:
+// await __cap('name',[camX,camY,camZ],[lookX,lookY,lookZ],fov)  -> saves screenshots/name.jpg (needs tools/upload.py running)
+const p=window.__pattz;
+window.__cap=async(name,cam,look,fov=50,W=1280,H=720)=>{const r=p.renderer,c=p.camera,ow=innerWidth,oh=innerHeight,pr=r.getPixelRatio();p.frameRender();r.setPixelRatio(1);r.setSize(W,H,false);if(p.composer)p.composer.setSize(W,H);if(cam){c.position.set(...cam);c.lookAt(...look)}c.fov=fov;c.aspect=W/H;c.updateProjectionMatrix();for(let i=0;i<2;i++)p.composer?p.composer.render():r.render(p.scene,c);const url=r.domElement.toDataURL('image/jpeg',.8);r.setPixelRatio(pr);r.setSize(ow,oh,false);if(p.composer)p.composer.setSize(ow,oh);c.aspect=ow/oh;c.updateProjectionMatrix();return (await fetch('http://127.0.0.1:8766/'+name,{method:'POST',body:url})).status};'ok'
