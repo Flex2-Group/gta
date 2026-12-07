@@ -155,14 +155,14 @@ ROOM.sdbr.build=function(){const R=ROOM.sdbr,grp=new THREE.Group();grp.position.
  R.rects=[[78,112,-32,32],[115,132,-8,8],[-26,30,-hd,-hd+14],[-66,6,80,hd],[22,38,84,hd],[-70,-50,-96,-84],[121,139,-96,-80],[-51,-49,-80,0],[39,41,-80,0]];R.bar=null;R.grp.visible=false};
 ROOM.sdbr.onEnter=function(v){const R=ROOM.sdbr;R.bert=null;const add=(role,name,mesh,x,z,a,sit,extra)=>{const n=Object.assign({role,m:mesh,x:R.ox+x,y:0,z:R.oz+z,x0:R.ox+x,z0:R.oz+z,a0:a,a,sit:!!sit,name,num:0,hearts:0,ph:Math.random()*6,cheer:0,dance:0},extra||{});scene.add(mesh);IN.npcs.push(n);return n};
  if(!RB.ok){toast('SDBR Properties. (Staff still loading…)',160);return}
- const bert=realVar(rbAv('Male_Adult_10')?'Male_Adult_10':'Male_Adult_09',{k:'bert',flat:1,tone:'it',top:'#0a0a0c',tf:'cotton',bot:'#0a0a0c',bf:'cotton',legs:'pants',sl:3},0);addAcc(bert,'chain');chubby(bert,1.2);
- const glenn=realVar(rbAv('Male_Adult_03')?'Male_Adult_03':'Male_Adult_01',{k:'glenn',bald:1,flat:1,tone:'eu',top:'#7a263a',arm:'#5ec3ea',tf:'cotton',bot:'#20283a',bf:'cotton',legs:'pants',sl:2},0);addAcc(glenn,'specs');
- const alan=realVar(rbAv('Male_Adult_16')?'Male_Adult_16':'Male_Adult_11',{k:'alan',bald:1,tone:'ie',top:'#f2f2f2',tf:'cotton',bot:'#132257',bf:'cotton',legs:'shorts',sl:-1},0);addAcc(alan,'shades');
+ const bert=realVar(rbAv('Male_Adult_10')?'Male_Adult_10':'Male_Adult_09',{k:'bert',hq:1,flat:1,tone:'it',top:'#0a0a0c',tf:'cotton',bot:'#0a0a0c',bf:'cotton',legs:'pants',sl:3},0);addAcc(bert,'chain');chubby(bert,1.2);
+ const glenn=realVar(rbAv('Male_Adult_03')?'Male_Adult_03':'Male_Adult_01',{k:'glenn',hq:1,bald:1,flat:1,tone:'eu',top:'#7a263a',arm:'#5ec3ea',tf:'cotton',bot:'#20283a',bf:'cotton',legs:'pants',sl:2},0);addAcc(glenn,'specs');
+ const alan=realVar(rbAv('Male_Adult_16')?'Male_Adult_16':'Male_Adult_11',{k:'alan',hq:1,bald:1,tone:'ie',top:'#f2f2f2',tf:'cotton',bot:'#132257',bf:'cotton',legs:'shorts',sl:-1},0);addAcc(alan,'shades');
  R.bert=add('staff','Bert',bert,122,0,Math.PI,1);R.cig=addCigar(bert);addTie(bert);R.glenn=add('staff','Glenn',glenn,-118,18,0,0,{esc:1});R.alan=add('alan','Alan',alan,30,90,-Math.PI/2,0);R.party=[];
  const girls=[['pvc',-2,74],['sequinG',44,76],['leather',58,92],['nurse',-16,86]];for(const[o,x,z]of girls){const e=pick(['th','th','ru','ng']),m=realVar(pick(favOK(e)),sexySpec(o,e==='ng'?'ng':e==='ru'?'ru':'th',0),1);R.party.push(add('party',pick(e==='th'?GIRLS:GNAMES[e]),m,x,z,Math.atan2(90-z,30-x),0))}
  R.grab=0;msg('SDBR PROPERTIES',140);setTimeout(()=>toast(`Glenn: “Right, follow me. Hands where I can see 'em. Bert's expectin' ya.”`,220),200)};
 ROOM.sdbr.extra=function(cons,lx,lz){const R=ROOM.sdbr;if(!R.bert)return;cons(dist(lx,lz,95,0)-14,26,{k:'fn',fn:bertMenu,label:'talk business with Bert'});
- cons(dist(P.x,P.y,R.glenn.x,R.glenn.z),24,{k:'fn',fn:()=>{R.glenn.esc=0;toast(`Glenn: “${pick(GLENN_L)}”`,240)},label:'talk to Glenn'});
+ cons(dist(P.x,P.y,R.glenn.x,R.glenn.z),24,{k:'fn',fn:()=>{R.glenn.esc=0;toast(`Glenn: “${pick(GLENN_L)}”`,440)},label:'talk to Glenn'});
  cons(dist(lx,lz,30,90),30,{k:'fn',fn:alanMenu,label:'talk to Alan'});cons(dist(lx,lz,124,-70),20,{k:'fn',fn:grabMoney,label:'grab a bag of money'});
  for(const n of R.party)cons(dist(P.x,P.y,n.x,n.z),16,{k:'fn',fn:()=>toast(`${n.name}: “${pick(PARTY_L)}”`,200),label:`talk to ${n.name}`})}
 function grabMoney(){const R=ROOM.sdbr;R.grab++;if(R.grab===1){toast('Glenn: “OI! Put. It. Down. Them bags are Bert\'s.”',200);shake=4}else{toast('Glenn grabs you by the collar and walks you out. “Algorithm\'s got more manners than you, son.”',260);P.hp=Math.max(10,P.hp-25);exitVenue()}}
@@ -177,7 +177,7 @@ function alanMenu(){openMenu('Alan',`“${pick(ALAN_L)}”`,[['Have a whiskey wi
 function sdbrAnim(){if(!IN||IN.v.type!=='sdbr')return;const R=ROOM.sdbr;if(!R.bert)return;
  const gl=R.glenn,bx=R.ox+80,bz=R.oz+14,pd=dist(P.x,P.y,bx,bz);let tx=gl.x0,tz=gl.z0;if(gl.esc&&pd>36){tx=P.x+8;tz=P.y+12}else if(gl.esc&&pd<=36){gl.esc=0;toast('Glenn: “Bert. Customer. I\'ll be by the door if the algorithm shows up.”',200)}
  const dx=tx-gl.x,dz=tz-gl.z,d=Math.hypot(dx,dz);if(d>2){const sp=Math.min(d,1.6);gl.x+=dx/d*sp;gl.z+=dz/d*sp;gl.a=Math.atan2(dz,dx);gl.m.rotation.y=-gl.a}else if(!gl.esc)rPose(gl.m,'arms');
- if(frame>(R.gt||0)){R.gt=frame+400+Math.random()*420;if(dist(P.x,P.y,gl.x,gl.z)<140&&!menuOpen)toast(`Glenn (muttering): “${pick(GLENN_L)}”`,230)}
+ if(frame>(R.gt||0)){R.gt=frame+720+Math.random()*480;if(dist(P.x,P.y,gl.x,gl.z)<140&&!menuOpen)toast(`Glenn (muttering): “${pick(GLENN_L)}”`,440)}
  cigarTick(R.cig);rPose(R.alan.m,'lounge',frame);R.alan.m.position.y=5.2;R.alan.m.rotation.y=Math.PI/2+Math.sin(frame*.01)*.05;
  R.party.forEach((n,i)=>{if(i<2)rPose(n.m,'dance',frame+i*40);else if(i===2){n.m.position.y=1}});
  if(R.smoke)R.smoke.forEach((s,i)=>{const t=(frame*.01+i/6)%1;s.position.set(30+Math.sin(t*9+i)*3,20+t*30,92);s.scale.setScalar(.6+t*2.2);s.material.opacity=.22*(1-t)})}
@@ -207,9 +207,9 @@ function bertKit(grp){const ip=new THREE.Group();const body=new THREE.Mesh(new T
  const b=document.createElement('canvas');b.width=512;b.height=256;const y=b.getContext('2d');y.fillStyle='#132257';y.fillRect(0,0,512,256);y.fillStyle='#fff';y.fillRect(0,0,512,18);y.fillRect(0,238,512,18);y.font='bold 92px Georgia,serif';y.textAlign='center';y.fillText('COYS',256,130);y.font='bold 30px Georgia,serif';y.fillText('COME ON YOU SPURS · EST. 1882',256,200);
  const bt=new THREE.CanvasTexture(b);bt.colorSpace=THREE.SRGBColorSpace;const bn=new THREE.Mesh(new THREE.PlaneGeometry(60,30),new THREE.MeshBasicMaterial({map:bt,toneMapped:false}));bn.position.set(ROOM.sdbr.hw-1.5,44,0);bn.rotation.y=-Math.PI/2;grp.add(bn)}
 /* Glenn outside the HQ */
-let GLO=null;function sdbrOutside(){if(!SDBRV||!RB.ok||P.inside)return;const v=SDBRV,d=dist(v.x,v.y,P.x,P.y);if(d<520&&!GLO){GLO=realVar(rbAv('Male_Adult_03')?'Male_Adult_03':'Male_Adult_01',{k:'glenn',bald:1,flat:1,tone:'eu',top:'#7a263a',arm:'#5ec3ea',tf:'cotton',bot:'#20283a',bf:'cotton',legs:'pants',sl:2},0);addAcc(GLO,'specs');scene.add(GLO);GLO.userData.t=0}else if(d>600&&GLO){scene.remove(GLO);disposePerson(GLO);GLO=null}
+let GLO=null;function sdbrOutside(){if(!SDBRV||!RB.ok||P.inside)return;const v=SDBRV,d=dist(v.x,v.y,P.x,P.y);if(d<520&&!GLO){GLO=realVar(rbAv('Male_Adult_03')?'Male_Adult_03':'Male_Adult_01',{k:'glenn',hq:1,bald:1,flat:1,tone:'eu',top:'#7a263a',arm:'#5ec3ea',tf:'cotton',bot:'#20283a',bf:'cotton',legs:'pants',sl:2},0);addAcc(GLO,'specs');scene.add(GLO);GLO.userData.t=0}else if(d>600&&GLO){scene.remove(GLO);disposePerson(GLO);GLO=null}
  if(!GLO)return;const px=v.x+Math.cos(v.a+1.57)*12,py=v.y+Math.sin(v.a+1.57)*12;GLO.position.set(px,hAt(px,py),py);GLO.rotation.y=-(d<160?Math.atan2(P.y-py,P.x-px):v.a);realAnim(GLO,SDT,'idle');rPose(GLO,'arms');
- if(d<120&&frame>GLO.userData.t&&!menuOpen){GLO.userData.t=frame+360+Math.random()*360;toast(`Glenn (SDBR security): “${pick(GLENN_L)}”`,240)}}
+ if(d<120&&frame>GLO.userData.t&&!menuOpen){GLO.userData.t=frame+720+Math.random()*480;toast(`Glenn (SDBR security): “${pick(GLENN_L)}”`,440)}}
 
 /* ---- detailed tuk-tuk ---- */
 const TUKL={};function tukLivery(col,i){const k=col+i;if(TUKL[k])return TUKL[k];return TUKL[k]=canTex(512,256,(c,w,h)=>{c.fillStyle=col;c.fillRect(0,0,w,h);const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.3)');c.fillStyle=g;c.fillRect(0,0,w,h);

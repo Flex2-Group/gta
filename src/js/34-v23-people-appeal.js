@@ -38,7 +38,7 @@ function rbVariant(a,spec){const key=a.n+'|'+spec.k;let v=RBP.cache.get(key);if(
  const hiK=!!spec.hi;RBP.n=RBP.n||{h:0,p:0};if(RBP.n[hiK?'h':'p']>=(hiK?(LOW?12:48):(LOW?16:72))){let alt=null;for(const[k2,v2]of RBP.cache){if(k2.startsWith(a.n+'|')&&(!alt||k2.includes(spec.k.split('|')[0])))alt=v2}return alt}RBP.n[hiK?'h':'p']++;
  let bodyM=null,headM=null;a.s.traverse(o=>{if(o.isMesh){const m=o.material;if(/_body/.test(m.name))bodyM=m;else if(/_head/.test(m.name))headM=m}});
  if(!bodyM||!bodyM.map||!bodyM.map.image)return null;
- const S=512,src=rbSrc(bodyM.map.image,S),d=src.data,out=new ImageData(S,S),o=out.data,RS=S/4,rd=new ImageData(RS,RS),ro=rd.data;
+ const S=spec.hq?1024:512,src=rbSrc(bodyM.map.image,S),d=src.data,out=new ImageData(S,S),o=out.data,RS=S/4,rd=new ImageData(RS,RS),ro=rd.data;
  let hr=0,hg=0,hb=0,hn=0,ar=0,ag=0,ab=0,an=0,gl=0,gn=0;
  for(let y=0;y<S;y+=2)for(let x=0;x<S;x+=2){const i=(y*S+x)*4,r=d[i],g=d[i+1],b=d[i+2];if(isSkin(r,g,b)){ar+=r;ag+=g;ab+=b;an++;const u=x/S,w=y/S;if(w>.74&&(u<.17||u>.83)){hr+=r;hg+=g;hb+=b;hn++}}else{gl+=r*.3+g*.59+b*.11;gn++}}
  const SK=hn>40?[hr/hn,hg/hn,hb/hn]:an>0?[ar/an,ag/an,ab/an]:[220,170,140],T=spec.tone?TONE[spec.tone]:SK,kr=T[0]/SK[0],kg=T[1]/SK[1],kb=T[2]/SK[2],GL=Math.max(20,gn?gl/gn:90),SL=SK[0]*.3+SK[1]*.59+SK[2]*.11;
@@ -68,8 +68,8 @@ function rbVariant(a,spec){const key=a.n+'|'+spec.k;let v=RBP.cache.get(key);if(
   if((x&3)===0&&(y&3)===0){const j=((y>>2)*RS+(x>>2))*4;ro[j]=ro[j+1]=ro[j+2]=rf*255;ro[j+3]=255}}}
  const mk=(id,s)=>{const c=document.createElement('canvas');c.width=c.height=s;c.getContext('2d').putImageData(id,0,0);const t=new THREE.CanvasTexture(c);t.flipY=false;t.anisotropy=4;return t};
  const map=mk(out,S);map.colorSpace=THREE.SRGBColorSpace;const body=bodyM.clone();body.map=map;body.roughnessMap=mk(rd,RS);body.roughness=1;body.envMapIntensity=.9;
- let head=null;if(spec.tone&&headM&&headM.map&&headM.map.image){const HS=512,hs=rbSrc(headM.map.image,HS),hd=hs.data,ho=new ImageData(HS,HS),hq=ho.data;
-  for(let i=0;i<hd.length;i+=4){const r=hd[i],g=hd[i+1],b=hd[i+2];if(spec.bald&&(()=>{const q=i>>2,u=(q%HS)/HS,w=((q/HS)|0)/HS,eu=(u-.5)/.19,ew=(w-.5)/.25;return w>.22&&eu*eu+ew*ew>1&&(!isSkin(r,g,b)||Math.max(r,g,b)-Math.min(r,g,b)<60||r*.3+g*.59+b*.11>SL*1.12)})()){const q=i>>2,u=(q%HS)/HS,w=((q/HS)|0)/HS,n=.97+.03*Math.sin(u*31)*Math.sin(w*27);hq[i]=T[0]*n;hq[i+1]=T[1]*n*.98;hq[i+2]=T[2]*n*.98}else if(isSkin(r,g,b)){hq[i]=r*kr;hq[i+1]=g*kg;hq[i+2]=b*kb}else{hq[i]=r;hq[i+1]=g;hq[i+2]=b}hq[i+3]=255}
+ let head=null;if(spec.tone&&headM&&headM.map&&headM.map.image){const HS=spec.hq?1024:512,hs=rbSrc(headM.map.image,HS),hd=hs.data,ho=new ImageData(HS,HS),hq=ho.data;
+  for(let i=0;i<hd.length;i+=4){const r=hd[i],g=hd[i+1],b=hd[i+2];if(spec.bald&&(()=>{const q=i>>2,u=(q%HS)/HS,w=((q/HS)|0)/HS,eu=(u-.5)/.19,ew=(w-.47)/.2;return w>.22&&eu*eu+ew*ew>1&&(w>.7||!isSkin(r,g,b)||Math.max(r,g,b)-Math.min(r,g,b)<60||r*.3+g*.59+b*.11>SL*1.12)})()){const q=i>>2,u=(q%HS)/HS,w=((q/HS)|0)/HS,n=.97+.03*Math.sin(u*31)*Math.sin(w*27);hq[i]=T[0]*n;hq[i+1]=T[1]*n*.98;hq[i+2]=T[2]*n*.98}else if(isSkin(r,g,b)){hq[i]=r*kr;hq[i+1]=g*kg;hq[i+2]=b*kb}else{hq[i]=r;hq[i+1]=g;hq[i+2]=b}hq[i+3]=255}
   head=headM.clone();head.map=mk(ho,HS);head.map.colorSpace=THREE.SRGBColorSpace}
  v={body,head,bald:!!spec.bald};RBP.cache.set(key,v);return v}
 function applyVariant(m,v){if(!v)return m;m.traverse(o=>{if(o.isMesh){if(v.bald&&/_opacity/.test(o.material.name)){o.visible=false;return}if(/_body/.test(o.material.name))o.material=v.body;else if(v.head&&/_head/.test(o.material.name))o.material=v.head}});return m}
@@ -94,10 +94,10 @@ function pedReal(p){const r=Math.random(),fem=r<.45;let tone=Math.random()<.62?p
 /* bone poses for real people standing in for the procedural rig */
 function rPose(m,mode,t=0,k=0){const u=m.userData,s=m.children[0];if(!u.bn){u.bn={};for(const n of['L_UpperArm','R_UpperArm','L_Forearm','R_Forearm','L_Thigh','R_Thigh','L_Calf','R_Calf','Spine1','Head','Pelvis'])u.bn[n]=s.getObjectByName('Bip01_'+n)}
  m.updateMatrixWorld(true);const B=u.bn,lat=new THREE.Vector3(0,0,1).applyQuaternion(m.getWorldQuaternion(new THREE.Quaternion())),up=new THREE.Vector3(0,1,0);
- if(mode==='sit'){for(const sd of['L','R']){boneRot(B[sd+'_Thigh'],lat,1.5);boneRot(B[sd+'_Calf'],lat,-1.45);boneRot(B[sd+'_UpperArm'],lat,.35);boneRot(B[sd+'_Forearm'],lat,-.6)}}
- else if(mode==='lounge'){for(const sd of['L','R']){boneRot(B[sd+'_Thigh'],lat,1.2);boneRot(B[sd+'_Calf'],lat,-.6);boneRot(B[sd+'_UpperArm'],lat,-.2)}boneRot(B.Spine1,lat,-.45);boneRot(B.Head,lat,.25+Math.sin(t*.02)*.08)}
- else if(mode==='ride'){for(const sd of['L','R']){boneRot(B[sd+'_Thigh'],lat,1.35);boneRot(B[sd+'_Calf'],lat,-1.2);boneRot(B[sd+'_UpperArm'],lat,.95);boneRot(B[sd+'_Forearm'],lat,-.45)}}
- else if(mode==='dance'){const a=Math.sin(t*.09),b=Math.cos(t*.09);boneRot(B.Spine1,up,a*.35);boneRot(B.L_UpperArm,lat,1.2+b*.6);boneRot(B.R_UpperArm,lat,1.2-b*.6);boneRot(B.L_Forearm,lat,-.8);boneRot(B.R_Forearm,lat,-.8);boneRot(B.L_Thigh,lat,Math.max(0,a)*.5);boneRot(B.R_Thigh,lat,Math.max(0,-a)*.5)}
+ if(mode==='sit'){for(const sd of['L','R']){boneRot(B[sd+'_Thigh'],lat,1.5);boneRot(B[sd+'_Calf'],lat,-1.45);boneRot(B[sd+'_UpperArm'],lat,.35);boneRot(B[sd+'_Forearm'],lat,.75)}}
+ else if(mode==='lounge'){for(const sd of['L','R']){boneRot(B[sd+'_Thigh'],lat,1.2);boneRot(B[sd+'_Calf'],lat,-.6);boneRot(B[sd+'_UpperArm'],lat,-.1);boneRot(B[sd+'_Forearm'],lat,.3)}boneRot(B.Spine1,lat,.85);boneRot(B.Head,lat,.12+Math.sin(t*.02)*.08)}
+ else if(mode==='ride'){for(const sd of['L','R']){boneRot(B[sd+'_Thigh'],lat,1.35);boneRot(B[sd+'_Calf'],lat,-1.2);boneRot(B[sd+'_UpperArm'],lat,.95);boneRot(B[sd+'_Forearm'],lat,.35)}}
+ else if(mode==='dance'){const a=Math.sin(t*.09),b=Math.cos(t*.09);boneRot(B.Spine1,up,a*.35);boneRot(B.L_UpperArm,lat,1.2+b*.6);boneRot(B.R_UpperArm,lat,1.2-b*.6);boneRot(B.L_Forearm,lat,.8);boneRot(B.R_Forearm,lat,.8);boneRot(B.L_Thigh,lat,Math.max(0,a)*.5);boneRot(B.R_Thigh,lat,Math.max(0,-a)*.5)}
  else if(mode==='guard'){const p=k>0?1:k<0?-.3:0;for(const sd of['L','R']){boneRot(B[sd+'_UpperArm'],lat,.9+(sd==='L'?p*.7:0));boneRot(B[sd+'_Forearm'],lat,(sd==='L'?1.9*(1-Math.max(0,p)):1.9))}boneRot(B.Spine1,up,Math.sin(t*.05)*.1)}
  else if(mode==='arms'){for(const sd of['L','R']){boneRot(B[sd+'_UpperArm'],lat,.45);boneRot(B[sd+'_Forearm'],lat,1.6)}}}
 function riderReal(g,x,y,col,o){const sk=pick(['#d9a37a','#b9825a','#f1c9a5']),m=personReal(col,sk,pick(PANTS),false,false,{shorts:Math.random()<.4});m.position.set(x,y-1.2,0);m.userData.mx.update(0);rPose(m,'ride');m.userData.frozen=1;g.add(m);return m}
