@@ -183,7 +183,7 @@ const ICONT={};function spotSync(){if(!RB.ok)return;const cx=camera.position.x,c
 /* ---- first-person driving ---- */
 let FPV=null;function fpvToggle(){P.fpv=!P.fpv;try{localStorage.pattzFpv=P.fpv?1:''}catch(_){}toast(P.fpv?'First-person driving ON (V to switch)':'Third-person camera (V to switch)',90)}
 function fpvCam(){const v=P.inV;if(!v||!P.fpv||P.inside||CINE){if(FPV)FPV.visible=false;return false}const t=v.type,boat=VT[t].boat,bike=t==='moto'||t==='sbike'||t==='jetski';
- const seat={car:[-3,-4.2,13],police:[-3,-4.2,13.2],pickup:[-1,-4.4,14.6],bus:[12,-5.5,17],tuk:[-1,0,13.5],gtuk:[-1,0,13.5],super:[-4,-4,10.6],moto:[-2,0,14],sbike:[-2,0,13.6],jetski:[-3,0,9],boat:[-3,-3,12],cboat:[-3,-3,12]}[t]||[2,-4,12];
+ let seat={car:[-3,-4.2,13],police:[-3,-4.2,13.2],pickup:[-1,-4.4,14.6],bus:[12,-5.5,17],tuk:[-1,0,13.5],gtuk:[-1,0,13.5],super:[-4,-4,10.6],moto:[-2,0,14],sbike:[-2,0,13.6],jetski:[-3,0,9],boat:[-3,-3,12],cboat:[-3,-3,12]}[t]||[2,-4,12];{const em=vehMesh.get(v);if(em&&em.userData.eye)seat=em.userData.eye}
  const c=Math.cos(v.a),s=Math.sin(v.a),fx=seat[0],sd=seat[1],gy=boat?-1:(v._y!==undefined?v._y:hAt(v.x,v.y));const x=v.x+c*fx-s*sd,z=v.y+s*fx+c*sd,y=gy+seat[2];
  camera.position.set(x,y,z);const yo=clamp(angDiff(camYaw,v.a),-1.7,1.7),a=v.a+yo,pt=(camPitch-.26)*.8-.06;camera.lookAt(x+Math.cos(a)*50,y-50*Math.sin(pt)-2,z+Math.sin(a)*50);
  const m=vehMesh.get(v);if(m&&m.userData.rider)m.userData.rider.visible=false;
@@ -191,7 +191,7 @@ function fpvCam(){const v=P.inV;if(!v||!P.fpv||P.inside||CINE){if(FPV)FPV.visibl
   const dash=new THREE.Mesh(new THREE.BoxGeometry(14,1.6,4),dm);dash.position.set(0,-3.4,-5.5);FPV.add(dash);const wheel=new THREE.Mesh(new THREE.TorusGeometry(1.6,.22,8,24),gm);wheel.position.set(1.6,-2.6,-3.6);wheel.rotation.x=-.5;FPV.add(wheel);FPV.userData.wheel=wheel;
   const sc=document.createElement('canvas');sc.width=256;sc.height=128;FPV.userData.sc=sc;const st=new THREE.CanvasTexture(sc);st.colorSpace=THREE.SRGBColorSpace;FPV.userData.st=st;const scr=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.2),new THREE.MeshBasicMaterial({map:st,toneMapped:false}));scr.position.set(-1.4,-2.45,-4.9);scr.rotation.x=-.35;FPV.add(scr);
   const bars=new THREE.Mesh(new THREE.BoxGeometry(5.5,.35,.35),gm);bars.position.set(0,-2.2,-3);FPV.add(bars);FPV.userData.bars=bars;camera.add(FPV);if(!camera.parent)scene.add(camera)}
- FPV.visible=true;const car=!bike&&t!=='tuk'&&t!=='gtuk';FPV.children[0].visible=car||boat;FPV.userData.wheel.visible=car||boat;FPV.userData.bars.visible=bike||t==='tuk'||t==='gtuk';FPV.userData.wheel.rotation.z=-(v.st||0)*1.2;
+ FPV.visible=true;const car=!bike&&t!=='tuk'&&t!=='gtuk';const cgi=car&&m&&m.userData.cgi;FPV.children[0].visible=(car||boat)&&!cgi;FPV.userData.wheel.visible=(car||boat)&&!cgi;FPV.userData.bars.visible=bike||t==='tuk'||t==='gtuk';FPV.userData.wheel.rotation.z=-(v.st||0)*1.2;
  if(frame%6===0){const g=FPV.userData.sc.getContext('2d');g.fillStyle='#070812';g.fillRect(0,0,256,128);g.fillStyle='#19D6F2';g.font='800 64px Roboto Condensed,sans-serif';g.textAlign='center';g.fillText(`${Math.abs(v.sp*20)|0}`,128,78);g.fillStyle='#FF2D8D';g.font='700 22px Lato,sans-serif';g.fillText('KM/H',128,110);FPV.userData.st.needsUpdate=true}
  camera.fov+=(72-camera.fov)*.1;camera.updateProjectionMatrix();return true}
 

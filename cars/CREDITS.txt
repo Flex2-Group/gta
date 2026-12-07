@@ -1,0 +1,2 @@
+Ferrari 458 Italia model (cars/ferrari.glb) by vicent091036, https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6 , CC BY 4.0. Obtained via the three.js examples repository. Badges replaced with plain chrome in-game.
+All other vehicles are procedurally generated in src/js/32-cars.js.

@@ -30,6 +30,7 @@ function sync(){const _n=performance.now();SDT=Math.min(.1,(_n-SDl)/1000);SDl=_n
  for(const v of vehs){let m=vehMesh.get(v);const far=Math.abs(v.x-cx)>3200||Math.abs(v.y-cz)>3200;if(!m){if(far)continue;m=buildVeh(v);vehMesh.set(v,m);scene.add(m)}
   m.visible=!far;if(far)continue;const boat=VT[v.type].boat;m.rotation.order='YZX';if(boat){m.position.set(v.x,-1+Math.sin(frame*.06+v.x)*1.2,v.y);m.rotation.set(Math.sin(frame*.05+v.y)*.04,-v.a,Math.min(.12,Math.abs(v.sp)*.02))}else{vPose(v);const bk=v.type==='moto'||v.type==='sbike';m.position.set(v.x,v._y,v.y);m.rotation.set(v._rl+(bk&&v.st?v.st*Math.min(.45,Math.abs(v.sp)*.08):0),-v.a,v._pt)}
   if(m.userData.rider)m.userData.rider.visible=!!v.driver;
+  if(m.userData.wh){const ud=m.userData,d=-(v.sp||0)/ud.wr,ax=ud.wax||'z';for(const w of ud.wh)w.rotation[ax]+=ax==='x'?-d:d;if(ud.fw)for(const f of ud.fw)f.rotation.y=-(v.st||0)*.5;const nr=Math.abs(v.x-cx)+Math.abs(v.y-cz)<900;if(ud.nr!==nr){ud.nr=nr;for(const o of ud.lod)o.visible=nr}}
   if(m.userData.lr){const on=(v.driver==='cop'||(v===P.inV&&P.wanted>0)||v.driver==='cop')&&(frame>>3)%2;m.userData.lr.material=on||v.driver!=='cop'?redMat:offMat;m.userData.lb.material=!on||v.driver!=='cop'?blueMat:offMat}
   if(v.wreck&&!m.userData.wrecked){m.userData.wrecked=1;m.traverse(o=>{if(o.isMesh)o.material=charMat})}}
  for(const[v,m]of vehMesh)if(!live.has(v)){scene.remove(m);vehMesh.delete(v)}

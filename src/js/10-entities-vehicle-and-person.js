@@ -105,7 +105,7 @@ const VGEO={};
 function vehGeo(type){if(VGEO[type])return VGEO[type];const d=VT[type],k=new Kit();
  ({car:()=>carKit(k,d.w,d.h,'car'),police:()=>carKit(k,d.w,d.h,'police'),pickup:()=>pickupKit(k,d.w,d.h),bus:()=>busKit(k,d.w,d.h),tuk:()=>tukKit(k,d.w,d.h),moto:()=>motoKit(k,d.w,d.h),boat:()=>boatKit(k,d.w,d.h),jetski:()=>jetKit(k,d.w,d.h),super:()=>{carKit(k,d.w,d.h,'car');k.add('trim',new THREE.BoxGeometry(4,.8,d.h*1.02),-d.w/2+2.5,15.5,0);for(const z of[-1,1])k.add('trim',new THREE.BoxGeometry(1.4,4,.8),-d.w/2+3,13,z*d.h*.3);k.add('trim',new THREE.BoxGeometry(2,1.2,d.h*.98),d.w/2+.8,2.6,0)},sbike:()=>motoKit(k,d.w,d.h),gtuk:()=>tukKit(k,d.w,d.h),cboat:()=>boatKit(k,d.w,d.h)})[type]();
  const out=k.out();if(type==='super')for(const key in out)out[key].scale(1,.86,1);return VGEO[type]=out}
-function buildVeh(v){const g=new THREE.Group(),geo=vehGeo(v.type);
+function buildVeh(v){if(v.type==='car'||v.type==='police'||v.type==='pickup'||v.type==='super')return cgBuild(v);const g=new THREE.Group(),geo=vehGeo(v.type);
  for(const key in geo){const m=new THREE.Mesh(geo[key],key==='paint'?paint(v.col,v.type==='super'||v.type==='sbike',v.type==='pickup'||v.type==='tuk'||v.type==='bus'):VM[key]);m.castShadow=true;m.receiveShadow=key==='paint';g.add(m)}
  g.userData.body=paint(v.col,v.type==='super'||v.type==='sbike',v.type==='pickup'||v.type==='tuk'||v.type==='bus');
  if(v.type==='police'){const s=v.w/40;g.userData.lr=part(box(2.8,1.6,v.h*.32),redMat,-1.6*s,21.4,v.h*.18,g,false);g.userData.lb=part(box(2.8,1.6,v.h*.32),blueMat,-1.6*s,21.4,-v.h*.18,g,false)}

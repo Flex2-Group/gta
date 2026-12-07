@@ -16,7 +16,7 @@ Browser game built with three.js r160. **Edit `src/`, never `index.html` directl
 - No plans or decks. Build directly and keep replies short.
 - Don't re-read files you just edited. Don't take screenshots to "confirm" non-visual changes.
 - Prefer one targeted grep over broad exploration. Batch independent edits.
-- Write new features as a new numbered file in `src/js/`, e.g. `33-feature.js`, placed before `32-loop.js` by renaming it `3x-`. Hooks into existing code should be small Edit calls.
+- Write new features as a new numbered file in `src/js/`, e.g. `33-feature.js`, placed before the loop file (now `33-loop.js`); rename the loop file to the next number if needed. Hooks into existing code should be small Edit calls.
 
 ## Layout
 - `src/index.tpl.html`: page markup (title screen, HUD, menus, map panel). `/*@CSS*/` and `//@JS` are build placeholders.
@@ -37,7 +37,8 @@ Browser game built with three.js r160. **Edit `src/`, never `index.html` directl
 | 23–25 | 3D sync (`sync`), sky/camera (`updateCam`), HUD (`hud`), minimap and big map (`MM`, `WP`, `BM`, `MAPX`, `drawBig`) |
 | 26–30 | nightlife interiors, radio (`RTRK`), 7-Twelve, casino/clubs, police, massage, muay thai, weapons (`WPN`), shops |
 | 31 | XP/levels (`gainXP`), quests (`SQ`, `GSPOT`, `makeQuest`), gangs, minigames, clothes (`OUTFITS`, `ACCS`), black market, first-person driving (`fpvCam`) |
-| 32 | main loop, `frameRender`, `window.__pattz` debug exports |
+| 32 | procedural cars (`cgBuild`, styles `CG_ST`, wheels `cgWheelGeo`, interiors `cgInt`) + hero GLB `cars/ferrari.glb` (`CG_GLB`); used by `buildVeh` for car/police/pickup/super |
+| 33 | main loop, `frameRender`, `window.__pattz` debug exports |
 
 ## Assets and rules
 - `chars/`: Rocketbox GLBs (MIT) and animation JSONs.
