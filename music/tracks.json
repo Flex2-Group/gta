@@ -1,6 +1,11 @@
 {
  "91.75 FM": [
   {
+   "file": "paradise_found.m4a",
+   "title": "Paradise Found",
+   "artist": "Kevin MacLeod"
+  },
+  {
    "file": "island_meet_and_greet.m4a",
    "title": "Island Meet and Greet",
    "artist": "Kevin MacLeod"
@@ -89,6 +94,16 @@
   {
    "file": "cut_and_dry.m4a",
    "title": "Cut and Dry",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "file": "lotus.m4a",
+   "title": "Lotus",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "file": "tea_roots.m4a",
+   "title": "Tea Roots",
    "artist": "Kevin MacLeod"
   },
   {
